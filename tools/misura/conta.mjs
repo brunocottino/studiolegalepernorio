@@ -30,9 +30,13 @@ export function km(geo) {
   const a = Math.sin(dla / 2) ** 2 + Math.cos(STUDIO[0] * r) * Math.cos(la * r) * Math.sin(dlo / 2) ** 2;
   return 6371 * 2 * Math.asin(Math.sqrt(a));
 }
+// Posizione precisa solo se la rete indica almeno la regione o la città: con il solo Paese le coordinate
+// sono il centro dell'Italia, e chi è a Vigevano col telefono risulterebbe "oltre 50 km".
+const incerta = (geo) => !(geo && (geo.city || (geo.subdivision && geo.subdivision.code)));
 export function fascia(geo) {
   const d = km(geo);
   if (d === null) return "";
+  if (incerta(geo)) return "Non rilevabile";
   if (d <= 17) return "Entro 22 km";
   if (d <= 40) return "22-50 km";
   return "Oltre 50 km";
@@ -42,6 +46,10 @@ const COMUNI = "__COMUNI__";
 export function dove(geo) {
   const d = km(geo), c = piano(geo && geo.city);
   const out = { fascia: fascia(geo) };
+  // Con il telefono la rete fa spesso risultare Milano, Pavia o Novara anche a chi è in zona: per Lombardia e Piemonte
+  // fuori dai 22 km la pagina mostra un messaggio valido sia per chi è vicino sia per chi è lontano.
+  const reg = String((geo && geo.subdivision && geo.subdivision.code) || "").replace(/^IT-/, "");
+  if (out.fascia === "Non rilevabile" || (out.fascia && out.fascia !== "Entro 22 km" && (reg === "25" || reg === "21"))) out.incerta = true;
   if (c === "vigevano") out.vigevano = true;
   else if (typeof COMUNI === "object" && COMUNI[c] && d !== null && d <= 30) out.comune = { nome: COMUNI[c][0], url: COMUNI[c][1], min: COMUNI[c][2] };
   return out;

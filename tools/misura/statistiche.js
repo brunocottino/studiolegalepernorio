@@ -42,6 +42,7 @@
         return '<tr><td><span class="barra" style="--w:' + Math.round(r[1] / max * 100) + '%"></span>' + esc(r[0]) + '</td><td class="n">' + r[1] + "</td></tr>";
       }).join("") + "</tbody></table>";
   }
+  var INCERTA = "Non rilevabile";
   var INIZIO_DIST = "2026-11-20T10:00:00Z"; // la distanza dallo Studio si misura da questa pubblicazione
   function delta(ora, prima, completo, dal) {
     var da = Date.parse(dal || INIZIO) + 2 * giorni * 864e5;
@@ -72,7 +73,8 @@
       botCtl: ev.filter(function (x) { return x.e === "bot" && CONTROLLI.indexOf(x.p) !== -1; }),
       botFinti: ev.filter(function (x) { return x.e === "bot" && CONTROLLI.indexOf(x.p) === -1 && !vera(x.p); }),
       locali: ing.filter(locale),
-      conD: ing.filter(function (x) { return x.d; }),
+      conD: ing.filter(function (x) { return x.d && x.d !== INCERTA; }),
+      scheda: ing.filter(function (x) { return x.f === "Scheda Google"; }),
       zona: ing.filter(function (x) { return x.d === ZONA; }),
       conZonaC: con.filter(function (x) { return x.d === ZONA; }),
       indic: con.filter(function (x) { return x.e === "indicazioni"; }),
@@ -94,6 +96,8 @@
     var ev = d.eventi.filter(function (x) {
       return x.t >= INIZIO && x.f !== "Verifica tecnica" && x.p.indexOf("/__") !== 0 && !(x.e === "bot" && /\.html$/.test(x.p));
     });
+    // Fino al 05/12/2026 chi aveva solo il Paese (zona "Italia") veniva registrato "Oltre 50 km": era il centro dell'Italia, non la sua posizione.
+    ev.forEach(function (x) { if (x.d && (!x.z || x.z === "Italia")) x.d = INCERTA; });
     var ora = ev.filter(function (x) { return Date.parse(x.t) >= taglio; });
     var prima = ev.filter(function (x) { return Date.parse(x.t) < taglio; });
     var completo = Date.parse(INIZIO) <= fine - 2 * giorni * 864e5;
@@ -123,6 +127,7 @@
     if (A.conD.length) righe.push("<b>Visite entro 22 km dallo Studio: " + A.zona.length + "</b> su " + A.conD.length + " con posizione nota (" + Math.round(A.zona.length / A.conD.length * 100) +
       "%). Contatti da chi è in zona: <b>" + A.conZonaC.length + "</b>. È l'obiettivo principale.");
     else righe.push("La distanza dallo Studio viene misurata dalla prossima pubblicazione: il dato apparirà con le visite successive.");
+    righe.push("Visite dalla Scheda Google (Maps): <b>" + A.scheda.length + "</b> contro " + P.scheda.length + " del periodo prima. Sono quasi tutte persone della zona, anche quando il telefono non dà la posizione.");
     righe.push("Ingressi sulle pagine locali (materie e comuni): <b>" + A.locali.length + "</b> su " + A.ing.length + ". È il numero che deve crescere: sono le ricerche di chi cerca un avvocato in zona.");
     if (A.conZona.length) {
       var lomb = A.conZona.filter(function (x) { return /^Lombardia/.test(x.z); }).length;
@@ -136,6 +141,7 @@
     $("tiles").innerHTML =
       tile(A.zona.length, "visite entro 22 km dallo Studio", delta(A.zona.length, P.zona.length, completo, INIZIO_DIST)) +
       tile(A.conZonaC.length, "contatti da chi è entro 22 km", delta(A.conZonaC.length, P.conZonaC.length, completo, INIZIO_DIST)) +
+      tile(A.scheda.length, "visite dalla Scheda Google (Maps)", delta(A.scheda.length, P.scheda.length, completo)) +
       tile(A.indic.length, "richieste di indicazioni stradali", delta(A.indic.length, P.indic.length, completo, INIZIO_DIST)) +
       tile(A.ing.length, "visite di persone", delta(A.ing.length, P.ing.length, completo)) +
       tile(A.con.length, "contatti dal sito", delta(A.con.length, P.con.length, completo)) +
