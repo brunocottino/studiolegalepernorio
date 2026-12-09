@@ -22,7 +22,7 @@ COME = """
 <ol class="steps-online">
 <li><b>Richiesta</b>: compili il modulo qui sotto, descriva la questione e alleghi i documenti principali (PDF o foto, fino a 8 MB in tutto).</li>
 <li><b>Studio del caso</b>: l'avvocato legge i documenti prima del colloquio e la ricontatta per fissare giorno e ora.</li>
-<li><b>Videochiamata</b>: dal browser con il link personale che riceve subito, oppure su WhatsApp video, oppure per telefono. Nessun programma da installare.</li>
+<li><b>Videoconferenza</b>: su Microsoft Teams, con invito inviato dallo Studio; in alternativa dal browser con il link personale, su WhatsApp video o per telefono.</li>
 <li><b>Riepilogo scritto</b>: dopo il colloquio riceve via email le strade possibili e il preventivo scritto, prima di iniziare qualsiasi attività.</li>
 <li><b>Pratica condivisa</b>: aggiornamenti per email o PEC a ogni passaggio, documenti scambiati in formato digitale, firma anche a distanza.</li>
 </ol>
@@ -69,7 +69,7 @@ def form_html(esc):
 <label>Di cosa si tratta<textarea name="descrizione" rows="5" required placeholder="Poche righe: cosa è successo, chi è coinvolto, cosa vorrebbe ottenere."></textarea></label>
 <div class="tgrid">
 <label>C'è una scadenza? (facoltativo)<input type="date" name="scadenza"></label>
-<label>Come preferisce il colloquio<select name="modalita"><option>Videochiamata dal browser (link personale)</option><option>WhatsApp video</option><option>Telefono</option><option>In Studio a Vigevano</option></select></label>
+<label>Come preferisce il colloquio<select name="modalita"><option>Microsoft Teams (invito inviato dallo Studio)</option><option>Videochiamata dal browser (link personale)</option><option>WhatsApp video</option><option>Telefono</option><option>In Studio a Vigevano</option></select></label>
 </div>
 <fieldset class="slots"><legend>Quando è disponibile</legend>
 <label><input type="checkbox" name="disponibilita" value="Mattina 9-13"> Mattina</label>

@@ -10,6 +10,7 @@ Scelte:
 SLUG = "avvocato-courmayeur"
 NOME = "Courmayeur"
 CENTRO = (45.7966, 6.9694)  # centro del paese, Via Roma
+VIA = "Via Roma"
 CAP = "11013"
 VICINI = []  # si riceve a Courmayeur: nessun comune vicino indicato (richiesta del 09/12/2026)
 
@@ -20,8 +21,8 @@ TITLE = "Avvocato a Courmayeur · Avv. Daniela Pernorio, su appuntamento"
 DESCRIPTION = ("Avvocato civilista a Courmayeur, su appuntamento: seconde case, affitti brevi, condominio, eredità, "
                "incidenti sulle piste, lavoro stagionale. Avv. Daniela Pernorio, Tribunale di Aosta.")
 LABEL = "Dove operiamo · Courmayeur"
-H1 = "Avvocato a Courmayeur, su appuntamento"
-LEAD = ("L'Avv. Daniela Pernorio riceve a Courmayeur, in centro, previo appuntamento, "
+H1 = "Avvocato a Courmayeur"
+LEAD = ("L'Avv. Daniela Pernorio riceve a Courmayeur, in centro, in Via Roma, previo appuntamento telefonico, "
         "residenti e non residenti che necessitino di assistenza in materia civile.")
 
 TEMI = [
@@ -36,11 +37,11 @@ TEMI = [
 ]
 
 CORPO = """
-<p>L'Avv. Daniela Pernorio riceve <strong>a Courmayeur, in centro</strong>, previo appuntamento, tutti coloro che, <strong>residenti e non</strong>, necessitino di assistenza nelle materie di seguito indicate.</p>
+<p>Lo Studio Legale Pernorio ha sede a Vigevano, in Via Egidio Sacchetti 14. Previo appuntamento telefonico, l'Avv. Daniela Pernorio riceve <strong>a Courmayeur, in centro, in Via Roma</strong>, tutti coloro che, <strong>residenti e non</strong>, necessitino di assistenza nelle materie di seguito indicate.</p>
 
 <h2>Appuntamenti</h2>
 <p>Gli incontri si fissano, in giorni da concordare, contattando lo Studio al numero <a href="tel:+390381386276">0381 386276</a> oppure scrivendo all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>.</p>
-<p>Chi non abbia la possibilità di recarsi a Courmayeur può essere ricevuto dall'Avv. Pernorio <strong>a Milano</strong>, <strong>a Vigevano</strong> e <strong>in provincia di Pavia</strong>.</p>
+<p>Chi non abbia la possibilità di recarsi a Courmayeur può essere ricevuto presso la sede di <a href='/contatti'>Vigevano</a>, a <a href='/avvocato-milano'>Milano</a> ove necessario, oppure in <a href='/colloquio-online'>videoconferenza su Microsoft Teams</a>, sempre previo appuntamento.</p>
 
 <h2>Materie</h2>
 <ul>__TEMI__</ul>
@@ -60,17 +61,17 @@ FAQ = [
     ("Come si fissa un appuntamento a Courmayeur?",
      "Contattando lo Studio al numero 0381 386276 oppure scrivendo a daniela.pernorio@gmail.com. La data dell'incontro viene concordata con il cliente."),
     ("Dove si può essere ricevuti se non è possibile recarsi a Courmayeur?",
-     "L'Avv. Pernorio riceve a Milano, a Vigevano e in provincia di Pavia."),
+     "Presso la sede di Vigevano, a Milano ove necessario, oppure in videoconferenza su Microsoft Teams, sempre previo appuntamento."),
     ("Chi possiede una seconda casa a Courmayeur ma risiede in Lombardia, a quale tribunale deve rivolgersi?",
      "Per le questioni relative all'immobile, quali confini, condominio o divisione ereditaria, è di regola competente il Tribunale di Aosta. Per altre questioni, ad esempio contrattuali o creditorie, può essere competente il tribunale del luogo di residenza. Lo Studio patrocina in entrambe le sedi."),
     ("La pratica può essere seguita a distanza?",
-     "Sì. Documentazione, sottoscrizioni e aggiornamenti possono essere gestiti tramite email, PEC e videoconferenza; gli incontri di persona si tengono a Courmayeur, a Milano, a Vigevano o in provincia di Pavia."),
+     "Sì. Documentazione, sottoscrizioni e aggiornamenti possono essere gestiti tramite email, PEC e videoconferenza; gli incontri di persona si tengono a Vigevano, a Courmayeur o, ove necessario, a Milano."),
 ]
 
 # Riquadro "Il suo caso" delle guide nuove
 CTA = {
-    "guida-incidente-sci-chi-paga": ("Ha subito un incidente sulle piste?", "Sulla base del referto, dello skipass e dei dati dell'altro sciatore è possibile valutare in sede di colloquio a chi spetti la responsabilità e come richiedere il risarcimento. L'Avv. Pernorio riceve a Courmayeur, previo appuntamento."),
-    "guida-affitti-brevi-regole": ("Concede o intende concedere un immobile in locazione breve?", "Contratto, codice identificativo, regolamento condominiale e inadempimenti degli ospiti possono essere esaminati in sede di colloquio. L'Avv. Pernorio riceve a Courmayeur, a Milano e a Vigevano, previo appuntamento."),
+    "guida-incidente-sci-chi-paga": ("Ha subito un incidente sulle piste?", "Sulla base del referto, dello skipass e dei dati dell'altro sciatore è possibile valutare in sede di colloquio a chi spetti la responsabilità e come richiedere il risarcimento. L'Avv. Pernorio riceve a Courmayeur, in Via Roma, previo appuntamento telefonico."),
+    "guida-affitti-brevi-regole": ("Concede o intende concedere un immobile in locazione breve?", "Contratto, codice identificativo, regolamento condominiale e inadempimenti degli ospiti possono essere esaminati in sede di colloquio. Lo Studio ha sede a Vigevano; previo appuntamento telefonico, l'Avv. Pernorio riceve anche a Courmayeur, in Via Roma."),
     "guida-lavoro-stagionale-diritti": ("Ha concluso un rapporto di lavoro stagionale?", "Sulla base del contratto e delle buste paga è possibile verificare la corretta corresponsione di retribuzione, straordinari e TFR, nonché la sussistenza del diritto di precedenza per la stagione successiva."),
 }
 

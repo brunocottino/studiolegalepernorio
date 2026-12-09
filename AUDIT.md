@@ -13,13 +13,13 @@ Pagine HTML: 84, indicizzabili: 80.
 ## Info (8)
 
 - `attivita`: testo visibile al 12% dell'HTML (token weight)
-- `contatti`: testo visibile al 14% dell'HTML (token weight)
+- `contatti`: testo visibile al 15% dell'HTML (token weight)
 - `cookie`: testo visibile al 12% dell'HTML (token weight)
 - `domiciliazioni`: testo visibile al 10% dell'HTML (token weight)
 - `strumenti`: testo visibile al 14% dell'HTML (token weight)
 - `strumento-calcolo-quote-eredita`: testo visibile al 14% dell'HTML (token weight)
 - `strumento-scadenze-multa`: testo visibile al 14% dell'HTML (token weight)
-- `studio`: testo visibile al 14% dell'HTML (token weight)
+- `studio`: testo visibile al 15% dell'HTML (token weight)
 
 ## Note
 

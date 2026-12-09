@@ -11,8 +11,8 @@ DESCRIPTION = ("Avvocato civilista a Milano, su appuntamento: separazioni e figl
                "debiti con banche, lavoro. Avv. Daniela Pernorio, Tribunale di Milano.")
 LABEL = "Dove riceviamo · Milano"
 H1 = "Avvocato a Milano"
-LEAD = ("L'Avv. Daniela Pernorio riceve a Milano, previo appuntamento, e presta assistenza davanti al Tribunale di Milano "
-        "in materia di famiglia, successioni, locazioni, obbligazioni e lavoro.")
+LEAD = ("Ove necessario, l'Avv. Daniela Pernorio riceve a Milano, previo appuntamento telefonico, "
+        "e presta assistenza davanti al Tribunale di Milano in materia di famiglia, successioni, locazioni, obbligazioni e lavoro.")
 
 TEMI = [
     ("attivita-separazione-divorzio", "Separazione e divorzio", "consensuale, giudiziale, negoziazione assistita"),
@@ -27,10 +27,10 @@ TEMI = [
 ]
 
 CORPO = """
-<p>Lo Studio Legale Pernorio presta a Milano assistenza e consulenza in materia civile a privati e famiglie. Ogni pratica è seguita personalmente dall'Avv. Daniela Pernorio, dal primo colloquio fino alla sua definizione.</p>
+<p>Lo Studio Legale Pernorio ha sede a Vigevano, in Via Egidio Sacchetti 14, e presta assistenza e consulenza in materia civile anche a clienti di Milano e dell'area metropolitana. Ove necessario, l'Avv. Daniela Pernorio riceve a Milano, previo appuntamento telefonico. Ogni pratica è seguita personalmente dall'avvocato, dal primo colloquio fino alla sua definizione.</p>
 
 <h2>Appuntamenti</h2>
-<p>Gli incontri a Milano si fissano, in giorni da concordare, contattando lo Studio al numero <a href="tel:+390381386276">0381 386276</a> oppure scrivendo all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>. L'Avv. Pernorio riceve inoltre a <a href='/contatti'>Vigevano</a> e a <a href='/avvocato-courmayeur'>Courmayeur</a>; il primo colloquio può svolgersi anche in <a href='/colloquio-online'>videoconferenza</a>.</p>
+<p>Gli incontri si fissano, in giorni da concordare, contattando lo Studio al numero <a href="tel:+390381386276">0381 386276</a> oppure scrivendo all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>. In alternativa, il colloquio può svolgersi presso la sede di <a href='/contatti'>Vigevano</a> oppure in <a href='/colloquio-online'>videoconferenza su Microsoft Teams</a>.</p>
 
 <h2>Materie</h2>
 <ul>__TEMI__</ul>
@@ -49,9 +49,9 @@ CORPO = """
 
 FAQ = [
     ("Come si fissa un appuntamento a Milano?",
-     "Contattando lo Studio al numero 0381 386276 oppure scrivendo a daniela.pernorio@gmail.com. La data dell'incontro viene concordata con il cliente."),
+     "Previo appuntamento telefonico allo 0381 386276, oppure scrivendo a daniela.pernorio@gmail.com. La data dell'incontro viene concordata con il cliente."),
     ("Lo Studio patrocina davanti al Tribunale di Milano?",
      "Sì. L'Avv. Pernorio patrocina abitualmente davanti al Tribunale di Milano, oltre che ai Tribunali di Pavia e di Novara."),
     ("È possibile svolgere il primo colloquio a distanza?",
-     "Sì, il primo colloquio può svolgersi in videoconferenza. La documentazione e gli aggiornamenti sulla pratica possono essere gestiti tramite email e PEC."),
+     "Sì, il primo colloquio può svolgersi in videoconferenza su Microsoft Teams. La documentazione e gli aggiornamenti sulla pratica possono essere gestiti tramite email e PEC."),
 ]
