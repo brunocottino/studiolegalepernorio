@@ -132,6 +132,8 @@
     if (A.conD.length) righe.push("<b>Visite entro 22 km dallo Studio: " + A.zona.length + "</b> su " + A.conD.length + " con posizione nota (" + Math.round(A.zona.length / A.conD.length * 100) +
       "%). Contatti da chi è in zona: <b>" + A.conZonaC.length + "</b>. È l'obiettivo principale.");
     else righe.push("La distanza dallo Studio viene misurata dalla prossima pubblicazione: il dato apparirà con le visite successive.");
+    var mil = A.ing.filter(function (x) { return x.p === "/avvocato-milano"; }).length, milC = A.con.filter(function (x) { return x.i === "/avvocato-milano"; }).length;
+    righe.push("Milano: <b>" + mil + "</b> visite entrate dalla pagina di Milano, <b>" + milC + "</b> contatti partiti da lì.");
     righe.push("Courmayeur: <b>" + A.cmy.length + "</b> visite dalla Valle d'Aosta o sulla pagina di Courmayeur, <b>" + A.cmyC.length + "</b> contatti.");
     righe.push("Visite dalla Scheda Google (Maps): <b>" + A.scheda.length + "</b> contro " + P.scheda.length + " del periodo prima. Sono quasi tutte persone della zona, anche quando il telefono non dà la posizione.");
     righe.push("Ingressi sulle pagine locali (materie e comuni): <b>" + A.locali.length + "</b> su " + A.ing.length + ". È il numero che deve crescere: sono le ricerche di chi cerca un avvocato in zona.");

@@ -1,6 +1,6 @@
 # Audit del sito (dist/)
 
-Pagine HTML: 83, indicizzabili: 79.
+Pagine HTML: 84, indicizzabili: 80.
 
 ## Errore (0)
 
@@ -10,14 +10,13 @@ Pagine HTML: 83, indicizzabili: 79.
 
 - Nessuno
 
-## Info (9)
+## Info (8)
 
 - `attivita`: testo visibile al 12% dell'HTML (token weight)
-- `contatti`: testo visibile al 13% dell'HTML (token weight)
+- `contatti`: testo visibile al 14% dell'HTML (token weight)
 - `cookie`: testo visibile al 12% dell'HTML (token weight)
-- `domiciliazioni`: testo visibile al 9% dell'HTML (token weight)
-- `strumenti`: testo visibile al 13% dell'HTML (token weight)
-- `strumento-calcolo-imposta-successione`: testo visibile al 15% dell'HTML (token weight)
+- `domiciliazioni`: testo visibile al 10% dell'HTML (token weight)
+- `strumenti`: testo visibile al 14% dell'HTML (token weight)
 - `strumento-calcolo-quote-eredita`: testo visibile al 14% dell'HTML (token weight)
 - `strumento-scadenze-multa`: testo visibile al 14% dell'HTML (token weight)
 - `studio`: testo visibile al 14% dell'HTML (token weight)
@@ -25,8 +24,8 @@ Pagine HTML: 83, indicizzabili: 79.
 ## Note
 
 - `guida-domiciliazioni-tribunale-pavia` ha un solo link interno in entrata
-- Pagine dei comuni: somiglianza massima 45% (avvocato-gravellona-lomellina / avvocato-parona); soglia di allarme 50%
-- Grafo delle entità: /#studio citato in 80 pagine, /#avvocato citato in 50 pagine, /#sito citato in 80 pagine; 79 pagine con nodo WebPage proprio
+- Pagine dei comuni: somiglianza massima 46% (avvocato-gravellona-lomellina / avvocato-parona); soglia di allarme 50%
+- Grafo delle entità: /#studio citato in 81 pagine, /#avvocato citato in 51 pagine, /#sito citato in 81 pagine; 80 pagine con nodo WebPage proprio
 - Tutte le guide citano le fonti normative su Normattiva
-- Ricerca: 79 pagine, 650 passaggi; 30 domande di prova su 30 trovano la pagina giusta tra le prime tre
-- Token weight più basso: domiciliazioni 9%, 404 10%, grazie 10%
+- Ricerca: 80 pagine, 658 passaggi; 30 domande di prova su 30 trovano la pagina giusta tra le prime tre
+- Token weight più basso: domiciliazioni 10%, 404 11%, grazie 11%

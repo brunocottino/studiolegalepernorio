@@ -68,7 +68,7 @@
       else if (d.comune && location.pathname !== d.comune.url) t = "Da " + d.comune.nome + " allo Studio: " + d.comune.min + " in auto. <a href=\"" + d.comune.url + "\">Avvocato per chi vive a " + d.comune.nome + "</a>";
       else if (d.comune) t = "";
       else if (d.fascia === "Entro 22 km") t = "È a meno di mezz'ora dallo Studio, a Vigevano. <a href=\"/contatti\">Come arrivare e orari</a>";
-      else if (d.incerta) t = "Lo Studio riceve su appuntamento a Vigevano, in Via Egidio Sacchetti 14 (<a href=\"https://www.google.com/maps/dir/?api=1&destination=Via+Egidio+Sacchetti+14%2C+27029+Vigevano+PV\" target=\"_blank\" rel=\"noopener\">indicazioni</a>). Se è lontano, il primo colloquio si può fare anche online. <a href=\"/colloquio-online\">Colloquio online</a>";
+      else if (d.incerta) t = "Lo Studio riceve a Vigevano, in Via Egidio Sacchetti 14 (<a href=\"https://www.google.com/maps/dir/?api=1&destination=Via+Egidio+Sacchetti+14%2C+27029+Vigevano+PV\" target=\"_blank\" rel=\"noopener\">indicazioni</a>), e su appuntamento anche a <a href=\"/avvocato-milano\">Milano</a>. Se è lontano, il primo colloquio si può fare anche online. <a href=\"/colloquio-online\">Colloquio online</a>";
       else if (d.fascia) t = "Non abita vicino a Vigevano? Il primo colloquio si può fare online, in videochiamata, con i documenti inviati prima. <a href=\"/colloquio-online\">Colloquio online</a>";
       if (!t) return;
       for (var i = 0; i < box.length; i++) { box[i].innerHTML = t; box[i].hidden = false; }

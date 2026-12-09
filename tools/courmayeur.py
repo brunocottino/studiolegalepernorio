@@ -2,7 +2,7 @@
 """Courmayeur: l'avvocato riceve anche lì, su appuntamento (dicembre 2026).
 
 Scelte:
-- nessun indirizzo: come riferimento c'è il centro del paese, il luogo esatto si comunica con l'appuntamento;
+- nessun indirizzo: come riferimento c'è il centro del paese, appuntamento per telefono o mail;
 - non in evidenza in home: pagina dedicata, chip "Dove riceviamo", piè di pagina, contatti, dati strutturati;
 - tre guide utili sia a chi vive in Valle d'Aosta sia a chi ha una seconda casa in montagna (traffico nazionale).
 """
@@ -39,7 +39,7 @@ CORPO = """
 <p>L'Avv. Daniela Pernorio riceve <strong>anche a Courmayeur, in centro</strong>, previo appuntamento, per tutti coloro che, <strong>residenti e non</strong>, abbiano necessità di assistenza nelle materie indicate qui sotto.</p>
 
 <h2>Come fissare l'appuntamento</h2>
-<p>L'incontro si fissa con una <strong>telefonata</strong> allo <a href="tel:+390381386276">0381 386276</a> o con una <strong>mail</strong> a <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare. Il luogo esatto viene indicato al momento della conferma.</p>
+<p>L'incontro si fissa con una <strong>telefonata</strong> allo <a href="tel:+390381386276">0381 386276</a> o con una <strong>mail</strong> a <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare.</p>
 <p>Chi non ha la possibilità di presentarsi a Courmayeur può essere ricevuto <strong>a Milano</strong>, <strong>a Vigevano</strong> o <strong>in provincia di Pavia</strong>.</p>
 
 <h2>Le materie</h2>
@@ -61,8 +61,6 @@ FAQ = [
      "Con una telefonata allo 0381 386276 o con una mail a daniela.pernorio@gmail.com. Il giorno dell'incontro si concorda insieme."),
     ("Se non posso venire a Courmayeur?",
      "L'avvocato riceve anche a Milano, a Vigevano e in provincia di Pavia."),
-    ("Qual è l'indirizzo a Courmayeur?",
-     "Si riceve in centro a Courmayeur. Il luogo esatto viene comunicato quando si fissa l'appuntamento."),
     ("Ho una seconda casa a Courmayeur ma vivo in Lombardia: quale tribunale è competente?",
      "Per le questioni sull'immobile, come confini, condominio o divisione ereditaria, è di regola competente il Tribunale di Aosta. Per altre questioni, come un contratto o un credito, può esserlo anche il tribunale di residenza. Lo Studio segue entrambe le sedi."),
     ("Posso seguire la pratica a distanza?",

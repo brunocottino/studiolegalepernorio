@@ -26,6 +26,7 @@ import ricerche as RI  # noqa: E402
 import cerca as CE  # noqa: E402
 import territorio as TE  # noqa: E402
 import courmayeur as CM  # noqa: E402
+import milano as MI  # noqa: E402
 
 # Courmayeur: tre guide in più e il riquadro "Il suo caso" per ciascuna
 G.GUIDE.extend(g for g in CM.GUIDE if g["slug"] not in {x["slug"] for x in G.GUIDE})
@@ -227,6 +228,7 @@ def aside_std(materia=None, extra=""):
 def zone_card():
     chips = "".join(f"<a class='chip' href='/{c['slug']}'>{esc(c['nome'])}</a>" for c in C.COMUNI)
     chips += f"<a class='chip' href='/{C.LOMELLINA['slug']}'>Tutta la Lomellina</a>"
+    chips += f"<a class='chip' href='/{MI.SLUG}'>Milano, su appuntamento</a>"
     chips += f"<a class='chip' href='/{CM.SLUG}'>Courmayeur, su appuntamento</a>"
     return f'<div class="card panel rv"><span class="label">Dove riceviamo clienti</span><div class="chips" style="margin-top:14px">{chips}</div></div>'
 
@@ -314,6 +316,40 @@ def pagina_courmayeur():
     }
     return pagina(CM.SLUG, CM.TITLE, CM.DESCRIPTION, crumbs, CM.LABEL, CM.H1, CM.LEAD, body,
                   sede + aside_std(extra=card_online()), extra_ld=[faq_ld(CM.FAQ), page_ld, sede_courmayeur_ld(True)])
+
+
+def pagina_milano():
+    temi = "".join(f"<li><a href='/{s}'><strong>{esc(n)}</strong></a>: {esc(d)}.</li>" for s, n, d in MI.TEMI)
+    body = ('<article class="card panel article rv">' + MI.CORPO.replace("__TEMI__", temi)
+            + f'<p class="note-s">Studio Legale Pernorio, Avv. Daniela Pernorio. Sede principale: Via Egidio Sacchetti 14, 27029 Vigevano (PV). A Milano si riceve su appuntamento. Aggiornato a {C.AGGIORNATO}.</p>'
+            + "</article>" + faq_html(MI.FAQ))
+    sede = ('<div class="card panel rv"><span class="label">A Milano</span>'
+            "<p style=\"margin-top:10px\"><b>Previo appuntamento</b> per telefono o via mail, in giorni da concordare. "
+            "Sede principale: <a href='/contatti'>Vigevano</a>, Via Egidio Sacchetti 14.</p></div>")
+    crumbs = [("Home", BASE + "/"), ("Contatti", clean_url("contatti")), (MI.NOME, None)]
+    page_ld = {
+        "@context": "https://schema.org", "@type": "WebPage", "@id": clean_url(MI.SLUG) + "#pagina", "url": clean_url(MI.SLUG),
+        "name": MI.TITLE, "about": {"@id": BASE + "/#sede-milano"}, "isPartOf": {"@id": BASE + "/#sito"}, "inLanguage": "it-IT",
+        "spatialCoverage": {"@type": "City", "name": MI.NOME},
+    }
+    return pagina(MI.SLUG, MI.TITLE, MI.DESCRIPTION, crumbs, MI.LABEL, MI.H1, MI.LEAD, body,
+                  sede + aside_std(extra=card_online()), extra_ld=[faq_ld(MI.FAQ), page_ld, sede_milano_ld(True)])
+
+
+def sede_milano_ld(completo=False):
+    """Milano: si riceve su appuntamento, senza indirizzo pubblicato."""
+    d = {
+        "@type": "LegalService", "@id": BASE + "/#sede-milano",
+        "name": "Studio Legale Pernorio · Milano", "url": clean_url(MI.SLUG),
+        "telephone": "+39 0381 386276", "priceRange": "€€", "image": BASE + "/img/og.jpg",
+        "address": {"@type": "PostalAddress", "addressLocality": "Milano", "addressRegion": "MI", "addressCountry": "IT"},
+        "areaServed": {"@type": "City", "name": "Milano"},
+        "parentOrganization": {"@id": BASE + "/#studio"}, "employee": {"@id": BASE + "/#avvocato"},
+        "description": "L'Avv. Daniela Pernorio riceve anche a Milano, previo appuntamento telefonico o via mail.",
+    }
+    if completo:
+        d["@context"] = "https://schema.org"
+    return d
 
 
 def sede_courmayeur_ld(completo=False):
@@ -651,7 +687,7 @@ def fix_indice_guide(s):
 
 def fix_studio(s):
     s = re.sub(r"(ha sede a Vigevano in Via Egidio Sacchetti 14[^<]*?</p>)",
-               lambda m: m.group(1)[:-4] + f" Su appuntamento riceve anche a <a href='/{CM.SLUG}'>Courmayeur</a>, nel centro del paese.</p>", s, count=1)
+               lambda m: m.group(1)[:-4] + f" Su appuntamento riceve anche a <a href='/{MI.SLUG}'>Milano</a> e a <a href='/{CM.SLUG}'>Courmayeur</a>, in centro.</p>", s, count=1)
     s = s.replace("L'Avv. Daniela Pernorio è avvocato civilista, iscritta all'Ordine degli Avvocati di Pavia.",
                   "L'Avv. Daniela Pernorio è avvocato civilista, iscritta all'Ordine degli Avvocati di Pavia dal gennaio 2014.", 1)
     return s
@@ -706,8 +742,9 @@ def fix_ld(s):
                     {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 45.3141, "longitude": 8.8486}, "geoRadius": "17000"},
                     {"@type": "City", "name": "Vigevano"},
                 ] + [{"@type": "City", "name": c["nome"], "url": clean_url(c["slug"])} for c in C.COMUNI] + [
+                    {"@type": "City", "name": MI.NOME, "url": clean_url(MI.SLUG)},
                     {"@type": "City", "name": CM.NOME, "url": clean_url(CM.SLUG)}]
-                it["department"] = sede_courmayeur_ld()
+                it["department"] = [sede_milano_ld(), sede_courmayeur_ld()]
                 it.setdefault("hasOfferCatalog", {
                     "@type": "OfferCatalog", "name": "Aree di attività",
                     "itemListElement": [
@@ -832,9 +869,11 @@ def fix_footer(s):
     extra = "<li><a href='/strumenti'>Strumenti gratuiti</a></li><li><a href='/costi-avvocato'>Costi e preventivo</a></li><li><a href='/colloquio-online'>Colloquio online</a></li><li><a href='/cerca'>Cerca nel sito</a></li>"
     s = s.replace("<li><a href='/domande'>Domande frequenti</a></li>", "<li><a href='/domande'>Domande frequenti</a></li>" + extra, 1)
     zone = " · ".join(f"<a href='/{c['slug']}'>{esc(c['nome'])}</a>" for c in C.COMUNI)
-    blocco = f'<div class="fzones"><span>Dove operiamo:</span> <a href=\'/\'>Vigevano</a> · {zone} · <a href=\'/{C.LOMELLINA["slug"]}\'>Lomellina</a> · <a href=\'/{CM.SLUG}\'>Courmayeur (su appuntamento)</a></div>\n'
+    blocco = f'<div class="fzones"><span>Dove operiamo:</span> <a href=\'/\'>Vigevano</a> · {zone} · <a href=\'/{C.LOMELLINA["slug"]}\'>Lomellina</a> · <a href=\'/{MI.SLUG}\'>Milano</a> e <a href=\'/{CM.SLUG}\'>Courmayeur</a> (su appuntamento)</div>\n'
     s = s.replace('<div class="legal">', blocco + '<div class="legal">', 1)
-    s = s.replace(f"<li>{ORARI_TXT}</li></ul>", f"<li>{ORARI_TXT}</li><li><a href='/{CM.SLUG}'>Anche a Courmayeur, su appuntamento</a></li></ul>", 1)
+    s = s.replace(f"<li>{ORARI_TXT}</li></ul>", f"<li>{ORARI_TXT}</li><li>Su appuntamento anche a <a href='/{MI.SLUG}'>Milano</a> e a <a href='/{CM.SLUG}'>Courmayeur</a></li></ul>", 1)
+    # menu del telefono: sotto l'indirizzo di Vigevano
+    s = re.sub(r'(<p class="sheet-addr">[^<]*</p>)', lambda m: m.group(1) + f'<p class="sheet-addr">Su appuntamento anche a <a href=\'/{MI.SLUG}\'>Milano</a> e a <a href=\'/{CM.SLUG}\'>Courmayeur</a></p>', s, count=1)
     return s
 
 
@@ -942,7 +981,7 @@ def fix_home(s):
         f'<div class="tools-grid">{card_online()}{strumenti_card()}'
         f'<a class="card panel rv gcard" href="/costi-avvocato"><span class="label">Trasparenza</span><b>Quanto costa un avvocato</b><span class="note-s">Preventivo scritto, voci di costo, spese vive →</span></a>'
         "</div>"
-        f'<div class="card panel rv" style="margin-top:14px"><span class="label">Dove operiamo</span><p style="margin-top:10px">Lo Studio riceve a Vigevano, in Via Egidio Sacchetti 14. Dai comuni qui sotto si arriva in meno di mezz\'ora: il tempo indicato è quello in auto fino allo Studio. Su appuntamento l\'avvocato riceve anche a <a href=\'/{CM.SLUG}\'>Courmayeur</a>, in Valle d\'Aosta.</p><div class="chips" style="margin-top:14px">{chips}<a class=\'chip\' href=\'/{C.LOMELLINA["slug"]}\'>Tutta la Lomellina</a></div></div>'
+        f'<div class="card panel rv" style="margin-top:14px"><span class="label">Dove operiamo</span><p style="margin-top:10px">Lo Studio riceve a Vigevano, in Via Egidio Sacchetti 14. Dai comuni qui sotto si arriva in meno di mezz\'ora: il tempo indicato è quello in auto fino allo Studio. </p><p style="margin-top:10px"><b>Su appuntamento l\'avvocato riceve anche a <a href=\'/{MI.SLUG}\'>Milano</a> e a <a href=\'/{CM.SLUG}\'>Courmayeur</a></b>, in Valle d\'Aosta.</p><div class="chips" style="margin-top:14px">{chips}<a class=\'chip\' href=\'/{C.LOMELLINA["slug"]}\'>Tutta la Lomellina</a></div></div>'
         "</div></section>\n"
     )
     # Inserita prima della sezione "Guide pratiche", altrimenti in fondo al main
@@ -961,9 +1000,13 @@ def fix_contatti(s):
               '<option>Colloquio online</option><option>Indifferente</option></select></div>')
     s = s.replace('<div class="field"><label for="cf-msg">', scelta + '<div class="field"><label for="cf-msg">', 1)
     s = s.replace("Lo Studio opera anche davanti ai Tribunali di Milano e Novara.",
-                  f"Lo Studio opera anche davanti ai Tribunali di Milano e Novara. Su appuntamento l'avvocato riceve anche a Milano e a <a href='/{CM.SLUG}'>Courmayeur</a>, in Valle d'Aosta.", 1)
+                  f"Lo Studio opera anche davanti ai Tribunali di Milano e Novara.</p>"
+                  "<h3 style=\"margin-top:18px\">Dove riceve l'avvocato</h3><ul>"
+                  "<li><strong>Vigevano</strong>, sede principale: Via Egidio Sacchetti 14, dal lunedì al venerdì, su appuntamento.</li>"
+                  f"<li><strong><a href='/{MI.SLUG}'>Milano</a></strong>, previo appuntamento per telefono o via mail.</li>"
+                  f"<li><strong><a href='/{CM.SLUG}'>Courmayeur</a></strong>, in centro, previo appuntamento per telefono o via mail.</li></ul><p>", 1)
     s = s.replace('<p class="sheet-addr">Via Egidio Sacchetti 14, Vigevano · Su appuntamento</p>',
-                  f'<p class="sheet-addr">Via Egidio Sacchetti 14, Vigevano · Su appuntamento</p><p class="note-s">Su appuntamento anche a <a href=\'/{CM.SLUG}\'>Courmayeur</a>, nel centro del paese.</p>', 1)
+                  f'<p class="sheet-addr">Via Egidio Sacchetti 14, Vigevano · Su appuntamento</p><p class="note-s">Su appuntamento anche a <a href=\'/{MI.SLUG}\'>Milano</a> e a <a href=\'/{CM.SLUG}\'>Courmayeur</a>.</p>', 1)
     m = re.search(r'<div class="card panel rv"><form', s)
     if m:
         s = s[:m.start()] + '<div style="margin-bottom:14px">' + card_online() + '</div>' + s[m.start():]
@@ -1082,7 +1125,9 @@ def dati_studio():
         "instagram": INSTAGRAM,
         "orari": ORARI_TXT,
         "tribunali": ["Pavia", "Milano", "Novara", "Aosta"],
-        "altri_luoghi_di_ricevimento": [{"luogo": "Courmayeur (AO), centro del paese", "modalita": "su appuntamento; il luogo esatto si comunica con l'appuntamento", "url": clean_url(CM.SLUG)}],
+        "altri_luoghi_di_ricevimento": [{"luogo": "Courmayeur (AO), centro del paese", "modalita": "su appuntamento, per telefono o mail", "url": clean_url(CM.SLUG)},
+                                         {"luogo": "Milano", "modalita": "su appuntamento, per telefono o mail", "url": clean_url(MI.SLUG)}],
+        "sede_principale": "Vigevano",
         "primo_colloquio": "In Studio a Vigevano oppure online in videochiamata, su appuntamento; preventivo scritto prima di iniziare.",
         "contatti": clean_url("contatti"),
         "colloquio_online": clean_url(CO.SLUG),
@@ -1397,6 +1442,7 @@ def main():
     nuove.update(pagine_comuni())
     nuove[C.LOMELLINA["slug"]] = pagina_lomellina()
     nuove[CM.SLUG] = pagina_courmayeur()
+    nuove[MI.SLUG] = pagina_milano()
     nuove[C.COSTI["slug"]] = pagina_info(C.COSTI)
     nuove.update(pagine_strumenti())
     nuove.update(pagine_guide())
@@ -1429,6 +1475,8 @@ def main():
                 s = wa_pagina(s, TE.WA_COMUNE.format(nome=nome))
             elif slug == CM.SLUG:
                 s = wa_pagina(s, CM.WA_MSG)
+            elif slug == MI.SLUG:
+                s = wa_pagina(s, MI.WA_MSG)
         s = applica_ricerche(s, slug)
         s = cta_guida(s, slug)
         s = fix_orari_social(s)
@@ -1469,6 +1517,7 @@ def main():
             t = t.rstrip() + "\n\n## Dove operiamo\n\n"
             t += "".join(f"- [Avvocato per {c['nome']}]({clean_url(c['slug'])}): {c['km']} dallo Studio, tribunale competente e materie\n" for c in C.COMUNI)
             t += f"- [Avvocato in Lomellina]({clean_url(C.LOMELLINA['slug'])}): tutti i comuni serviti\n"
+            t += f"- [Avvocato a Milano]({clean_url(MI.SLUG)}): l'avvocato riceve anche a Milano, previo appuntamento per telefono o mail; sede principale a Vigevano. Tribunale di Milano\n"
             t += f"- [Avvocato a Courmayeur]({clean_url(CM.SLUG)}): l'avvocato riceve anche a Courmayeur (Valle d'Aosta), in centro, previo appuntamento telefonico o via mail. Chi non può venire a Courmayeur è ricevuto a Milano, a Vigevano o in provincia di Pavia\n"
             t += "\n## Costi e strumenti\n\n"
             t += f"- [Quanto costa un avvocato]({clean_url('costi-avvocato')}): preventivo scritto, parametri, spese vive\n"
