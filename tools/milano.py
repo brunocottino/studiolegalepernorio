@@ -30,7 +30,7 @@ CORPO = """
 <p>Lo Studio Legale Pernorio presta a Milano assistenza e consulenza in materia civile a privati e famiglie. Ogni pratica è seguita personalmente dall'Avv. Daniela Pernorio, dal primo colloquio fino alla sua definizione.</p>
 
 <h2>Appuntamenti</h2>
-<p>Gli incontri a Milano si fissano previo appuntamento, contattando lo Studio al numero <a href="tel:+390381386276">0381 386276</a> oppure all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare. L'Avv. Pernorio riceve inoltre a <a href='/contatti'>Vigevano</a> e a <a href='/avvocato-courmayeur'>Courmayeur</a>; il primo colloquio può svolgersi anche in <a href='/colloquio-online'>videoconferenza</a>.</p>
+<p>Gli incontri a Milano si fissano, in giorni da concordare, contattando lo Studio al numero <a href="tel:+390381386276">0381 386276</a> oppure scrivendo all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>. L'Avv. Pernorio riceve inoltre a <a href='/contatti'>Vigevano</a> e a <a href='/avvocato-courmayeur'>Courmayeur</a>; il primo colloquio può svolgersi anche in <a href='/colloquio-online'>videoconferenza</a>.</p>
 
 <h2>Materie</h2>
 <ul>__TEMI__</ul>

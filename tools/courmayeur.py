@@ -39,8 +39,8 @@ CORPO = """
 <p>L'Avv. Daniela Pernorio riceve <strong>a Courmayeur, in centro</strong>, previo appuntamento, tutti coloro che, <strong>residenti e non</strong>, necessitino di assistenza nelle materie di seguito indicate.</p>
 
 <h2>Appuntamenti</h2>
-<p>Gli incontri si fissano previo contatto telefonico al numero <a href="tel:+390381386276">0381 386276</a> oppure all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare.</p>
-<p>A chi non abbia la possibilità di recarsi a Courmayeur, l'Avv. Pernorio riceve <strong>a Milano</strong>, <strong>a Vigevano</strong> e <strong>in provincia di Pavia</strong>.</p>
+<p>Gli incontri si fissano, in giorni da concordare, contattando lo Studio al numero <a href="tel:+390381386276">0381 386276</a> oppure scrivendo all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>.</p>
+<p>Chi non abbia la possibilità di recarsi a Courmayeur può essere ricevuto dall'Avv. Pernorio <strong>a Milano</strong>, <strong>a Vigevano</strong> e <strong>in provincia di Pavia</strong>.</p>
 
 <h2>Materie</h2>
 <ul>__TEMI__</ul>
