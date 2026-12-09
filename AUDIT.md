@@ -28,4 +28,4 @@ Pagine HTML: 84, indicizzabili: 80.
 - Grafo delle entità: /#studio citato in 81 pagine, /#avvocato citato in 51 pagine, /#sito citato in 81 pagine; 80 pagine con nodo WebPage proprio
 - Tutte le guide citano le fonti normative su Normattiva
 - Ricerca: 80 pagine, 658 passaggi; 30 domande di prova su 30 trovano la pagina giusta tra le prime tre
-- Token weight più basso: domiciliazioni 10%, 404 11%, grazie 11%
+- Token weight più basso: domiciliazioni 10%, 404 10%, grazie 11%
