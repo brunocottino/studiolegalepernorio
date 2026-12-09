@@ -957,11 +957,11 @@ def fix_home(s):
 def fix_contatti(s):
     s = s.replace('<aside', '<aside', 1)
     scelta = ('<div class="field"><label for="cf-sede">Dove preferisce incontrare l\'avvocato</label>'
-              '<select id="cf-sede" name="sede"><option>Studio di Vigevano</option><option>Courmayeur, su appuntamento</option>'
+              '<select id="cf-sede" name="sede"><option>Studio di Vigevano</option><option>Milano, su appuntamento</option><option>Courmayeur, su appuntamento</option>'
               '<option>Colloquio online</option><option>Indifferente</option></select></div>')
     s = s.replace('<div class="field"><label for="cf-msg">', scelta + '<div class="field"><label for="cf-msg">', 1)
     s = s.replace("Lo Studio opera anche davanti ai Tribunali di Milano e Novara.",
-                  f"Lo Studio opera anche davanti ai Tribunali di Milano e Novara. Su appuntamento l'avvocato riceve anche a <a href='/{CM.SLUG}'>Courmayeur</a>, in Valle d'Aosta.", 1)
+                  f"Lo Studio opera anche davanti ai Tribunali di Milano e Novara. Su appuntamento l'avvocato riceve anche a Milano e a <a href='/{CM.SLUG}'>Courmayeur</a>, in Valle d'Aosta.", 1)
     s = s.replace('<p class="sheet-addr">Via Egidio Sacchetti 14, Vigevano · Su appuntamento</p>',
                   f'<p class="sheet-addr">Via Egidio Sacchetti 14, Vigevano · Su appuntamento</p><p class="note-s">Su appuntamento anche a <a href=\'/{CM.SLUG}\'>Courmayeur</a>, nel centro del paese.</p>', 1)
     m = re.search(r'<div class="card panel rv"><form', s)
