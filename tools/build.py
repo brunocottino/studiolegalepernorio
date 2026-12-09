@@ -304,8 +304,8 @@ def pagina_courmayeur():
         + "</article>" + faq_html(CM.FAQ)
     )
     sede = ('<div class="card panel rv"><span class="label">A Courmayeur</span>'
-            "<p style=\"margin-top:10px\"><b>Centro del paese, su appuntamento.</b> Il luogo esatto viene indicato quando si fissa l'incontro. "
-            "In alternativa: <a href='/contatti'>Studio di Vigevano</a> o <a href='/colloquio-online'>colloquio online</a>.</p></div>")
+            "<p style=\"margin-top:10px\"><b>In centro, previo appuntamento</b> per telefono o via mail, in giorni da concordare. "
+            "Chi non può venire a Courmayeur è ricevuto a Milano, a Vigevano o in provincia di Pavia.</p></div>")
     crumbs = [("Home", BASE + "/"), ("Dove operiamo", clean_url(C.LOMELLINA["slug"])), (CM.NOME, None)]
     page_ld = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": clean_url(CM.SLUG) + "#pagina", "url": clean_url(CM.SLUG),
@@ -325,10 +325,10 @@ def sede_courmayeur_ld(completo=False):
         "image": BASE + "/img/og.jpg",
         "address": {"@type": "PostalAddress", "addressLocality": "Courmayeur", "postalCode": CM.CAP, "addressRegion": "AO", "addressCountry": "IT"},
         "geo": {"@type": "GeoCoordinates", "latitude": CM.CENTRO[0], "longitude": CM.CENTRO[1]},
-        "areaServed": [{"@type": "City", "name": n} for n in ["Courmayeur"] + CM.VICINI] + [{"@type": "State", "name": "Valle d'Aosta"}],
+        "areaServed": {"@type": "City", "name": "Courmayeur"},
         "parentOrganization": {"@id": BASE + "/#studio"},
         "employee": {"@id": BASE + "/#avvocato"},
-        "description": "L'Avv. Daniela Pernorio riceve a Courmayeur, nel centro del paese, su appuntamento.",
+        "description": "L'Avv. Daniela Pernorio riceve a Courmayeur, in centro, previo appuntamento telefonico o via mail.",
     }
     if completo:
         d["@context"] = "https://schema.org"
@@ -1469,7 +1469,7 @@ def main():
             t = t.rstrip() + "\n\n## Dove operiamo\n\n"
             t += "".join(f"- [Avvocato per {c['nome']}]({clean_url(c['slug'])}): {c['km']} dallo Studio, tribunale competente e materie\n" for c in C.COMUNI)
             t += f"- [Avvocato in Lomellina]({clean_url(C.LOMELLINA['slug'])}): tutti i comuni serviti\n"
-            t += f"- [Avvocato a Courmayeur]({clean_url(CM.SLUG)}): l'avvocato riceve anche a Courmayeur (Valle d'Aosta), nel centro del paese, su appuntamento. Tribunale di Aosta\n"
+            t += f"- [Avvocato a Courmayeur]({clean_url(CM.SLUG)}): l'avvocato riceve anche a Courmayeur (Valle d'Aosta), in centro, previo appuntamento telefonico o via mail. Chi non può venire a Courmayeur è ricevuto a Milano, a Vigevano o in provincia di Pavia\n"
             t += "\n## Costi e strumenti\n\n"
             t += f"- [Quanto costa un avvocato]({clean_url('costi-avvocato')}): preventivo scritto, parametri, spese vive\n"
             t += f"\n## Colloquio online\n\n- [Colloquio online con l'avvocato]({clean_url(CO.SLUG)}): videochiamata dal browser o WhatsApp, invio documenti, riepilogo e preventivo scritto\n"

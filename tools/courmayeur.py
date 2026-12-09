@@ -11,7 +11,7 @@ SLUG = "avvocato-courmayeur"
 NOME = "Courmayeur"
 CENTRO = (45.7966, 6.9694)  # centro del paese, Via Roma
 CAP = "11013"
-VICINI = ["Pré-Saint-Didier", "La Thuile", "Morgex", "La Salle", "Aosta"]
+VICINI = []  # si riceve a Courmayeur: nessun comune vicino indicato (richiesta del 09/12/2026)
 
 WA_MSG = "Buongiorno Avvocato, vorrei fissare un appuntamento a Courmayeur."
 INDICAZIONI = "https://www.google.com/maps/search/?api=1&query=Courmayeur%2C+AO"
@@ -21,8 +21,8 @@ DESCRIPTION = ("Avvocato civilista a Courmayeur, su appuntamento: seconde case, 
                "incidenti sulle piste, lavoro stagionale. Avv. Daniela Pernorio, Tribunale di Aosta.")
 LABEL = "Dove operiamo · Courmayeur"
 H1 = "Avvocato a Courmayeur, su appuntamento"
-LEAD = ("L'Avv. Daniela Pernorio riceve anche a Courmayeur, nel centro del paese, su appuntamento. "
-        "Per chi vive in Valle d'Aosta e per chi qui ha una casa, ma abita altrove.")
+LEAD = ("L'Avv. Daniela Pernorio riceve anche a Courmayeur, in centro, previo appuntamento telefonico, "
+        "per residenti e non residenti.")
 
 TEMI = [
     ("attivita-locazioni-comodato", "Affitti e affitti brevi", "contratti, affitti turistici, cauzioni, canoni non pagati"),
@@ -36,41 +36,43 @@ TEMI = [
 ]
 
 CORPO = """
-<p><strong>In sintesi:</strong> oltre allo Studio di Vigevano, l'Avv. Daniela Pernorio riceve <strong>anche a Courmayeur</strong>, nel centro del paese, <strong>su appuntamento</strong>. Il luogo esatto viene indicato quando si fissa l'incontro. Si può scegliere dove fare il colloquio: a Courmayeur, a Vigevano oppure online.</p>
+<p>L'Avv. Daniela Pernorio riceve <strong>anche a Courmayeur, in centro</strong>, previo appuntamento, per tutti coloro che, <strong>residenti e non</strong>, abbiano necessità di assistenza nelle materie indicate qui sotto.</p>
 
-<h2>Per chi vive in Valle d'Aosta e per chi ha una casa qui</h2>
-<p>A Courmayeur si rivolgono allo Studio sia residenti sia proprietari di seconde case che abitano in Lombardia, in Piemonte o altrove. Per questi ultimi è comodo poter seguire la stessa pratica da due posti: l'incontro si fa durante il soggiorno in montagna e gli aggiornamenti continuano a distanza o a Vigevano.</p>
-<p>Si riceve anche da Pré-Saint-Didier, La Thuile, Morgex, La Salle e dagli altri comuni della Valdigne.</p>
+<h2>Come fissare l'appuntamento</h2>
+<p>L'incontro si fissa con una <strong>telefonata</strong> allo <a href="tel:+390381386276">0381 386276</a> o con una <strong>mail</strong> a <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare. Il luogo esatto viene indicato al momento della conferma.</p>
+<p>Chi non ha la possibilità di presentarsi a Courmayeur può essere ricevuto <strong>a Milano</strong>, <strong>a Vigevano</strong> o <strong>in provincia di Pavia</strong>.</p>
+
+<h2>Le materie</h2>
+<ul>__TEMI__</ul>
 
 <h2>Il tribunale competente</h2>
 <p>Per le cause che riguardano immobili a Courmayeur o persone che vi risiedono, il tribunale di riferimento è di regola il <strong>Tribunale di Aosta</strong>, competente per tutta la Valle d'Aosta. L'appello va alla Corte d'Appello di Torino. In alcune materie la competenza dipende da altri criteri, come il luogo in cui si doveva eseguire un contratto: si verifica caso per caso nel primo colloquio.</p>
 
-<h2>Le questioni che seguiamo a Courmayeur</h2>
-<ul>__TEMI__</ul>
-
 <h2>Come funziona</h2>
 <ol>
-<li><strong>Contatto</strong> per telefono, WhatsApp o con il modulo, indicando che si preferisce Courmayeur.</li>
-<li><strong>Appuntamento</strong> nel centro del paese, nei giorni concordati. Se la data non coincide con il soggiorno, il primo colloquio si può fare online o a Vigevano.</li>
+<li><strong>Telefonata o mail</strong> per fissare l'incontro a Courmayeur, indicando brevemente la questione.</li>
+<li><strong>Primo colloquio</strong> in centro a Courmayeur, nel giorno concordato, con i documenti.</li>
 <li><strong>Preventivo scritto</strong> prima di iniziare. Nessuna sorpresa: <a href='/costi-avvocato'>come si forma il costo</a>.</li>
 </ol>
 """
 
 FAQ = [
-    ("L'avvocato riceve a Courmayeur tutto l'anno?",
-     "Su appuntamento, nei giorni concordati. Quando non è possibile incontrarsi a Courmayeur, il colloquio si fa online in videochiamata o nello Studio di Vigevano."),
+    ("Come si prende appuntamento a Courmayeur?",
+     "Con una telefonata allo 0381 386276 o con una mail a daniela.pernorio@gmail.com. Il giorno dell'incontro si concorda insieme."),
+    ("Se non posso venire a Courmayeur?",
+     "L'avvocato riceve anche a Milano, a Vigevano e in provincia di Pavia."),
     ("Qual è l'indirizzo a Courmayeur?",
-     "Si riceve nel centro del paese. Il luogo esatto viene comunicato quando si fissa l'appuntamento."),
+     "Si riceve in centro a Courmayeur. Il luogo esatto viene comunicato quando si fissa l'appuntamento."),
     ("Ho una seconda casa a Courmayeur ma vivo in Lombardia: quale tribunale è competente?",
      "Per le questioni sull'immobile, come confini, condominio o divisione ereditaria, è di regola competente il Tribunale di Aosta. Per altre questioni, come un contratto o un credito, può esserlo anche il tribunale di residenza. Lo Studio segue entrambe le sedi."),
     ("Posso seguire la pratica a distanza?",
-     "Sì. Documenti, firme e aggiornamenti si gestiscono per email, PEC e videochiamata. Gli incontri di persona si fissano a Courmayeur o a Vigevano, quando servono."),
+     "Sì. Documenti, firme e aggiornamenti si gestiscono per email, PEC e videochiamata. Gli incontri di persona si fissano a Courmayeur, a Milano, a Vigevano o in provincia di Pavia, quando servono."),
 ]
 
 # Riquadro "Il suo caso" delle guide nuove
 CTA = {
-    "guida-incidente-sci-chi-paga": ("Ha avuto un incidente sulle piste?", "Con il referto, i dati dello skipass e quelli dell'altro sciatore si capisce in un colloquio chi risponde e come chiedere il risarcimento. Lo Studio riceve anche a Courmayeur, su appuntamento."),
-    "guida-affitti-brevi-regole": ("Affitta o vuole affittare una casa per brevi periodi?", "Contratto, codice identificativo, regolamento di condominio e ospiti che non pagano: si chiarisce tutto in un colloquio. Lo Studio riceve a Vigevano e, su appuntamento, a Courmayeur."),
+    "guida-incidente-sci-chi-paga": ("Ha avuto un incidente sulle piste?", "Con il referto, i dati dello skipass e quelli dell'altro sciatore si capisce in un colloquio chi risponde e come chiedere il risarcimento. L'avvocato riceve anche a Courmayeur, previo appuntamento telefonico."),
+    "guida-affitti-brevi-regole": ("Affitta o vuole affittare una casa per brevi periodi?", "Contratto, codice identificativo, regolamento di condominio e ospiti che non pagano: si chiarisce tutto in un colloquio. L'avvocato riceve a Courmayeur, previo appuntamento, oltre che a Milano e a Vigevano."),
     "guida-lavoro-stagionale-diritti": ("Ha lavorato per una stagione e qualcosa non torna?", "Con il contratto e le buste paga si verifica se sono stati pagati stipendio, straordinari e TFR, e se spetta la precedenza per la prossima stagione."),
 }
 

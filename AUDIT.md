@@ -28,5 +28,5 @@ Pagine HTML: 83, indicizzabili: 79.
 - Pagine dei comuni: somiglianza massima 45% (avvocato-gravellona-lomellina / avvocato-parona); soglia di allarme 50%
 - Grafo delle entità: /#studio citato in 80 pagine, /#avvocato citato in 50 pagine, /#sito citato in 80 pagine; 79 pagine con nodo WebPage proprio
 - Tutte le guide citano le fonti normative su Normattiva
-- Ricerca: 79 pagine, 649 passaggi; 30 domande di prova su 30 trovano la pagina giusta tra le prime tre
+- Ricerca: 79 pagine, 650 passaggi; 30 domande di prova su 30 trovano la pagina giusta tra le prime tre
 - Token weight più basso: domiciliazioni 9%, 404 10%, grazie 10%
