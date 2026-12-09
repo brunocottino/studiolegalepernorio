@@ -173,3 +173,7 @@ Come il 12/11, la build sui server Netlify è stata saltata: ho caricato il sito
 Pubblicato in produzione con il permesso di Bruno (deploy 6b000851f09632738a809f0d): 8 pagine dei comuni entro 22 km, distanze corrette, home con "Di cosa ha bisogno?", messaggio sulla distanza (`/api/dove`), indicazioni stradali, area servita, misura per fascia di distanza. Stesso metodo del 12/11 e del 15/11 (sito costruito qui, `netlify.toml` temporaneo con `echo`).
 
 Dopo la pubblicazione `/api/statistiche` rispondeva 502 ("Invalid time value"): il nome degli eventi veniva letto dopo l'ultima "/", che può comparire nel nome. Corretto leggendo il nome dopo il prefisso del giorno e scartando gli eventi illeggibili; la correzione va pubblicata. Il contatore delle visite (`/api/conta`) ha continuato a registrare.
+
+## Pubblicazione (9 dicembre 2026)
+
+Pubblicato in produzione con il permesso di Bruno (deploy 6b19ad9df2dd45b45a04b027): pagina di Courmayeur (in centro, appuntamento per telefono o mail; in alternativa Milano, Vigevano, provincia di Pavia), sede senza indirizzo nei dati strutturati, scelta del luogo nel modulo contatti, tre guide nuove, zona Courmayeur e correzione del 5/12 sulle posizioni incerte nella misura. Stesso metodo dei deploy precedenti. IndexNow: 79 URL ricevuti.
