@@ -11,8 +11,8 @@ DESCRIPTION = ("Avvocato civilista a Milano, su appuntamento: separazioni e figl
                "debiti con banche, lavoro. Avv. Daniela Pernorio, Tribunale di Milano.")
 LABEL = "Dove riceviamo · Milano"
 H1 = "Avvocato a Milano"
-LEAD = ("L'Avv. Daniela Pernorio riceve a Milano su appuntamento e assiste i clienti davanti al Tribunale di Milano: "
-        "famiglia, eredità, casa, debiti e lavoro.")
+LEAD = ("L'Avv. Daniela Pernorio riceve a Milano, previo appuntamento, e presta assistenza davanti al Tribunale di Milano "
+        "in materia di famiglia, successioni, locazioni, obbligazioni e lavoro.")
 
 TEMI = [
     ("attivita-separazione-divorzio", "Separazione e divorzio", "consensuale, giudiziale, negoziazione assistita"),
@@ -27,31 +27,31 @@ TEMI = [
 ]
 
 CORPO = """
-<p>Lo Studio Legale Pernorio assiste a Milano persone e famiglie nelle questioni di diritto civile, con un unico avvocato che segue la pratica dal primo colloquio alla conclusione. Gli incontri si fissano su appuntamento, nei giorni più comodi per il cliente.</p>
+<p>Lo Studio Legale Pernorio presta a Milano assistenza e consulenza in materia civile a privati e famiglie. Ogni pratica è seguita personalmente dall'Avv. Daniela Pernorio, dal primo colloquio fino alla sua definizione.</p>
 
-<h2>Come fissare l'appuntamento</h2>
-<p>Basta una <strong>telefonata</strong> allo <a href="tel:+390381386276">0381 386276</a> o una <strong>mail</strong> a <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>. L'avvocato riceve a Milano, a <a href='/contatti'>Vigevano</a> e a <a href='/avvocato-courmayeur'>Courmayeur</a>: si sceglie il luogo più comodo. Il primo colloquio si può fare anche <a href='/colloquio-online'>online</a>.</p>
+<h2>Appuntamenti</h2>
+<p>Gli incontri a Milano si fissano previo appuntamento, contattando lo Studio al numero <a href="tel:+390381386276">0381 386276</a> oppure all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare. L'Avv. Pernorio riceve inoltre a <a href='/contatti'>Vigevano</a> e a <a href='/avvocato-courmayeur'>Courmayeur</a>; il primo colloquio può svolgersi anche in <a href='/colloquio-online'>videoconferenza</a>.</p>
 
-<h2>Le materie</h2>
+<h2>Materie</h2>
 <ul>__TEMI__</ul>
-<p>L'elenco completo è nella pagina delle <a href='/attivita'>competenze</a>.</p>
+<p>L'elenco completo è consultabile nella pagina delle <a href='/attivita'>competenze</a>.</p>
 
 <h2>Il tribunale competente</h2>
-<p>Per chi risiede a Milano e nei comuni del suo circondario, le cause civili si svolgono di regola davanti al <strong>Tribunale di Milano</strong>, con appello alla Corte d'Appello di Milano. Lo Studio vi segue abitualmente le udienze, come davanti ai Tribunali di Pavia e di Novara. In alcune materie la competenza dipende da altri criteri, come il luogo dell'immobile o del contratto: si verifica nel primo colloquio.</p>
+<p>Per chi risiede a Milano e nei comuni del circondario, le controversie civili sono di regola di competenza del <strong>Tribunale di Milano</strong>, con appello alla Corte d'Appello di Milano. Lo Studio patrocina abitualmente davanti al Tribunale di Milano, oltre che ai Tribunali di Pavia e di Novara. In alcune materie la competenza è determinata da criteri diversi, quali il luogo in cui si trova l'immobile o in cui doveva essere eseguito il contratto: la verifica avviene in sede di primo colloquio.</p>
 
-<h2>Come funziona</h2>
+<h2>Modalità dell'incarico</h2>
 <ol>
-<li><strong>Telefonata o mail</strong> per fissare l'incontro a Milano, indicando brevemente la questione.</li>
-<li><strong>Primo colloquio</strong> nel giorno concordato, con i documenti.</li>
-<li><strong>Preventivo scritto</strong> prima di iniziare. Nessuna sorpresa: <a href='/costi-avvocato'>come si forma il costo</a>.</li>
+<li><strong>Primo contatto</strong> telefonico o via mail, con una breve indicazione della questione.</li>
+<li><strong>Primo colloquio</strong>, nel giorno concordato, con esame della documentazione.</li>
+<li><strong>Preventivo scritto</strong>, consegnato prima del conferimento dell'incarico, come previsto dalla legge: <a href='/costi-avvocato'>come si determina il compenso</a>.</li>
 </ol>
 """
 
 FAQ = [
-    ("Come si prende appuntamento a Milano?",
-     "Con una telefonata allo 0381 386276 o con una mail a daniela.pernorio@gmail.com. Il giorno dell'incontro si concorda insieme."),
-    ("Lo Studio segue cause al Tribunale di Milano?",
-     "Sì, l'avvocato segue abitualmente udienze davanti al Tribunale di Milano, oltre che a Pavia e a Novara."),
-    ("Se preferisco non spostarmi?",
-     "Il primo colloquio si può fare online, in videochiamata. Documenti e aggiornamenti si gestiscono per email e PEC."),
+    ("Come si fissa un appuntamento a Milano?",
+     "Contattando lo Studio al numero 0381 386276 oppure scrivendo a daniela.pernorio@gmail.com. La data dell'incontro viene concordata con il cliente."),
+    ("Lo Studio patrocina davanti al Tribunale di Milano?",
+     "Sì. L'Avv. Pernorio patrocina abitualmente davanti al Tribunale di Milano, oltre che ai Tribunali di Pavia e di Novara."),
+    ("È possibile svolgere il primo colloquio a distanza?",
+     "Sì, il primo colloquio può svolgersi in videoconferenza. La documentazione e gli aggiornamenti sulla pratica possono essere gestiti tramite email e PEC."),
 ]

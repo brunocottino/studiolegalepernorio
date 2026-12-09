@@ -21,8 +21,8 @@ DESCRIPTION = ("Avvocato civilista a Courmayeur, su appuntamento: seconde case, 
                "incidenti sulle piste, lavoro stagionale. Avv. Daniela Pernorio, Tribunale di Aosta.")
 LABEL = "Dove operiamo · Courmayeur"
 H1 = "Avvocato a Courmayeur, su appuntamento"
-LEAD = ("L'Avv. Daniela Pernorio riceve anche a Courmayeur, in centro, previo appuntamento telefonico, "
-        "per residenti e non residenti.")
+LEAD = ("L'Avv. Daniela Pernorio riceve a Courmayeur, in centro, previo appuntamento, "
+        "residenti e non residenti che necessitino di assistenza in materia civile.")
 
 TEMI = [
     ("attivita-locazioni-comodato", "Affitti e affitti brevi", "contratti, affitti turistici, cauzioni, canoni non pagati"),
@@ -36,42 +36,42 @@ TEMI = [
 ]
 
 CORPO = """
-<p>L'Avv. Daniela Pernorio riceve <strong>anche a Courmayeur, in centro</strong>, previo appuntamento, per tutti coloro che, <strong>residenti e non</strong>, abbiano necessità di assistenza nelle materie indicate qui sotto.</p>
+<p>L'Avv. Daniela Pernorio riceve <strong>a Courmayeur, in centro</strong>, previo appuntamento, tutti coloro che, <strong>residenti e non</strong>, necessitino di assistenza nelle materie di seguito indicate.</p>
 
-<h2>Come fissare l'appuntamento</h2>
-<p>L'incontro si fissa con una <strong>telefonata</strong> allo <a href="tel:+390381386276">0381 386276</a> o con una <strong>mail</strong> a <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare.</p>
-<p>Chi non ha la possibilità di presentarsi a Courmayeur può essere ricevuto <strong>a Milano</strong>, <strong>a Vigevano</strong> o <strong>in provincia di Pavia</strong>.</p>
+<h2>Appuntamenti</h2>
+<p>Gli incontri si fissano previo contatto telefonico al numero <a href="tel:+390381386276">0381 386276</a> oppure all'indirizzo <a href="mailto:daniela.pernorio@gmail.com">daniela.pernorio@gmail.com</a>, in giorni da concordare.</p>
+<p>A chi non abbia la possibilità di recarsi a Courmayeur, l'Avv. Pernorio riceve <strong>a Milano</strong>, <strong>a Vigevano</strong> e <strong>in provincia di Pavia</strong>.</p>
 
-<h2>Le materie</h2>
+<h2>Materie</h2>
 <ul>__TEMI__</ul>
 
 <h2>Il tribunale competente</h2>
-<p>Per le cause che riguardano immobili a Courmayeur o persone che vi risiedono, il tribunale di riferimento è di regola il <strong>Tribunale di Aosta</strong>, competente per tutta la Valle d'Aosta. L'appello va alla Corte d'Appello di Torino. In alcune materie la competenza dipende da altri criteri, come il luogo in cui si doveva eseguire un contratto: si verifica caso per caso nel primo colloquio.</p>
+<p>Per le controversie relative a immobili situati a Courmayeur, o a persone che vi risiedono, è di regola competente il <strong>Tribunale di Aosta</strong>, la cui circoscrizione comprende l'intera Valle d'Aosta; l'appello si propone davanti alla Corte d'Appello di Torino. In alcune materie la competenza è determinata da criteri diversi, quali il luogo in cui doveva essere eseguito il contratto: la verifica avviene in sede di primo colloquio.</p>
 
-<h2>Come funziona</h2>
+<h2>Modalità dell'incarico</h2>
 <ol>
-<li><strong>Telefonata o mail</strong> per fissare l'incontro a Courmayeur, indicando brevemente la questione.</li>
-<li><strong>Primo colloquio</strong> in centro a Courmayeur, nel giorno concordato, con i documenti.</li>
-<li><strong>Preventivo scritto</strong> prima di iniziare. Nessuna sorpresa: <a href='/costi-avvocato'>come si forma il costo</a>.</li>
+<li><strong>Primo contatto</strong> telefonico o via mail, con una breve indicazione della questione.</li>
+<li><strong>Primo colloquio</strong> a Courmayeur, nel giorno concordato, con esame della documentazione.</li>
+<li><strong>Preventivo scritto</strong>, consegnato prima del conferimento dell'incarico, come previsto dalla legge: <a href='/costi-avvocato'>come si determina il compenso</a>.</li>
 </ol>
 """
 
 FAQ = [
-    ("Come si prende appuntamento a Courmayeur?",
-     "Con una telefonata allo 0381 386276 o con una mail a daniela.pernorio@gmail.com. Il giorno dell'incontro si concorda insieme."),
-    ("Se non posso venire a Courmayeur?",
-     "L'avvocato riceve anche a Milano, a Vigevano e in provincia di Pavia."),
-    ("Ho una seconda casa a Courmayeur ma vivo in Lombardia: quale tribunale è competente?",
-     "Per le questioni sull'immobile, come confini, condominio o divisione ereditaria, è di regola competente il Tribunale di Aosta. Per altre questioni, come un contratto o un credito, può esserlo anche il tribunale di residenza. Lo Studio segue entrambe le sedi."),
-    ("Posso seguire la pratica a distanza?",
-     "Sì. Documenti, firme e aggiornamenti si gestiscono per email, PEC e videochiamata. Gli incontri di persona si fissano a Courmayeur, a Milano, a Vigevano o in provincia di Pavia, quando servono."),
+    ("Come si fissa un appuntamento a Courmayeur?",
+     "Contattando lo Studio al numero 0381 386276 oppure scrivendo a daniela.pernorio@gmail.com. La data dell'incontro viene concordata con il cliente."),
+    ("Dove si può essere ricevuti se non è possibile recarsi a Courmayeur?",
+     "L'Avv. Pernorio riceve a Milano, a Vigevano e in provincia di Pavia."),
+    ("Chi possiede una seconda casa a Courmayeur ma risiede in Lombardia, a quale tribunale deve rivolgersi?",
+     "Per le questioni relative all'immobile, quali confini, condominio o divisione ereditaria, è di regola competente il Tribunale di Aosta. Per altre questioni, ad esempio contrattuali o creditorie, può essere competente il tribunale del luogo di residenza. Lo Studio patrocina in entrambe le sedi."),
+    ("La pratica può essere seguita a distanza?",
+     "Sì. Documentazione, sottoscrizioni e aggiornamenti possono essere gestiti tramite email, PEC e videoconferenza; gli incontri di persona si tengono a Courmayeur, a Milano, a Vigevano o in provincia di Pavia."),
 ]
 
 # Riquadro "Il suo caso" delle guide nuove
 CTA = {
-    "guida-incidente-sci-chi-paga": ("Ha avuto un incidente sulle piste?", "Con il referto, i dati dello skipass e quelli dell'altro sciatore si capisce in un colloquio chi risponde e come chiedere il risarcimento. L'avvocato riceve anche a Courmayeur, previo appuntamento telefonico."),
-    "guida-affitti-brevi-regole": ("Affitta o vuole affittare una casa per brevi periodi?", "Contratto, codice identificativo, regolamento di condominio e ospiti che non pagano: si chiarisce tutto in un colloquio. L'avvocato riceve a Courmayeur, previo appuntamento, oltre che a Milano e a Vigevano."),
-    "guida-lavoro-stagionale-diritti": ("Ha lavorato per una stagione e qualcosa non torna?", "Con il contratto e le buste paga si verifica se sono stati pagati stipendio, straordinari e TFR, e se spetta la precedenza per la prossima stagione."),
+    "guida-incidente-sci-chi-paga": ("Ha subito un incidente sulle piste?", "Sulla base del referto, dello skipass e dei dati dell'altro sciatore è possibile valutare in sede di colloquio a chi spetti la responsabilità e come richiedere il risarcimento. L'Avv. Pernorio riceve a Courmayeur, previo appuntamento."),
+    "guida-affitti-brevi-regole": ("Concede o intende concedere un immobile in locazione breve?", "Contratto, codice identificativo, regolamento condominiale e inadempimenti degli ospiti possono essere esaminati in sede di colloquio. L'Avv. Pernorio riceve a Courmayeur, a Milano e a Vigevano, previo appuntamento."),
+    "guida-lavoro-stagionale-diritti": ("Ha concluso un rapporto di lavoro stagionale?", "Sulla base del contratto e delle buste paga è possibile verificare la corretta corresponsione di retribuzione, straordinari e TFR, nonché la sussistenza del diritto di precedenza per la stagione successiva."),
 }
 
 GUIDE = [
@@ -112,7 +112,7 @@ GUIDE = [
 <h2>I tempi</h2>
 <p>Il diritto al risarcimento verso l'altro sciatore si prescrive di regola in <strong>cinque anni</strong>. Verso il gestore, se si agisce per il contratto di skipass, il termine è più lungo. Una richiesta scritta interrompe la prescrizione. Per richieste fino a 50.000 euro, prima della causa è obbligatorio un tentativo di accordo con la <a href='/attivita-negoziazione-assistita'>negoziazione assistita</a>.</p>
 
-<blockquote>Sulle piste le prove spariscono in fretta: la neve cambia in poche ore. Foto, testimoni e verbale vanno raccolti il giorno stesso.</blockquote>
+<blockquote>Le condizioni della pista mutano nel giro di poche ore: fotografie, testimonianze e verbale andrebbero raccolti il giorno stesso dell'incidente.</blockquote>
 """,
         "faq": [
             ("L'assicurazione per sciare è obbligatoria?", "Sì, chi scia sulle piste deve avere un'assicurazione di responsabilità civile per i danni che può causare agli altri. Si può comprare con lo skipass o può essere già compresa in altre polizze."),
@@ -151,7 +151,7 @@ GUIDE = [
 <li><strong>Lite con il condominio</strong> per rumori, uso delle parti comuni o divieti nel regolamento: spesso si risolve con un accordo, a volte serve impugnare una delibera.</li>
 </ul>
 
-<blockquote>Per un affitto di una settimana bastano poche regole, ma vanno messe per iscritto prima dell'arrivo: dopo è tardi.</blockquote>
+<blockquote>Anche per una locazione di pochi giorni, le condizioni vanno definite per iscritto prima dell'arrivo dell'ospite.</blockquote>
 """,
         "faq": [
             ("L'affitto breve va registrato all'Agenzia delle Entrate?", "No, se dura fino a 30 giorni. Restano però il CIN negli annunci, la comunicazione degli ospiti alla Questura e la dichiarazione del canone."),
@@ -194,7 +194,7 @@ GUIDE = [
 <h2>Se non pagano</h2>
 <p>Prima si chiede per iscritto quanto manca, con PEC o raccomandata. I crediti di lavoro si prescrivono in cinque anni. Si possono recuperare con un decreto ingiuntivo basato sulle buste paga o, se mancano, con una causa davanti al giudice del lavoro. Un tentativo di conciliazione può accorciare i tempi.</p>
 
-<blockquote>Buste paga, contratto e un'agenda degli orari: con questi tre documenti si recupera quasi tutto.</blockquote>
+<blockquote>Contratto, buste paga e annotazione degli orari effettivamente svolti sono i documenti decisivi per far valere i propri crediti.</blockquote>
 """,
         "faq": [
             ("Il contratto stagionale può essere rinnovato ogni anno?", "Sì. Per le attività stagionali i rinnovi non hanno i limiti ordinari dei contratti a termine e non serve indicare una causale."),

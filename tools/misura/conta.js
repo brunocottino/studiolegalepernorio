@@ -63,13 +63,13 @@
   if (box.length && window.fetch) {
     fetch("/api/dove", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
       var t = "";
-      if (d.courmayeur) t = location.pathname === "/avvocato-courmayeur" ? "" : "È in Valle d'Aosta? L'avvocato riceve anche a Courmayeur, nel centro del paese, su appuntamento. <a href=\"/avvocato-courmayeur\">Appuntamento a Courmayeur</a>";
+      if (d.courmayeur) t = location.pathname === "/avvocato-courmayeur" ? "" : "L'Avv. Pernorio riceve a Courmayeur, in centro, previo appuntamento. <a href=\"/avvocato-courmayeur\">Appuntamenti a Courmayeur</a>";
       else if (d.vigevano) t = "È a Vigevano: lo Studio è in Via Egidio Sacchetti 14, vicino al centro storico. <a href=\"https://www.google.com/maps/dir/?api=1&destination=Via+Egidio+Sacchetti+14%2C+27029+Vigevano+PV\" target=\"_blank\" rel=\"noopener\">Indicazioni stradali</a>";
       else if (d.comune && location.pathname !== d.comune.url) t = "Da " + d.comune.nome + " allo Studio: " + d.comune.min + " in auto. <a href=\"" + d.comune.url + "\">Avvocato per chi vive a " + d.comune.nome + "</a>";
       else if (d.comune) t = "";
-      else if (d.fascia === "Entro 22 km") t = "È a meno di mezz'ora dallo Studio, a Vigevano. <a href=\"/contatti\">Come arrivare e orari</a>";
-      else if (d.incerta) t = "Lo Studio riceve a Vigevano, in Via Egidio Sacchetti 14 (<a href=\"https://www.google.com/maps/dir/?api=1&destination=Via+Egidio+Sacchetti+14%2C+27029+Vigevano+PV\" target=\"_blank\" rel=\"noopener\">indicazioni</a>), e su appuntamento a <a href=\"/avvocato-milano\">Milano</a>. Se è lontano, il primo colloquio si può fare anche online. <a href=\"/colloquio-online\">Colloquio online</a>";
-      else if (d.fascia) t = "Non abita vicino a Vigevano? Il primo colloquio si può fare online, in videochiamata, con i documenti inviati prima. <a href=\"/colloquio-online\">Colloquio online</a>";
+      else if (d.fascia === "Entro 22 km") t = "Lo Studio di Vigevano dista meno di mezz'ora. <a href=\"/contatti\">Indirizzo e orari</a>";
+      else if (d.incerta) t = "L'Avv. Pernorio riceve a Vigevano, in Via Egidio Sacchetti 14 (<a href=\"https://www.google.com/maps/dir/?api=1&destination=Via+Egidio+Sacchetti+14%2C+27029+Vigevano+PV\" target=\"_blank\" rel=\"noopener\">indicazioni</a>), e, previo appuntamento, a <a href=\"/avvocato-milano\">Milano</a>. Il primo colloquio può svolgersi anche in videoconferenza. <a href=\"/colloquio-online\">Colloquio online</a>";
+      else if (d.fascia) t = "Per chi risiede lontano da Vigevano, il primo colloquio può svolgersi in videoconferenza, previo invio della documentazione. <a href=\"/colloquio-online\">Colloquio online</a>";
       if (!t) return;
       for (var i = 0; i < box.length; i++) { box[i].innerHTML = t; box[i].hidden = false; }
     }).catch(function () {});

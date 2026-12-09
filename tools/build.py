@@ -264,10 +264,10 @@ def pagine_comuni():
             f"<h2>Le questioni che seguiamo per chi vive a {esc(nome)}</h2>"
             f"<ul>{temi}</ul>"
             "<p>L'elenco completo è nella pagina delle <a href='/attivita'>competenze</a>: diciotto materie del diritto civile, dalla famiglia ai contratti.</p>"
-            "<h2>Come funziona</h2>"
-            "<ol><li><strong>Contatto</strong>: per telefono, WhatsApp o con il modulo, indicando brevemente la questione.</li>"
-            "<li><strong>Primo colloquio</strong> in Studio, con i documenti: l'avvocato spiega le strade possibili, i tempi e i rischi.</li>"
-            "<li><strong>Preventivo scritto</strong> prima di iniziare. Nessuna sorpresa: <a href='/costi-avvocato'>come si forma il costo</a>.</li></ol>"
+            "<h2>Modalità dell'incarico</h2>"
+            "<ol><li><strong>Primo contatto</strong> telefonico, tramite WhatsApp o con il modulo, con una breve indicazione della questione.</li>"
+            "<li><strong>Primo colloquio</strong> in Studio, con esame della documentazione: l'avvocato illustra le possibili soluzioni, i tempi e i rischi.</li>"
+            "<li><strong>Preventivo scritto</strong>, consegnato prima del conferimento dell'incarico: <a href='/costi-avvocato'>come si determina il compenso</a>.</li></ol>"
             f'<p class="note-s">Studio Legale Pernorio, Avv. Daniela Pernorio, Via Egidio Sacchetti 14, 27029 Vigevano (PV). Aggiornato a {C.AGGIORNATO}.</p>'
             "</article>" + faq_html(c["faq"])
         )
@@ -306,8 +306,8 @@ def pagina_courmayeur():
         + "</article>" + faq_html(CM.FAQ)
     )
     sede = ('<div class="card panel rv"><span class="label">A Courmayeur</span>'
-            "<p style=\"margin-top:10px\"><b>In centro, previo appuntamento</b> per telefono o via mail, in giorni da concordare. "
-            "Chi non può venire a Courmayeur è ricevuto a Milano, a Vigevano o in provincia di Pavia.</p></div>")
+            "<p style=\"margin-top:10px\"><b>In centro, previo appuntamento</b>, telefonico o via mail, in giorni da concordare. "
+            "L'Avv. Pernorio riceve inoltre a Milano, a Vigevano e in provincia di Pavia.</p></div>")
     crumbs = [("Home", BASE + "/"), ("Dove operiamo", clean_url(C.LOMELLINA["slug"])), (CM.NOME, None)]
     page_ld = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": clean_url(CM.SLUG) + "#pagina", "url": clean_url(CM.SLUG),
@@ -324,8 +324,8 @@ def pagina_milano():
             + f'<p class="note-s">Studio Legale Pernorio, Avv. Daniela Pernorio: Via Egidio Sacchetti 14, 27029 Vigevano (PV) · Milano e Courmayeur su appuntamento. Aggiornato a {C.AGGIORNATO}.</p>'
             + "</article>" + faq_html(MI.FAQ))
     sede = ('<div class="card panel rv"><span class="label">A Milano</span>'
-            "<p style=\"margin-top:10px\"><b>Su appuntamento</b>, per telefono o via mail, nei giorni più comodi. "
-            "Si può scegliere anche <a href='/contatti'>Vigevano</a> o <a href='/avvocato-courmayeur'>Courmayeur</a>.</p></div>")
+            "<p style=\"margin-top:10px\"><b>Previo appuntamento</b>, telefonico o via mail, in giorni da concordare. "
+            "L'Avv. Pernorio riceve inoltre a <a href='/contatti'>Vigevano</a> e a <a href='/avvocato-courmayeur'>Courmayeur</a>.</p></div>")
     crumbs = [("Home", BASE + "/"), ("Contatti", clean_url("contatti")), (MI.NOME, None)]
     page_ld = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": clean_url(MI.SLUG) + "#pagina", "url": clean_url(MI.SLUG),
@@ -1001,11 +1001,11 @@ def fix_contatti(s):
     s = s.replace('<div class="field"><label for="cf-msg">', scelta + '<div class="field"><label for="cf-msg">', 1)
     s = s.replace("Lo Studio opera anche davanti ai Tribunali di Milano e Novara.",
                   f"Lo Studio opera anche davanti ai Tribunali di Milano e Novara.</p>"
-                  "<h3 style=\"margin-top:18px\">Dove incontrare l'avvocato</h3><ul>"
-                  "<li><strong>Vigevano</strong>: Via Egidio Sacchetti 14, dal lunedì al venerdì.</li>"
-                  f"<li><strong><a href='/{MI.SLUG}'>Milano</a></strong>: su appuntamento, per telefono o via mail.</li>"
-                  f"<li><strong><a href='/{CM.SLUG}'>Courmayeur</a></strong>: in centro, su appuntamento, per telefono o via mail.</li></ul>"
-                  "<p>Si sceglie il luogo più comodo.", 1)
+                  "<h3 style=\"margin-top:18px\">Dove riceve l'Avv. Pernorio</h3><ul>"
+                  "<li><strong>Vigevano</strong>, Via Egidio Sacchetti 14, dal lunedì al venerdì.</li>"
+                  f"<li><strong><a href='/{MI.SLUG}'>Milano</a></strong>, previo appuntamento.</li>"
+                  f"<li><strong><a href='/{CM.SLUG}'>Courmayeur</a></strong>, in centro, previo appuntamento.</li></ul>"
+                  "<p>Gli appuntamenti si fissano telefonicamente o via mail, in giorni da concordare.", 1)
     s = s.replace('<p class="sheet-addr">Via Egidio Sacchetti 14, Vigevano · Su appuntamento</p>',
                   f'<p class="sheet-addr">Via Egidio Sacchetti 14, Vigevano · Su appuntamento</p><p class="note-s">Su appuntamento a <a href=\'/{MI.SLUG}\'>Milano</a> e a <a href=\'/{CM.SLUG}\'>Courmayeur</a>.</p>', 1)
     m = re.search(r'<div class="card panel rv"><form', s)
