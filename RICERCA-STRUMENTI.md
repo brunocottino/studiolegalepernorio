@@ -177,3 +177,5 @@ Dopo la pubblicazione `/api/statistiche` rispondeva 502 ("Invalid time value"): 
 ## Pubblicazione (9 dicembre 2026)
 
 Pubblicato in produzione con il permesso di Bruno (deploy 6b19ad9df2dd45b45a04b027): pagina di Courmayeur (in centro, appuntamento per telefono o mail; in alternativa Milano, Vigevano, provincia di Pavia), sede senza indirizzo nei dati strutturati, scelta del luogo nel modulo contatti, tre guide nuove, zona Courmayeur e correzione del 5/12 sulle posizioni incerte nella misura. Stesso metodo dei deploy precedenti. IndexNow: 79 URL ricevuti.
+
+Pubblicato anche il 9/12 sera (deploy 6b19b0c7a9b9488dcea522c8): pagina di Milano, presentazione riorganizzata (sede a Vigevano anche per domiciliazioni; Courmayeur, Via Roma, e Milano ove necessario previo appuntamento telefonico; colloqui su Microsoft Teams), tono formale nei testi nuovi.
