@@ -217,8 +217,8 @@ a.tile:hover{border-color:var(--ink)}
 form.cf{display:grid;gap:14px}
 .cf .field{display:grid;gap:6px}
 .cf label{font-size:.78rem;font-weight:500;color:var(--graphite)}
-.cf input,.cf textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-sm);padding:14px 16px;width:100%;transition:border-color .2s,box-shadow .2s}
-.cf input:focus,.cf textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 15%,transparent)}
+.cf input,.cf textarea,.cf select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-sm);padding:14px 16px;width:100%;transition:border-color .2s,box-shadow .2s}
+.cf input:focus,.cf textarea:focus,.cf select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 15%,transparent)}
 .cf textarea{min-height:130px;resize:vertical}
 .cf .consent{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:var(--graphite)}
 .cf .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--forest);flex:none}

@@ -37,3 +37,11 @@ python3 tools/indexnow.py       # dopo la pubblicazione
 ```
 
 Le modifiche future vanno fatte qui, in `src/` o `tools/`, e poi ricostruite: un deploy fatto da un'altra copia del sito cancellerebbe queste migliorie.
+
+## Courmayeur (dicembre 2026)
+
+`tools/courmayeur.py`: l'avvocato riceve anche a Courmayeur, su appuntamento, nel centro del paese (nessun indirizzo pubblicato).
+Pagina `/avvocato-courmayeur`, sede nei dati strutturati (`#sede-courmayeur`, centro del paese, CAP 11013, senza via),
+richiami discreti (riquadro "Dove riceviamo", piè di pagina, Studio, Contatti, una riga in fondo alla home), scelta del luogo nel modulo contatti,
+tre guide (incidenti sulle piste, affitti brevi, lavoro stagionale). Misura: fascia "Zona Courmayeur" (Valle d'Aosta o entro 40 km),
+messaggio dedicato in pagina e riquadri nelle statistiche.

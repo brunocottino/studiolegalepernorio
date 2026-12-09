@@ -63,7 +63,8 @@
   if (box.length && window.fetch) {
     fetch("/api/dove", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
       var t = "";
-      if (d.vigevano) t = "È a Vigevano: lo Studio è in Via Egidio Sacchetti 14, vicino al centro storico. <a href=\"https://www.google.com/maps/dir/?api=1&destination=Via+Egidio+Sacchetti+14%2C+27029+Vigevano+PV\" target=\"_blank\" rel=\"noopener\">Indicazioni stradali</a>";
+      if (d.courmayeur) t = location.pathname === "/avvocato-courmayeur" ? "" : "È in Valle d'Aosta? L'avvocato riceve anche a Courmayeur, nel centro del paese, su appuntamento. <a href=\"/avvocato-courmayeur\">Appuntamento a Courmayeur</a>";
+      else if (d.vigevano) t = "È a Vigevano: lo Studio è in Via Egidio Sacchetti 14, vicino al centro storico. <a href=\"https://www.google.com/maps/dir/?api=1&destination=Via+Egidio+Sacchetti+14%2C+27029+Vigevano+PV\" target=\"_blank\" rel=\"noopener\">Indicazioni stradali</a>";
       else if (d.comune && location.pathname !== d.comune.url) t = "Da " + d.comune.nome + " allo Studio: " + d.comune.min + " in auto. <a href=\"" + d.comune.url + "\">Avvocato per chi vive a " + d.comune.nome + "</a>";
       else if (d.comune) t = "";
       else if (d.fascia === "Entro 22 km") t = "È a meno di mezz'ora dallo Studio, a Vigevano. <a href=\"/contatti\">Come arrivare e orari</a>";

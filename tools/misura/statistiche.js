@@ -26,6 +26,8 @@
     if (/^\/(contatti|studio|costi-avvocato|colloquio-online|domiciliazioni)$/.test(p)) return "Studio, costi e contatti";
     return "Altro";
   }
+  // Courmayeur: l'avvocato riceve anche lì dal 12/2026. Zona = Valle d'Aosta o entro 40 km dal centro del paese.
+  function cmy(x) { return x.d === "Zona Courmayeur" || /^Valle d.?Aosta/.test(x.z || "") || x.p === "/avvocato-courmayeur"; }
   function locale(x) { return /^\/(attivita|avvocato-)/.test(x.p) || x.p === "/diritto-di-famiglia"; }
   function vera(p) { return typeof PAGINE === "string" || PAGINE.indexOf(p) !== -1; }
   function conta(lista, chiave) {
@@ -43,6 +45,7 @@
       }).join("") + "</tbody></table>";
   }
   var INCERTA = "Non rilevabile";
+  var INIZIO_CMY = "2026-12-10T08:00:00Z"; // pagina di Courmayeur: confronto completo dopo questa data
   var INIZIO_DIST = "2026-11-20T10:00:00Z"; // la distanza dallo Studio si misura da questa pubblicazione
   function delta(ora, prima, completo, dal) {
     var da = Date.parse(dal || INIZIO) + 2 * giorni * 864e5;
@@ -75,6 +78,8 @@
       locali: ing.filter(locale),
       conD: ing.filter(function (x) { return x.d && x.d !== INCERTA; }),
       scheda: ing.filter(function (x) { return x.f === "Scheda Google"; }),
+      cmy: ing.filter(cmy),
+      cmyC: con.filter(function (x) { return cmy(x) || x.i === "/avvocato-courmayeur"; }),
       zona: ing.filter(function (x) { return x.d === ZONA; }),
       conZonaC: con.filter(function (x) { return x.d === ZONA; }),
       indic: con.filter(function (x) { return x.e === "indicazioni"; }),
@@ -127,6 +132,7 @@
     if (A.conD.length) righe.push("<b>Visite entro 22 km dallo Studio: " + A.zona.length + "</b> su " + A.conD.length + " con posizione nota (" + Math.round(A.zona.length / A.conD.length * 100) +
       "%). Contatti da chi è in zona: <b>" + A.conZonaC.length + "</b>. È l'obiettivo principale.");
     else righe.push("La distanza dallo Studio viene misurata dalla prossima pubblicazione: il dato apparirà con le visite successive.");
+    righe.push("Courmayeur: <b>" + A.cmy.length + "</b> visite dalla Valle d'Aosta o sulla pagina di Courmayeur, <b>" + A.cmyC.length + "</b> contatti.");
     righe.push("Visite dalla Scheda Google (Maps): <b>" + A.scheda.length + "</b> contro " + P.scheda.length + " del periodo prima. Sono quasi tutte persone della zona, anche quando il telefono non dà la posizione.");
     righe.push("Ingressi sulle pagine locali (materie e comuni): <b>" + A.locali.length + "</b> su " + A.ing.length + ". È il numero che deve crescere: sono le ricerche di chi cerca un avvocato in zona.");
     if (A.conZona.length) {
@@ -142,6 +148,8 @@
       tile(A.zona.length, "visite entro 22 km dallo Studio", delta(A.zona.length, P.zona.length, completo, INIZIO_DIST)) +
       tile(A.conZonaC.length, "contatti da chi è entro 22 km", delta(A.conZonaC.length, P.conZonaC.length, completo, INIZIO_DIST)) +
       tile(A.scheda.length, "visite dalla Scheda Google (Maps)", delta(A.scheda.length, P.scheda.length, completo)) +
+      tile(A.cmy.length, "visite da Courmayeur e Valle d'Aosta", delta(A.cmy.length, P.cmy.length, completo, INIZIO_CMY)) +
+      tile(A.cmyC.length, "contatti da Courmayeur", delta(A.cmyC.length, P.cmyC.length, completo, INIZIO_CMY)) +
       tile(A.indic.length, "richieste di indicazioni stradali", delta(A.indic.length, P.indic.length, completo, INIZIO_DIST)) +
       tile(A.ing.length, "visite di persone", delta(A.ing.length, P.ing.length, completo)) +
       tile(A.con.length, "contatti dal sito", delta(A.con.length, P.con.length, completo)) +

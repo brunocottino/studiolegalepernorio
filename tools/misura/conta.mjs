@@ -1,7 +1,7 @@
 // Funzione Netlify della misura senza cookie (copiata in functions/ da tools/build.py).
 // POST /api/conta          registra un evento (ingresso, chiama, whatsapp, email, modulo, bot)
 // GET  /api/statistiche?k= totali per fonte e per giorno, protetti da chiave
-// GET  /api/dove           distanza approssimata di chi visita dallo Studio, per i messaggi della pagina (non registra nulla)
+// GET  /api/dove           distanza approssimata (Vigevano o zona di Courmayeur) di chi visita dallo Studio, per i messaggi della pagina (non registra nulla)
 // Un blob per evento: nessun contatore da aggiornare, quindi nessuna scrittura persa.
 import { getStore } from "@netlify/blobs";
 import { createHash, randomUUID } from "node:crypto";
@@ -23,12 +23,20 @@ const piano = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u
 // Distanza dallo Studio (Via Egidio Sacchetti 14) in linea d'aria, dalla posizione approssimata della connessione.
 // 17 km in linea d'aria corrispondono a circa 22 km di strada (calcolo del 19/11/2026 sui comuni vicini).
 const STUDIO = [45.3141, 8.8486];
-export function km(geo) {
+// Courmayeur: l'avvocato riceve anche lì, su appuntamento (centro del paese). Zona: Valle d'Aosta e dintorni entro 40 km.
+const COURMAYEUR = [45.7966, 6.9694];
+export function km(geo, da = STUDIO) {
   const la = Number(geo && geo.latitude), lo = Number(geo && geo.longitude);
   if (!isFinite(la) || !isFinite(lo) || (la === 0 && lo === 0)) return null;
-  const r = Math.PI / 180, dla = (la - STUDIO[0]) * r, dlo = (lo - STUDIO[1]) * r;
-  const a = Math.sin(dla / 2) ** 2 + Math.cos(STUDIO[0] * r) * Math.cos(la * r) * Math.sin(dlo / 2) ** 2;
+  const r = Math.PI / 180, dla = (la - da[0]) * r, dlo = (lo - da[1]) * r;
+  const a = Math.sin(dla / 2) ** 2 + Math.cos(da[0] * r) * Math.cos(la * r) * Math.sin(dlo / 2) ** 2;
   return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+const regione = (geo) => String((geo && geo.subdivision && geo.subdivision.code) || "").replace(/^IT-/, "");
+export function courmayeur(geo) {
+  if (geo && geo.country && geo.country.code === "IT" && regione(geo) === "23") return true;
+  const d = km(geo, COURMAYEUR);
+  return d !== null && d <= 40 && !!(geo.city || regione(geo));
 }
 // Posizione precisa solo se la rete indica almeno la regione o la città: con il solo Paese le coordinate
 // sono il centro dell'Italia, e chi è a Vigevano col telefono risulterebbe "oltre 50 km".
@@ -37,6 +45,7 @@ export function fascia(geo) {
   const d = km(geo);
   if (d === null) return "";
   if (incerta(geo)) return "Non rilevabile";
+  if (courmayeur(geo)) return "Zona Courmayeur";
   if (d <= 17) return "Entro 22 km";
   if (d <= 40) return "22-50 km";
   return "Oltre 50 km";
@@ -48,7 +57,8 @@ export function dove(geo) {
   const out = { fascia: fascia(geo) };
   // Con il telefono la rete fa spesso risultare Milano, Pavia o Novara anche a chi è in zona: per Lombardia e Piemonte
   // fuori dai 22 km la pagina mostra un messaggio valido sia per chi è vicino sia per chi è lontano.
-  const reg = String((geo && geo.subdivision && geo.subdivision.code) || "").replace(/^IT-/, "");
+  const reg = regione(geo);
+  if (out.fascia === "Zona Courmayeur") { out.courmayeur = true; return out; }
   if (out.fascia === "Non rilevabile" || (out.fascia && out.fascia !== "Entro 22 km" && (reg === "25" || reg === "21"))) out.incerta = true;
   if (c === "vigevano") out.vigevano = true;
   else if (typeof COMUNI === "object" && COMUNI[c] && d !== null && d <= 30) out.comune = { nome: COMUNI[c][0], url: COMUNI[c][1], min: COMUNI[c][2] };
