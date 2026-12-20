@@ -903,7 +903,8 @@ def fix_footer(s):
     s = s.replace('<div class="legal">', blocco + '<div class="legal">', 1)
     s = s.replace(f"<li>{ORARI_TXT}</li></ul>", f"<li>{ORARI_TXT}</li><li>Previo appuntamento: <a href='/{CM.SLUG}'>Courmayeur</a> e <a href='/{MI.SLUG}'>Milano</a></li></ul>", 1)
     # menu del telefono: sotto l'indirizzo di Vigevano
-    s = re.sub(r'(<p class="sheet-addr">[^<]*</p>)', lambda m: m.group(1) + f'<p class="sheet-addr">Previo appuntamento: <a href=\'/{CM.SLUG}\'>Courmayeur</a> e <a href=\'/{MI.SLUG}\'>Milano</a></p>', s, count=1)
+    if f'<link rel="canonical" href="{BASE}/">' not in s:  # in home solo le note in fondo
+        s = re.sub(r'(<p class="sheet-addr">[^<]*</p>)', lambda m: m.group(1) + f'<p class="sheet-addr">Previo appuntamento: <a href=\'/{CM.SLUG}\'>Courmayeur</a> e <a href=\'/{MI.SLUG}\'>Milano</a></p>', s, count=1)
     return s
 
 
@@ -1011,7 +1012,7 @@ def fix_home(s):
         f'<div class="tools-grid">{card_online()}{strumenti_card()}'
         f'<a class="card panel rv gcard" href="/costi-avvocato"><span class="label">Trasparenza</span><b>Quanto costa un avvocato</b><span class="note-s">Preventivo scritto, voci di costo, spese vive →</span></a>'
         "</div>"
-        f'<div class="card panel rv" style="margin-top:14px"><span class="label">Dove operiamo</span><p style="margin-top:10px">Lo Studio riceve a Vigevano, in Via Egidio Sacchetti 14. Dai comuni qui sotto si arriva in meno di mezz\'ora: il tempo indicato è quello in auto fino allo Studio. </p><p style="margin-top:10px"><b>Previo appuntamento telefonico, l\'Avv. Pernorio riceve inoltre a <a href=\'/{CM.SLUG}\'>Courmayeur</a>, in Via Roma, e, ove necessario, a <a href=\'/{MI.SLUG}\'>Milano</a>.</b> Colloqui anche in videoconferenza su Microsoft Teams.</p><div class="chips" style="margin-top:14px">{chips}<a class=\'chip\' href=\'/{C.LOMELLINA["slug"]}\'>Tutta la Lomellina</a></div></div>'
+        f'<div class="card panel rv" style="margin-top:14px"><span class="label">Dove operiamo</span><p style="margin-top:10px">Lo Studio riceve a Vigevano, in Via Egidio Sacchetti 14. Dai comuni qui sotto si arriva in meno di mezz\'ora: il tempo indicato è quello in auto fino allo Studio. </p><div class="chips" style="margin-top:14px">{chips}<a class=\'chip\' href=\'/{C.LOMELLINA["slug"]}\'>Tutta la Lomellina</a></div></div>'
         "</div></section>\n"
     )
     # Inserita prima della sezione "Guide pratiche", altrimenti in fondo al main
@@ -1177,7 +1178,7 @@ TITOLI_NUOVI = {
 }
 
 DESC_NUOVE = {
-    "index": "Avv. Daniela Pernorio, avvocato civilista a Vigevano (PV): separazioni, figli, eredità, sfratti, debiti. Tribunale di Pavia. Riceve a Courmayeur e Milano.",
+    "index": "Avv. Daniela Pernorio, avvocato civilista a Vigevano (PV): separazioni e divorzi, figli, eredità, sfratti, debiti con banche. Tribunale di Pavia.",
     "diritto-di-famiglia": "Separazione, divorzio, affidamento e mantenimento dei figli, unioni civili e convivenze: l'Avv. Daniela Pernorio a Vigevano, Tribunale di Pavia.",
     "guide": "Guide pratiche dell'Avv. Daniela Pernorio su famiglia, eredità, casa, debiti, lavoro e multe: risposte chiare, fonti di legge e casi frequenti.",
     "cookie": "Informativa cookie dello Studio Legale Pernorio di Vigevano: nessun cookie, nessuna profilazione; le visite sono contate in forma aggregata.",
