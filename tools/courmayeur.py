@@ -15,12 +15,13 @@ CAP = "11013"
 VICINI = []  # si riceve a Courmayeur: nessun comune vicino indicato (richiesta del 09/12/2026)
 
 WA_MSG = "Buongiorno Avvocato, vorrei fissare un appuntamento a Courmayeur."
-INDICAZIONI = "https://www.google.com/maps/search/?api=1&query=Courmayeur%2C+AO"
+INDICAZIONI = "https://www.google.com/maps/search/?api=1&query=Via+Roma%2C+11013+Courmayeur+AO"
 
-TITLE = "Avvocato a Courmayeur · Avv. Daniela Pernorio, su appuntamento"
-DESCRIPTION = ("Avvocato civilista a Courmayeur, su appuntamento: seconde case, affitti brevi, condominio, eredità, "
-               "incidenti sulle piste, lavoro stagionale. Avv. Daniela Pernorio, Tribunale di Aosta.")
-LABEL = "Dove operiamo · Courmayeur"
+TITLE = "Avvocato a Courmayeur · Studio Legale, Avv. Daniela Pernorio"
+DESCRIPTION = ("Avvocato civilista a Courmayeur, in Via Roma, previo appuntamento: affitti brevi, seconde case, condominio, "
+               "eredità, sinistri sulle piste. Tribunale di Aosta.")
+WIKI = "https://it.wikipedia.org/wiki/Courmayeur"
+LABEL = "Dove riceviamo · Courmayeur"
 H1 = "Avvocato a Courmayeur"
 LEAD = ("L'Avv. Daniela Pernorio riceve a Courmayeur, in centro, in Via Roma, previo appuntamento telefonico, "
         "residenti e non residenti che necessitino di assistenza in materia civile.")
@@ -59,7 +60,7 @@ CORPO = """
 
 FAQ = [
     ("Come si fissa un appuntamento a Courmayeur?",
-     "Contattando lo Studio al numero 0381 386276 oppure scrivendo a daniela.pernorio@gmail.com. La data dell'incontro viene concordata con il cliente."),
+     "Previo appuntamento telefonico allo 0381 386276, oppure scrivendo a daniela.pernorio@gmail.com. La data dell'incontro viene concordata con il cliente."),
     ("Dove si può essere ricevuti se non è possibile recarsi a Courmayeur?",
      "Presso la sede di Vigevano, a Milano ove necessario, oppure in videoconferenza su Microsoft Teams, sempre previo appuntamento."),
     ("Chi possiede una seconda casa a Courmayeur ma risiede in Lombardia, a quale tribunale deve rivolgersi?",

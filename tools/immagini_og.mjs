@@ -10,7 +10,10 @@ fs.mkdirSync(OUT, { recursive: true });
 const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'static/fonts', f)).toString('base64');
 const foto = 'data:image/webp;base64,' + fs.readFileSync(path.join(DIST, 'img/ritratto-viso-900.webp')).toString('base64');
 const dec = s => s.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim();
-const pagine = fs.readdirSync(DIST).filter(f => f.endsWith('.html') && !['404.html', 'grazie.html'].includes(f));
+const SOLO_MANCANTI = process.env.SOLO_MANCANTI === '1';  // solo le pagine senza immagine
+const pagine = fs.readdirSync(DIST).filter(f => f.endsWith('.html') && !['404.html', 'grazie.html', 'statistiche.html'].includes(f)
+  && !(SOLO_MANCANTI && fs.existsSync(path.join(OUT, f.replace('.html', '.jpg')))));
+const LUOGO = { 'avvocato-courmayeur.html': 'Courmayeur', 'avvocato-milano.html': 'Milano' };
 const b = await pw.chromium.launch(); const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 for (const f of pagine) {
   const h = fs.readFileSync(path.join(DIST, f), 'utf8');
@@ -29,7 +32,7 @@ h1{font-family:C;font-weight:500;font-size:${size}px;line-height:1.04;color:#1B1
 .m{font-family:C;font-size:34px;letter-spacing:.32em;color:#1B1D1C}.r{width:40px;height:2px;background:#9E8459}
 .p{width:400px;background:#1F3A2E url(${foto}) center 22%/cover}
 </style></head><body><div class="l"><div class="k">${label}</div><h1>${h1}</h1>
-<div class="f"><span class="m">PERNORIO</span><span class="r"></span><span style="white-space:nowrap">Avv. Daniela Pernorio · Vigevano</span></div></div><div class="p"></div></body></html>`);
+<div class="f"><span class="m">PERNORIO</span><span class="r"></span><span style="white-space:nowrap">Avv. Daniela Pernorio · ${LUOGO[f] || 'Vigevano'}</span></div></div><div class="p"></div></body></html>`);
   await pg.evaluate(() => document.fonts.ready);
   await pg.screenshot({ path: path.join(OUT, f.replace('.html', '.jpg')), type: 'jpeg', quality: 82 });
 }

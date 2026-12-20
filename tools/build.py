@@ -308,11 +308,11 @@ def pagina_courmayeur():
     sede = ('<div class="card panel rv"><span class="label">A Courmayeur</span>'
             "<p style=\"margin-top:10px\"><b>In centro, in Via Roma</b>, previo appuntamento telefonico, in giorni da concordare. "
             "Sede dello Studio: <a href='/contatti'>Vigevano</a>, Via Egidio Sacchetti 14. Colloqui anche su Microsoft Teams.</p></div>")
-    crumbs = [("Home", BASE + "/"), ("Dove operiamo", clean_url(C.LOMELLINA["slug"])), (CM.NOME, None)]
+    crumbs = [("Home", BASE + "/"), ("Contatti", clean_url("contatti")), (CM.NOME, None)]
     page_ld = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": clean_url(CM.SLUG) + "#pagina", "url": clean_url(CM.SLUG),
-        "name": CM.TITLE, "about": {"@id": BASE + "/#sede-courmayeur"}, "isPartOf": {"@id": BASE + "/#sito"}, "inLanguage": "it-IT",
-        "spatialCoverage": {"@type": "City", "name": CM.NOME},
+        "name": CM.TITLE, "about": {"@id": BASE + "/#sede-courmayeur"}, "mainEntity": {"@id": BASE + "/#sede-courmayeur"}, "isPartOf": {"@id": BASE + "/#sito"}, "inLanguage": "it-IT",
+        "spatialCoverage": {"@type": "City", "name": CM.NOME, "sameAs": CM.WIKI},
     }
     return pagina(CM.SLUG, CM.TITLE, CM.DESCRIPTION, crumbs, CM.LABEL, CM.H1, CM.LEAD, body,
                   sede + aside_std(extra=card_online()), extra_ld=[faq_ld(CM.FAQ), page_ld, sede_courmayeur_ld(True)])
@@ -329,8 +329,8 @@ def pagina_milano():
     crumbs = [("Home", BASE + "/"), ("Contatti", clean_url("contatti")), (MI.NOME, None)]
     page_ld = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": clean_url(MI.SLUG) + "#pagina", "url": clean_url(MI.SLUG),
-        "name": MI.TITLE, "about": {"@id": BASE + "/#sede-milano"}, "isPartOf": {"@id": BASE + "/#sito"}, "inLanguage": "it-IT",
-        "spatialCoverage": {"@type": "City", "name": MI.NOME},
+        "name": MI.TITLE, "about": {"@id": BASE + "/#sede-milano"}, "mainEntity": {"@id": BASE + "/#sede-milano"}, "isPartOf": {"@id": BASE + "/#sito"}, "inLanguage": "it-IT",
+        "spatialCoverage": {"@type": "City", "name": MI.NOME, "sameAs": MI.WIKI},
     }
     return pagina(MI.SLUG, MI.TITLE, MI.DESCRIPTION, crumbs, MI.LABEL, MI.H1, MI.LEAD, body,
                   sede + aside_std(extra=card_online()), extra_ld=[faq_ld(MI.FAQ), page_ld, sede_milano_ld(True)])
@@ -343,13 +343,24 @@ def sede_milano_ld(completo=False):
         "name": "Studio Legale Pernorio · Milano", "url": clean_url(MI.SLUG),
         "telephone": "+39 0381 386276", "priceRange": "€€", "image": BASE + "/img/og.jpg",
         "address": {"@type": "PostalAddress", "addressLocality": "Milano", "addressRegion": "MI", "addressCountry": "IT"},
-        "areaServed": {"@type": "City", "name": "Milano"},
+        "areaServed": [{"@type": "City", "name": "Milano", "sameAs": MI.WIKI},
+                       {"@type": "AdministrativeArea", "name": "Città metropolitana di Milano", "sameAs": "https://it.wikipedia.org/wiki/Citt%C3%A0_metropolitana_di_Milano"}],
         "parentOrganization": {"@id": BASE + "/#studio"}, "employee": {"@id": BASE + "/#avvocato"},
+        "email": "daniela.pernorio@gmail.com", "knowsLanguage": "it",
+        "hasOfferCatalog": catalogo(MI.TEMI, "Milano"),
+        "mainEntityOfPage": clean_url(MI.SLUG),
         "description": "Ove necessario, l'Avv. Daniela Pernorio riceve a Milano, previo appuntamento telefonico.",
     }
     if completo:
         d["@context"] = "https://schema.org"
     return d
+
+
+def catalogo(temi, citta):
+    """Servizi offerti in un luogo di ricevimento, collegati alle pagine delle materie."""
+    return {"@type": "OfferCatalog", "name": f"Assistenza legale a {citta}",
+            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{n} a {citta}", "url": clean_url(s)}}
+                                for s, n, _ in temi]}
 
 
 def sede_courmayeur_ld(completo=False):
@@ -361,10 +372,16 @@ def sede_courmayeur_ld(completo=False):
         "image": BASE + "/img/og.jpg",
         "address": {"@type": "PostalAddress", "streetAddress": CM.VIA, "addressLocality": "Courmayeur", "postalCode": CM.CAP, "addressRegion": "AO", "addressCountry": "IT"},
         "geo": {"@type": "GeoCoordinates", "latitude": CM.CENTRO[0], "longitude": CM.CENTRO[1]},
-        "areaServed": {"@type": "City", "name": "Courmayeur"},
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Via+Roma%2C+11013+Courmayeur+AO",
+        "areaServed": {"@type": "City", "name": "Courmayeur", "sameAs": CM.WIKI,
+                       "containedInPlace": {"@type": "AdministrativeArea", "name": "Valle d'Aosta", "sameAs": "https://it.wikipedia.org/wiki/Valle_d%27Aosta"}},
         "parentOrganization": {"@id": BASE + "/#studio"},
         "employee": {"@id": BASE + "/#avvocato"},
+        "email": "daniela.pernorio@gmail.com",
+        "knowsLanguage": "it",
         "description": "L'Avv. Daniela Pernorio riceve a Courmayeur, in centro, in Via Roma, previo appuntamento telefonico.",
+        "hasOfferCatalog": catalogo(CM.TEMI, "Courmayeur"),
+        "mainEntityOfPage": clean_url(CM.SLUG),
     }
     if completo:
         d["@context"] = "https://schema.org"
@@ -740,10 +757,10 @@ def fix_ld(s):
                 # Area servita: cerchio di 17 km in linea d'aria (circa 22 km di strada) e i comuni con una pagina
                 it["areaServed"] = [
                     {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 45.3141, "longitude": 8.8486}, "geoRadius": "17000"},
-                    {"@type": "City", "name": "Vigevano"},
+                    {"@type": "City", "name": "Vigevano", "sameAs": "https://it.wikipedia.org/wiki/Vigevano"},
                 ] + [{"@type": "City", "name": c["nome"], "url": clean_url(c["slug"])} for c in C.COMUNI] + [
-                    {"@type": "City", "name": MI.NOME, "url": clean_url(MI.SLUG)},
-                    {"@type": "City", "name": CM.NOME, "url": clean_url(CM.SLUG)}]
+                    {"@type": "City", "name": MI.NOME, "url": clean_url(MI.SLUG), "sameAs": MI.WIKI},
+                    {"@type": "City", "name": CM.NOME, "url": clean_url(CM.SLUG), "sameAs": CM.WIKI}]
                 it["department"] = [sede_milano_ld(), sede_courmayeur_ld()]
                 it.setdefault("hasOfferCatalog", {
                     "@type": "OfferCatalog", "name": "Aree di attività",
@@ -781,7 +798,17 @@ def fix_ld(s):
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, s, flags=re.S)
 
 
+GEO_META = {
+    CM.SLUG: f'<meta name="geo.region" content="IT-23"><meta name="geo.placename" content="Courmayeur"><meta name="geo.position" content="{CM.CENTRO[0]};{CM.CENTRO[1]}"><meta name="ICBM" content="{CM.CENTRO[0]}, {CM.CENTRO[1]}">',
+    MI.SLUG: '<meta name="geo.region" content="IT-MI"><meta name="geo.placename" content="Milano">',
+    "index": '<meta name="geo.region" content="IT-PV"><meta name="geo.placename" content="Vigevano"><meta name="geo.position" content="45.3141;8.8486"><meta name="ICBM" content="45.3141, 8.8486">',
+    "contatti": '<meta name="geo.region" content="IT-PV"><meta name="geo.placename" content="Vigevano"><meta name="geo.position" content="45.3141;8.8486"><meta name="ICBM" content="45.3141, 8.8486">',
+}
+
+
 def fix_head(s, slug, noindex=False):
+    if slug in GEO_META and 'name="geo.region"' not in s:
+        s = s.replace('<link rel="icon"', GEO_META[slug] + '\n<link rel="icon"', 1)
     s = s.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
     s = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">', "", s)
     s = re.sub(r'<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>', "", s)
@@ -801,6 +828,9 @@ def fix_head(s, slug, noindex=False):
         extra += '<meta name="twitter:card" content="summary_large_image">'
     if noindex and 'name="robots"' not in s:
         extra += '<meta name="robots" content="noindex, follow">'
+    elif 'name="robots"' not in s:
+        # anteprime grandi e testo completo nei risultati di Google
+        extra += '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'
     s = s.replace("<link rel=\"icon\"", extra + "\n<link rel=\"icon\"", 1)
     del title
     return s
@@ -952,7 +982,7 @@ def fix_guida(s, slug):
 TE_AGGIORNATO = RI.AGGIORNATO
 
 
-HOME_DESC = "Avv. Daniela Pernorio, avvocato civilista a Vigevano (PV): separazioni e divorzi, affidamento dei figli, eredità, sfratti, debiti con banche. Tribunale di Pavia."
+HOME_DESC = "Avv. Daniela Pernorio, avvocato civilista a Vigevano (PV): separazioni, figli, eredità, sfratti, debiti. Tribunale di Pavia. Su appuntamento a Courmayeur e Milano."
 
 
 def fix_home(s):
@@ -1147,7 +1177,7 @@ TITOLI_NUOVI = {
 }
 
 DESC_NUOVE = {
-    "index": "Avv. Daniela Pernorio, avvocato civilista a Vigevano (PV): separazioni e divorzi, figli, eredità, sfratti, debiti con banche. Tribunale di Pavia.",
+    "index": "Avv. Daniela Pernorio, avvocato civilista a Vigevano (PV): separazioni, figli, eredità, sfratti, debiti. Tribunale di Pavia. Riceve a Courmayeur e Milano.",
     "diritto-di-famiglia": "Separazione, divorzio, affidamento e mantenimento dei figli, unioni civili e convivenze: l'Avv. Daniela Pernorio a Vigevano, Tribunale di Pavia.",
     "guide": "Guide pratiche dell'Avv. Daniela Pernorio su famiglia, eredità, casa, debiti, lavoro e multe: risposte chiare, fonti di legge e casi frequenti.",
     "cookie": "Informativa cookie dello Studio Legale Pernorio di Vigevano: nessun cookie, nessuna profilazione; le visite sono contate in forma aggregata.",
@@ -1220,6 +1250,8 @@ def cta_guida(s, slug):
     if mat:
         coll = " e ".join(f"<a href='/{x}'>{esc(TE.ANCORA[x])}</a>" for x in mat)
         segue = f"<p>Lo Studio segue queste pratiche a Vigevano e in tutta la Lomellina: {coll}.</p>"
+        if slug in {g["slug"] for g in CM.GUIDE}:
+            segue = f"<p>Lo Studio segue queste pratiche a Vigevano e, previo appuntamento, a Courmayeur: {coll}; <a href='/{CM.SLUG}'>avvocato a Courmayeur</a>.</p>"
     titolo = re.sub(r"<[^>]+>", "", html.unescape(re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1))).strip()
     s = wa_pagina(s, TE.WA_GUIDA.format(titolo=titolo))
     a = s.find('<article class="card panel article')
@@ -1331,7 +1363,19 @@ def fix_agenti(s, slug):
         nodi.append(n)
     if slug.startswith("attivita-"):
         kw = MATERIE_KW[slug[len("attivita-"):]]
-        nodi.append(AG.nodo_servizio(slug, "Avvocato per " + kw, url))
+        srv = AG.nodo_servizio(slug, "Avvocato per " + kw, url)
+        srv["areaServed"] = ([{"@type": "City", "name": "Vigevano", "sameAs": "https://it.wikipedia.org/wiki/Vigevano"}]
+                             + [{"@type": "City", "name": c["nome"]} for c in C.COMUNI]
+                             + [{"@type": "AdministrativeArea", "name": "Lomellina"},
+                                {"@type": "City", "name": MI.NOME, "sameAs": MI.WIKI}])
+        srv["availableChannel"].insert(1, {"@type": "ServiceChannel", "name": "A Milano, previo appuntamento", "serviceLocation": {"@id": BASE + "/#sede-milano"}, "serviceUrl": clean_url(MI.SLUG)})
+        if slug in {t[0] for t in CM.TEMI}:
+            srv["areaServed"].append({"@type": "City", "name": CM.NOME, "sameAs": CM.WIKI})
+            srv["availableChannel"].insert(1, {"@type": "ServiceChannel", "name": "A Courmayeur, in Via Roma, previo appuntamento", "serviceLocation": {"@id": BASE + "/#sede-courmayeur"}, "serviceUrl": clean_url(CM.SLUG)})
+        nodi.append(srv)
+    if slug == "contatti" and nodi:
+        nodi[0]["mainEntity"] = [{"@id": BASE + "/#studio"}, {"@id": BASE + "/#sede-courmayeur"}, {"@id": BASE + "/#sede-milano"}]
+        nodi += [sede_courmayeur_ld(True), sede_milano_ld(True)]
     if os.path.exists(os.path.join(STATIC, "og", slug + ".jpg")):
         img = f"{BASE}/og/{slug}.jpg"
         s = re.sub(r'<meta property="og:image" content="[^"]*">', "", s)
@@ -1504,7 +1548,7 @@ def main():
     for slug in sorted(tutte, key=lambda x: (x != "index", x)):
         if slug in esclusi:
             continue
-        p = prio.get(slug, "0.8" if slug.startswith(("attivita-", "avvocato-")) else "0.7")
+        p = prio.get(slug, "0.9" if slug in (CM.SLUG, MI.SLUG) else "0.8" if slug.startswith(("attivita-", "avvocato-")) else "0.7")
         urls.append(f"<url><loc>{clean_url(slug)}</loc><lastmod>{OGGI}</lastmod><priority>{p}</priority></url>")
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
@@ -1538,7 +1582,17 @@ def main():
                   "- Strumenti WebMCP nel browser (document.modelContext): informazioni-studio, cerca-nel-sito, calcola-quote-eredita, calcola-imposta-successione, scadenze-multa, prepara-richiesta-allo-studio (non invia nulla senza il click della persona)\n")
         else:
             # testo completo di tutte le guide (prima c'erano solo le competenze)
-            t = t.rstrip() + "\n\n# Guide pratiche\n"
+            t = t.rstrip() + "\n"
+            # luoghi di ricevimento: Courmayeur e Milano
+            t += "\n# Dove riceve l'Avv. Daniela Pernorio\n"
+            for slug in (CM.SLUG, MI.SLUG):
+                corpo = md[slug].split("---", 2)[2].rsplit("\n---\n", 1)[0]
+                corpo = re.split(r"\n\nA (?:Courmayeur|Milano)\n\n", corpo)[0]  # senza la colonna laterale
+                corpo = re.sub(r"(?m)^(#+) ", lambda m: "#" * (len(m.group(1)) + 1) + " ", corpo)
+                corpo = "\n\n".join(b for b in corpo.split("\n\n") if b.strip() and b.strip().lower() not in CE.RIGHE_ESCLUSE
+                                    and not b.strip().lower().startswith(CE.INIZI_ESCLUSI))
+                t += f"\n{corpo.strip()}\n\nFonte: {clean_url(slug)}\n"
+            t += "\n# Guide pratiche\n"
             for slug in sorted(x for x in md if x.startswith("guida-")):
                 corpo = md[slug].split("---", 2)[2].rsplit("\n---\n", 1)[0]
                 corpo = re.sub(r"(?m)^(#+) ", lambda m: "#" * (len(m.group(1)) + 1) + " ", corpo)

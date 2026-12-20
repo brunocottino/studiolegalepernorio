@@ -45,3 +45,11 @@ Pagina `/avvocato-courmayeur`, sede nei dati strutturati (`#sede-courmayeur`, ce
 richiami discreti (riquadro "Dove riceviamo", piè di pagina, Studio, Contatti, una riga in fondo alla home), scelta del luogo nel modulo contatti,
 tre guide (incidenti sulle piste, affitti brevi, lavoro stagionale). Misura: fascia "Zona Courmayeur" (Valle d'Aosta o entro 40 km),
 messaggio dedicato in pagina e riquadri nelle statistiche.
+
+## SEO tecnica per Courmayeur e Milano (dicembre 2026)
+
+Titoli e descrizioni mirati ("avvocato a Courmayeur", "avvocato civilista a Milano"); percorso Home > Contatti > città;
+dati strutturati dei due luoghi con città collegate a Wikipedia, catalogo dei servizi, mappa (Courmayeur, Via Roma), e-mail;
+pagina Contatti con i tre luoghi come entità principali; servizi delle materie con area e canali anche a Milano e, per le materie
+di Courmayeur, a Courmayeur; meta geografici; immagini di anteprima (`SOLO_MANCANTI=1 node tools/immagini_og.mjs`);
+priorità 0.9 nella sitemap; testo completo dei due luoghi in llms-full.txt; robots con anteprime grandi.

@@ -7,8 +7,9 @@ NOME = "Milano"
 WA_MSG = "Buongiorno Avvocato, vorrei fissare un appuntamento a Milano."
 
 TITLE = "Avvocato civilista a Milano · Avv. Daniela Pernorio"
-DESCRIPTION = ("Avvocato civilista a Milano, su appuntamento: separazioni e figli, eredità, affitti e sfratti, condominio, "
-               "debiti con banche, lavoro. Avv. Daniela Pernorio, Tribunale di Milano.")
+DESCRIPTION = ("Avvocato civilista a Milano, previo appuntamento: separazione e divorzio, figli, eredità, affitti e sfratti, "
+               "debiti, lavoro. Tribunale di Milano.")
+WIKI = "https://it.wikipedia.org/wiki/Milano"
 LABEL = "Dove riceviamo · Milano"
 H1 = "Avvocato a Milano"
 LEAD = ("Ove necessario, l'Avv. Daniela Pernorio riceve a Milano, previo appuntamento telefonico, "
