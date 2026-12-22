@@ -1161,6 +1161,14 @@ CSS_EXTRA += """
 .article .caso .caso-q{font-family:var(--display);font-size:1.45rem;line-height:1.3;margin:8px 0 6px;color:var(--ink)}
 .article .caso p{margin:0 0 10px}
 .article .caso .actions{margin:14px 0 10px}
+.article .materia-l{margin:18px 0 26px;padding:12px 16px;border-left:3px solid var(--forest);background:color-mix(in srgb,var(--forest) 5%,var(--card));border-radius:0 12px 12px 0;font-size:.95rem}
+.article .scrivi{margin:34px 0 24px;padding:22px;border-radius:18px;border:1px solid var(--rule);background:var(--card)}
+.article .scrivi .caso-q{font-family:var(--display);font-size:1.45rem;line-height:1.3;margin:8px 0 6px;color:var(--ink)}
+.article .scrivi form{margin-top:14px}
+.article .scrivi .cf textarea{min-height:110px}
+.article .scrivi .cf .consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;font-weight:400}
+.article .scrivi .cf .consent input{width:auto;margin-top:3px}
+.article .scrivi .hp{display:none}
 """
 
 
@@ -1292,12 +1300,54 @@ def cta_guida(s, slug):
         f'<p class="note-s">Oppure chiami lo <a href="tel:+390381386276">{TEL_TXT}</a> · {ORARI_TXT} · '
         '<a href="/colloquio-online">colloquio anche online</a></p></aside>\n'
     )
+    s = modulo_guida(s, slug, titolo, mat)
+    a = s.find('<article class="card panel article')
     fine = s.find("</article>", a)
     pos = [m.start() for m in re.finditer(r"<h2[ >]", s[a:fine])]
     i = a + pos[2] if len(pos) >= 3 else (a + pos[-1] if pos else s.rfind('<p class="note-s">A cura', a, fine))
     if i < a:
         return s
     return s[:i] + box + s[i:]
+
+
+def modulo_guida(s, slug, titolo, mat):
+    """Le guide portano la maggior parte delle visite ma pochi contatti (2 su 364 in 30 giorni, contro
+    10 su 40 nelle pagine delle materie): rimando alla materia subito dopo la sintesi e modulo breve
+    in fondo, per chi legge da lontano o fuori orario e non telefona."""
+    a = s.find('<article class="card panel article')
+    fine = s.find("</article>", a)
+    if a == -1 or "class='scrivi'" in s:
+        return s
+    if mat:
+        riga = (f"<p class='materia-l'>Come lo Studio assiste in questi casi: "
+                f"<a href='/{mat[0]}'>{esc(TE.ANCORA[mat[0]])}</a>.</p>")
+        p = s.find("</p>", s.find('<div class="prose">', a) if s.find('<div class="prose">', a) != -1 else a)
+        if a < p < fine:
+            s = s[:p + 4] + riga + s[p + 4:]
+            fine = s.find("</article>", a)
+    form = (
+        "<aside class='scrivi' id='scrivi' aria-label='Scrivere allo Studio'>"
+        "<span class='label'>Scrivere allo Studio</span>"
+        "<p class='caso-q'>Descriva brevemente la sua situazione</p>"
+        "<p>La richiesta viene letta dall'Avv. Daniela Pernorio, che la ricontatterà per un primo inquadramento "
+        "e, se opportuno, per fissare un appuntamento a Vigevano o in videoconferenza.</p>"
+        "<form name='caso-guida' class='cf' method='POST' action='/grazie' data-netlify='true' netlify-honeypot='bot-field'>"
+        "<input type='hidden' name='form-name' value='caso-guida'>"
+        f"<input type='hidden' name='guida' value='{esc(titolo)}'>"
+        "<p class='hp'><label>Non compilare<input name='bot-field'></label></p>"
+        "<div class='field'><label for='sg-nome'>Nome e cognome</label><input id='sg-nome' name='nome' autocomplete='name' required></div>"
+        "<div class='field'><label for='sg-tel'>Telefono</label><input id='sg-tel' name='telefono' type='tel' autocomplete='tel' inputmode='tel' required></div>"
+        "<div class='field'><label for='sg-email'>Email (facoltativa)</label><input id='sg-email' name='email' type='email' autocomplete='email' inputmode='email'></div>"
+        "<div class='field'><label for='sg-msg'>La sua situazione, in poche righe</label><textarea id='sg-msg' name='messaggio' required></textarea></div>"
+        "<label class='consent' for='sg-privacy'><input id='sg-privacy' name='privacy' type='checkbox' required>"
+        "<span>Ho letto l'<a href='/privacy'>informativa privacy</a>.</span></label>"
+        "<button class='btn btn-primary full' type='submit'>Invia la richiesta</button>"
+        "</form><p class='note-s'>I dati servono solo per ricontattarla e non vengono condivisi.</p></aside>"
+    )
+    n = s.rfind('<p class="note-s">A cura', a, fine)
+    pos = n if n != -1 else fine
+    s = s[:pos] + form + s[pos:]
+    return s.replace("<a href='/contatti#scrivi'><svg", "<a href='#scrivi'><svg")
 
 
 def applica_ricerche(s, slug):

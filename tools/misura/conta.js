@@ -55,7 +55,11 @@
     else if (/^mailto:/.test(h)) invia("email", f);
     else if (/google\.[a-z.]+\/maps\/dir/.test(h)) invia("indicazioni", f);
   }, true);
-  document.addEventListener("submit", function () { invia("modulo", f); }, true);
+  // solo i moduli di contatto (POST); la ricerca interna non è un contatto
+  document.addEventListener("submit", function (ev) {
+    var m = ev.target;
+    if (m && (m.getAttribute("method") || "").toUpperCase() === "POST") invia("modulo", f);
+  }, true);
 
   // Messaggio sulla distanza dallo Studio, dove la pagina lo prevede (data-dove).
   // La posizione è quella approssimata della connessione: si usa solo per questo testo e non viene registrata.

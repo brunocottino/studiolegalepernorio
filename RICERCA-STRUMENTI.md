@@ -191,3 +191,10 @@ Pubblicato con il permesso di Bruno (deploy 6b2840573c20b007a5825053): SEO tecni
 - Riga "Approfondimenti" in fondo alle guide più lette verso le nuove, per trattenere il lettore.
 - Riquadro "Il suo caso" delle guide: per chi risiede altrove, invito al colloquio in videoconferenza (la maggior parte dei lettori è oltre 50 km).
 - Da far rileggere all'avvocata: le quattro nuove guide.
+
+## 22 dicembre 2026: più contatti dalle guide
+
+- Dati 30 giorni: guide 364 ingressi e 2 contatti; pagine delle materie 40 ingressi e 10 contatti; home 124 e 13.
+- Guide: rimando alla pagina della materia subito dopo la sintesi; modulo breve "Descriva brevemente la sua situazione" in fondo (modulo Netlify `caso-guida`, con il titolo della guida); il pulsante "Scrivi" della barra in basso porta al modulo della pagina.
+- Misura: la ricerca interna non conta più come contatto "modulo", ora contano solo i moduli inviati (POST).
+- Dopo la pubblicazione: verificare che le notifiche email di Netlify coprano anche il modulo `caso-guida`.
