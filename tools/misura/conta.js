@@ -82,3 +82,27 @@
     }).catch(function () {});
   }
 })();
+
+// Fuori dalla misura: vale anche sui dispositivi esclusi dal conteggio.
+(function () {
+  // Barra in basso: nascosta finché si vedono i pulsanti in testa alla pagina e mentre si scorre
+  // in giù per leggere; ricompare risalendo o dopo una breve pausa.
+  var dock = document.querySelector(".dock");
+  if (dock) {
+    var testa = document.querySelector(".phero .azioni, .phero .actions");
+    var inVista = false, ultimo = window.scrollY, pausa;
+    var aggiorna = function (giu) {
+      dock.classList.toggle("via", inVista || !!giu);
+    };
+    if (testa && "IntersectionObserver" in window) {
+      var oss = new IntersectionObserver(function (e) { inVista = e[0].isIntersecting; aggiorna(false); });
+      oss.observe(testa);
+    }
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, giu = y > ultimo + 4;
+      if (Math.abs(y - ultimo) > 4) { aggiorna(giu); ultimo = y; }
+      clearTimeout(pausa);
+      pausa = setTimeout(function () { aggiorna(false); }, 900);
+    }, { passive: true });
+  }
+})();

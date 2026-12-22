@@ -1161,6 +1161,29 @@ CSS_EXTRA += """
 .article .caso .caso-q{font-family:var(--display);font-size:1.45rem;line-height:1.3;margin:8px 0 6px;color:var(--ink)}
 .article .caso p{margin:0 0 10px}
 .article .caso .actions{margin:14px 0 10px}
+/* pulsanti di contatto (dicembre 2026) */
+.azioni{display:grid;gap:10px;max-width:460px}
+.azioni .btn{padding:0 22px;font-size:.95rem}
+.azioni .riga{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.azioni .orari{margin:-2px 0 0;font-size:.82rem;color:var(--graphite);text-align:center}
+.phero .azioni{margin-top:26px}
+.article .caso{background:var(--forest);color:var(--on-dark);border-color:var(--forest)}
+.article .caso .caso-q{color:var(--on-dark)}
+.article .caso p{color:color-mix(in srgb,var(--on-dark) 88%,transparent)}
+.article .caso a{color:var(--on-dark)}
+.article .caso a.btn{text-decoration:none}
+.article .caso .btn-light{color:var(--forest)}
+.article .caso .azioni{margin-top:16px}
+.article .caso .orari{color:color-mix(in srgb,var(--on-dark) 75%,transparent)}
+.article .caso .chi{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.article .caso .chi img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid color-mix(in srgb,var(--on-dark) 30%,transparent)}
+.article .caso .chi p{margin:0;line-height:1.3}
+.article .caso .chi span{display:block;font-size:.8rem;opacity:.8}
+.article .caso .dove{color:var(--on-dark)}
+/* barra in basso: nascosta mentre si vedono i pulsanti in testa e mentre si scorre in giù */
+.dock{transition:transform .35s var(--ease),opacity .35s var(--ease)}
+.dock.via{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.dock{transition:none}}
 .article .materia-l{margin:18px 0 26px;padding:12px 16px;border-left:3px solid var(--forest);background:color-mix(in srgb,var(--forest) 5%,var(--card));border-radius:0 12px 12px 0;font-size:.95rem}
 .article .scrivi{margin:34px 0 24px;padding:22px;border-radius:18px;border:1px solid var(--rule);background:var(--card)}
 .article .scrivi .caso-q{font-family:var(--display);font-size:1.45rem;line-height:1.3;margin:8px 0 6px;color:var(--ink)}
@@ -1292,13 +1315,18 @@ def cta_guida(s, slug):
     titolo = re.sub(r"<[^>]+>", "", html.unescape(re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1))).strip()
     s = wa_pagina(s, TE.WA_GUIDA.format(titolo=titolo))
     a = s.find('<article class="card panel article')
-    btn_wa = BTN_WA.replace(WA, wa_link(TE.WA_GUIDA.format(titolo=titolo)))
+    wa_g = wa_link(TE.WA_GUIDA.format(titolo=titolo))
     box = (
         '<aside class="caso" aria-label="Parlarne con lo Studio">'
-        f'<span class="label">Il suo caso</span><p class="caso-q">{esc(dom)}</p><p>{esc(testo)}</p>{segue}'
-        f'<div class="actions">{BTN_CALL}{btn_wa}</div><p class="dove" data-dove hidden></p>'
-        f'<p class="note-s">Oppure chiami lo <a href="tel:+390381386276">{TEL_TXT}</a> · {ORARI_TXT} · '
-        '<a href="/colloquio-online">colloquio anche online</a></p></aside>\n'
+        '<div class="chi"><img src="/img/ritratto-avatar.webp" width="56" height="56" alt="Avv. Daniela Pernorio" loading="lazy">'
+        '<p><b>Avv. Daniela Pernorio</b><span>Ordine degli Avvocati di Pavia</span></p></div>'
+        f'<p class="caso-q">{esc(dom)}</p><p>{esc(testo)}</p>{segue}'
+        '<div class="azioni">'
+        f'<a class="btn btn-light full" href="tel:+390381386276">Chiama lo Studio</a>'
+        f'<div class="riga"><a class="btn btn-line" href="{wa_g}" target="_blank" rel="noopener">WhatsApp</a>'
+        '<a class="btn btn-line" href="#scrivi">Scrivi</a></div>'
+        f'<p class="orari">{TEL_TXT} · {ORARI_TXT}</p></div>'
+        '<p class="dove" data-dove hidden></p></aside>\n'
     )
     s = modulo_guida(s, slug, titolo, mat)
     a = s.find('<article class="card panel article')
@@ -1308,6 +1336,24 @@ def cta_guida(s, slug):
     if i < a:
         return s
     return s[:i] + box + s[i:]
+
+
+def azioni_testa(s, slug):
+    """Intestazione di guide e materie: un pulsante principale per telefonare, con numero e orari
+    sotto, e una riga con WhatsApp e Scrivi."""
+    m = re.search(r'(<section class="phero">.*?)<div class=actions>(.*?)</div>', s, re.S)
+    if not m or not (slug.startswith("guida-") or slug.startswith("attivita-")):
+        return s
+    links = re.findall(r'<a [^>]*>.*?</a>', m.group(2), re.S)
+    href = lambda x: re.search(r'href=["\']([^"\']+)', x).group(1)
+    wa = next((href(x) for x in links if "wa.me" in x), WA)
+    scrivi = next((href(x) for x in links if "#scrivi" in x), "#scrivi" if slug.startswith("guida-") else "/contatti#scrivi")
+    nuovo = ('<div class="azioni">'
+             '<a class="btn btn-primary full" href="tel:+390381386276">Chiama lo Studio</a>'
+             f'<p class="orari">{TEL_TXT} · {ORARI_TXT}</p>'
+             f'<div class="riga"><a class="btn btn-ghost" href="{wa}" target="_blank" rel="noopener">WhatsApp</a>'
+             f'<a class="btn btn-ghost" href="{scrivi}">Scrivi</a></div></div>')
+    return s[:m.start()] + m.group(1) + nuovo + s[m.end():]
 
 
 def modulo_guida(s, slug, titolo, mat):
@@ -1605,6 +1651,7 @@ def main():
         s = applica_ricerche(s, slug)
         s = approfondimenti(s, slug)
         s = cta_guida(s, slug)
+        s = azioni_testa(s, slug)
         s = fix_orari_social(s)
         s = fix_urls(s)
         s = fix_ld(s)
