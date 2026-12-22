@@ -33,6 +33,20 @@ G.GUIDE.extend(g for g in CM.GUIDE if g["slug"] not in {x["slug"] for x in G.GUI
 RI.CTA.update(CM.CTA)
 FO.ATTI.update(CM.ATTI)
 FO.FONTI.update(CM.FONTI)
+
+# Guide di dicembre 2026 (dalle statistiche): fonti, riquadro "Il suo caso" e collegamenti dalle guide più lette
+import guide_dicembre as GD  # noqa: E402
+for _g in GD.GUIDE:
+    if _g["slug"] not in {x["slug"] for x in G.GUIDE}:
+        G.GUIDE.append(_g)
+    FO.FONTI[_g["slug"]] = _g["fonti"]
+    RI.CTA[_g["slug"]] = _g["cta"]
+_TIT = {g["slug"]: g["titolo"] for g in G.GUIDE}
+for _g in G.GUIDE:
+    _nuove = GD.APPROFONDIMENTI.get(_g["slug"])
+    if _nuove and "class='approfondisci'" not in _g["corpo"]:
+        _g["corpo"] += "<p class='approfondisci'><strong>Approfondimenti:</strong> " + " · ".join(
+            f"<a href='/{x}'>{_TIT[x]}</a>" for x in _nuove) + "</p>"
 TE.applica_comuni(C)  # distanze verificate e comuni entro 22 km
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -980,6 +994,19 @@ def fix_guida(s, slug):
     return s
 
 
+def approfondimenti(s, slug):
+    """Guide originali (src/): collegamenti alle guide di dicembre, prima della nota finale dell'articolo."""
+    nuove = GD.APPROFONDIMENTI.get(slug)
+    if nuove and "class='approfondisci'" not in s:
+        riga = "<p class='approfondisci'><strong>Approfondimenti:</strong> " + " · ".join(f"<a href='/{x}'>{esc(_TIT[x])}</a>" for x in nuove) + "</p>"
+        pos = s.find('<p class="note-s">A cura')
+        if pos == -1:
+            pos = s.find("</article>")
+        if pos != -1:
+            s = s[:pos] + riga + s[pos:]
+    return s
+
+
 TE_AGGIORNATO = RI.AGGIORNATO
 
 
@@ -1250,7 +1277,8 @@ def cta_guida(s, slug):
     segue = ""
     if mat:
         coll = " e ".join(f"<a href='/{x}'>{esc(TE.ANCORA[x])}</a>" for x in mat)
-        segue = f"<p>Lo Studio segue queste pratiche a Vigevano e in tutta la Lomellina: {coll}.</p>"
+        segue = (f"<p>Lo Studio segue queste pratiche a Vigevano e in tutta la Lomellina: {coll}. "
+                 "Per chi risiede altrove, il primo colloquio può svolgersi <a href='/colloquio-online'>in videoconferenza</a>.</p>")
         if slug in {g["slug"] for g in CM.GUIDE}:
             segue = f"<p>Lo Studio segue queste pratiche a Vigevano e, previo appuntamento, a Courmayeur: {coll}; <a href='/{CM.SLUG}'>avvocato a Courmayeur</a>.</p>"
     titolo = re.sub(r"<[^>]+>", "", html.unescape(re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1))).strip()
@@ -1525,6 +1553,7 @@ def main():
             elif slug == MI.SLUG:
                 s = wa_pagina(s, MI.WA_MSG)
         s = applica_ricerche(s, slug)
+        s = approfondimenti(s, slug)
         s = cta_guida(s, slug)
         s = fix_orari_social(s)
         s = fix_urls(s)

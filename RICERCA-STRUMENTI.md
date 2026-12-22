@@ -183,3 +183,11 @@ Pubblicato anche il 9/12 sera (deploy 6b19b0c7a9b9488dcea522c8): pagina di Milan
 ## Pubblicazione (20 dicembre 2026)
 
 Pubblicato con il permesso di Bruno (deploy 6b2840573c20b007a5825053): SEO tecnica per Courmayeur e Milano (titoli, descrizioni, dati strutturati, percorso, meta geografici, anteprime, sitemap, llms-full, robots) e home con Courmayeur e Milano solo nelle note in fondo. Controlli sul sito vero: pagine, immagini, statistiche, nessun errore JavaScript. IndexNow: 80 URL ricevuti.
+
+## 22 dicembre 2026: interventi dalle statistiche
+
+- Dati 30 giorni: le guide portano quasi tutti gli ingressi da Google (70 su 78 nell'ultima settimana); la Scheda Google porta in home (32 in due settimane); prime visite da ChatGPT verso /contatti.
+- Quattro nuove guide che approfondiscono le più lette: decreto ingiuntivo, contratto di convivenza, mantenimento dei figli maggiorenni, scrittura privata di prestito (tools/guide_dicembre.py, fonti Normattiva verificate).
+- Riga "Approfondimenti" in fondo alle guide più lette verso le nuove, per trattenere il lettore.
+- Riquadro "Il suo caso" delle guide: per chi risiede altrove, invito al colloquio in videoconferenza (la maggior parte dei lettori è oltre 50 km).
+- Da far rileggere all'avvocata: le quattro nuove guide.
