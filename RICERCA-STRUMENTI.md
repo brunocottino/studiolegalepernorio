@@ -198,3 +198,9 @@ Pubblicato con il permesso di Bruno (deploy 6b2840573c20b007a5825053): SEO tecni
 - Guide: rimando alla pagina della materia subito dopo la sintesi; modulo breve "Descriva brevemente la sua situazione" in fondo (modulo Netlify `caso-guida`, con il titolo della guida); il pulsante "Scrivi" della barra in basso porta al modulo della pagina.
 - Misura: la ricerca interna non conta più come contatto "modulo", ora contano solo i moduli inviati (POST).
 - Dopo la pubblicazione: verificare che le notifiche email di Netlify coprano anche il modulo `caso-guida`.
+
+## Pubblicazione del 23 dicembre 2026
+
+- Deploy Netlify 6b2b6647b5f066788930570c: quattro guide nuove, modulo breve `caso-guida` nelle guide, nuovi pulsanti di contatto (intestazione, riquadro "Il suo caso" con ritratto, barra in basso discreta).
+- Verifiche: pagine nuove 200, modulo `caso-guida` registrato da Netlify, nessun errore nel browser, IndexNow 200.
+- Confronto da fare dal 6 gennaio: contatti partiti dalle guide nelle due settimane prima e dopo il 23 dicembre.
