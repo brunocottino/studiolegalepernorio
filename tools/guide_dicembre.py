@@ -28,6 +28,12 @@ GUIDE = [
 
 <h2>Primo passo: la data di notifica</h2>
 <p>I 40 giorni decorrono dalla data in cui il decreto è stato notificato, non da quella in cui è stato emesso. Conviene annotare subito la data indicata nella relata di notifica, o nella ricevuta della PEC, e conservare la busta. Se il debitore risiede in un altro Stato dell'Unione europea il termine è di 50 giorni, in altri Stati di 60. Il giudice può ridurre o aumentare i termini: vale quello indicato nel decreto.</p>
+<table class="qt"><thead><tr><th>Notifica</th><th>Scadenza con 40 giorni e sospensione di agosto</th></tr></thead><tbody>
+<tr><td>22 giugno 2026</td><td>1° settembre 2026</td></tr>
+<tr><td>10 luglio 2026</td><td>21 settembre 2026 (il 19 è sabato)</td></tr>
+<tr><td>10 agosto 2026</td><td>12 ottobre 2026 (il 10 è sabato)</td></tr>
+</tbody></table>
+<p>Sono solo esempi: la data esatta va calcolata sull'atto ricevuto.</p>
 <p>Il decreto deve essere notificato entro 60 giorni dalla pronuncia, 90 se la notifica va eseguita all'estero: oltre questo termine diventa inefficace, ma il creditore può riproporre la domanda. L'inefficacia va fatta valere: non conviene ignorare un decreto notificato in ritardo.</p>
 
 <h2>Quando è subito esecutivo</h2>

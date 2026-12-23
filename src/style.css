@@ -410,3 +410,7 @@ header.top{background:color-mix(in srgb,var(--paper) 96%,transparent)}
 .article table{border-collapse:collapse;width:100%;font-size:.92rem}.article th,.article td{text-align:left;padding:10px;border-bottom:1px solid var(--rule)}
 .article .tbl{overflow-x:auto}
 .article a{text-decoration:underline;text-underline-offset:3px}
+
+/* Telefono: foto più bassa, così il nome e "Fissa un appuntamento" salgono nella prima schermata */
+@media (max-width:639px){.hero-ph .ph{aspect-ratio:1/1;object-position:center 18%}}
+.hero-dove{margin-top:16px;font-size:.92rem;color:var(--graphite)}

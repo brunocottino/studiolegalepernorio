@@ -179,7 +179,7 @@ ANCORA = {
 
 # Seconda materia collegata dalla guida, quando la guida serve a due pratiche diverse
 SECONDA_MATERIA = {
-    "guida-sfratto-per-morosita": "attivita-sfratti",
+    "guida-sfratto-per-morosita": "attivita-locazioni-comodato",
     "guida-pignoramento-stipendio-pensione": "attivita-recupero-crediti",
     "guida-prestito-tra-privati": "attivita-contratti",
     "guida-negoziazione-assistita-o-mediazione": "attivita-mediazione-civile",
@@ -454,3 +454,56 @@ PROBLEMI = [
     ("Lavoro: licenziamento o stipendio", "Impugnare un licenziamento, retribuzioni e TFR non pagati", "attivita-lavoro"),
     ("Incidente o multa da contestare", "Risarcimento dall'assicurazione, ricorso contro il verbale", "attivita-sinistri-responsabilita"),
 ]
+
+
+# Collegamenti dentro frasi già esistenti: pagina -> [(frase, destinazione)]
+LINK_TESTO = {
+    "guida-costo-separazione-consensuale": [
+        ["calendario, mantenimento, spese straordinarie", "attivita-affidamento-minori"]
+    ],
+    "guida-prestito-tra-privati": [
+        ["piano di rientro firmato", "attivita-contratti"],
+        ["su stipendio, conto o beni", "guida-pignoramento-stipendio-pensione"]
+    ],
+    "guida-fine-convivenza-diritti": [
+        ["assegnarla al genitore con cui vivono", "guida-casa-familiare-separazione"]
+    ],
+    "guida-deposito-cauzionale-affitto": [
+        ["sfratto per morosità", "attivita-sfratti"],
+        ["decreto ingiuntivo", "attivita-recupero-crediti"]
+    ],
+    "guida-divorzio-tempi": [
+        ["diritti successori", "attivita-successioni"]
+    ],
+    "guida-casa-familiare-separazione": [
+        ["contratto di locazione", "attivita-locazioni-comodato"]
+    ],
+    "guida-eredita-con-debiti": [
+        ["amministrazione di sostegno", "attivita-amministrazione-di-sostegno"]
+    ],
+    "diritto-di-famiglia": [
+        ["amministrazione di sostegno", "attivita-amministrazione-di-sostegno"]
+    ],
+    "guida-saldo-e-stralcio-banche-finanziarie": [
+        ["composizione della crisi da sovraindebitamento", "attivita-crisi-impresa"]
+    ],
+    "guida-negoziazione-assistita-o-mediazione": [
+        ["diritti reali", "attivita-usucapione-diritti-reali"],
+        ["risarcimento dei danni da circolazione", "attivita-sinistri-responsabilita"],
+        ["scioglimento delle unioni civili", "attivita-unioni-civili"]
+    ],
+    "guida-affitti-brevi-regole": [
+        ["regolamento contrattuale", "attivita-condominio"],
+        ["impugnare una delibera", "guida-impugnare-delibera-condominiale"]
+    ],
+    "guida-lavoro-stagionale-diritti": [
+        ["decreto ingiuntivo", "attivita-recupero-crediti"]
+    ],
+    "guida-mantenimento-figli-maggiorenni": [
+        ["modifica delle condizioni", "attivita-separazione-divorzio"]
+    ],
+    "costi-avvocato": [
+        ["decreto ingiuntivo", "attivita-recupero-crediti"],
+        ["saldo e stralcio", "attivita-saldo-e-stralcio"]
+    ]
+}

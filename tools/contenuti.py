@@ -175,7 +175,7 @@ COSTI = {
 
 <h2>Le spese vive più comuni</h2>
 <ul>
-<li><strong>Contributo unificato</strong>: la tassa per iscrivere una causa a ruolo. Varia in base al tipo e al valore del procedimento. Per la separazione consensuale e il divorzio congiunto è in misura fissa e contenuta.</li>
+<li><strong>Contributo unificato</strong>: la tassa per iscrivere una causa a ruolo. Varia in base al tipo e al valore del procedimento. Per la separazione consensuale e il divorzio congiunto è di 43 euro ciascuno, per la separazione giudiziale di 98 euro (tabella del Tribunale di Pavia, dicembre 2024).</li>
 <li><strong>Marca da bollo</strong> per diritti forfettari e copie.</li>
 <li><strong>Notifiche</strong> tramite ufficiale giudiziario o PEC.</li>
 <li><strong>Consulenti</strong>: consulente tecnico, commercialista, perito, quando la pratica li richiede.</li>

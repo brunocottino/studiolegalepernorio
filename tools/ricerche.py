@@ -267,3 +267,34 @@ CTA = {
     "guida-negoziazione-assistita-o-mediazione": ("Vuole chiudere una lite senza una causa?", "In un colloquio si sceglie lo strumento giusto, mediazione o negoziazione assistita, e si prepara la proposta."),
 }
 CTA_DEFAULT = ("Ha una situazione simile?", "Ne parli con l'avvocato: in un primo colloquio si capiscono le strade possibili, i tempi e i costi, messi per iscritto prima di iniziare.")
+
+
+# Titoli e descrizioni delle materie (23/12/2026): frasi intere, senza tagli
+TITOLI.update({
+    "attivita-affidamento-minori": "Avvocato per affidamento e mantenimento dei figli a Vigevano",
+    "attivita-codice-della-strada": "Avvocato per ricorsi contro multe e sanzioni a Vigevano",
+    "attivita-mediazione-civile": "Avvocato per mediazione civile a Vigevano",
+    "attivita-negoziazione-assistita": "Avvocato per negoziazione assistita a Vigevano",
+    "attivita-recupero-crediti": "Avvocato per recupero crediti a Vigevano",
+    "attivita-saldo-e-stralcio": "Avvocato per saldo e stralcio con banche a Vigevano"
+})
+DESCRIZIONI.update({
+    "attivita-affidamento-minori": "Affidamento, collocamento, frequentazione e mantenimento dei figli di genitori sposati o non sposati. Lo Studio assiste a Vigevano e in Lomellina.",
+    "attivita-amministrazione-di-sostegno": "Assistenza a Vigevano per la nomina dell'amministratore di sostegno di un familiare fragile: ricorso al giudice tutelare, rendiconti e autorizzazioni.",
+    "attivita-codice-della-strada": "Ricorsi al Prefetto o al Giudice di Pace contro multe e sospensione della patente. Lo Studio, a Vigevano, valuta prima se il ricorso è fondato.",
+    "attivita-condominio": "Lo Studio assiste a Vigevano amministratori e condòmini: impugnazione di delibere, spese non pagate, tabelle millesimali, rumori e infiltrazioni.",
+    "attivita-contratti": "Redazione e revisione di preliminari, compravendite, appalti e scritture private a Vigevano. Assistenza quando un accordo non viene rispettato.",
+    "attivita-crisi-impresa": "Procedure di sovraindebitamento per consumatori e piccoli imprenditori di Vigevano e Lomellina. Assistenza ai creditori nell'insinuazione al passivo.",
+    "attivita-lavoro": "Assistenza a lavoratori dipendenti e autonomi a Vigevano: impugnazione del licenziamento, differenze retributive, TFR, mansioni e conciliazioni.",
+    "attivita-locazioni-comodato": "Contratti di affitto per abitazioni e negozi, comodato, deposito cauzionale e danni all'immobile. Lo Studio di Vigevano assiste entrambe le parti.",
+    "attivita-mediazione-civile": "Assistenza dell'avvocato negli incontri di mediazione, obbligatoria prima della causa in molte materie: condominio, eredità, locazioni, diritti reali.",
+    "attivita-negoziazione-assistita": "Accordi conclusi con l'assistenza degli avvocati, senza udienze: separazioni, figli, incidenti stradali e pagamenti. Incontri in Studio a Vigevano.",
+    "attivita-recupero-crediti": "Diffida, decreto ingiuntivo, precetto e pignoramento. Lo Studio di Vigevano verifica prima, dove possibile, se il debitore ha beni o redditi.",
+    "attivita-saldo-e-stralcio": "Verifica del debito e trattativa scritta con banche, finanziarie e società di recupero, fino alla liberatoria. Colloquio in Studio a Vigevano.",
+    "attivita-separazione-divorzio": "Separazione e divorzio a Vigevano, con accordo o in giudizio: assegno di mantenimento, casa familiare e modifica delle condizioni già stabilite.",
+    "attivita-sfratti": "Sfratto per morosità o finita locazione, canoni arretrati e rilascio dell'immobile. Lo Studio di Vigevano assiste proprietari e inquilini.",
+    "attivita-sinistri-responsabilita": "Richieste di risarcimento per incidenti stradali, responsabilità medica ed errori di professionisti. Lo Studio assiste i danneggiati a Vigevano.",
+    "attivita-successioni": "Divisione dell'eredità, quota di legittima, impugnazione e redazione del testamento, rinuncia all'eredità. Assistenza agli eredi a Vigevano.",
+    "attivita-unioni-civili": "Scioglimento dell'unione civile, contratti di convivenza e fine della convivenza di fatto. Assistenza alle coppie a Vigevano e in Lomellina.",
+    "attivita-usucapione-diritti-reali": "Usucapione di case e terreni, servitù di passaggio, confini, distanze e beni in comproprietà. Assistenza a Vigevano, anche in mediazione."
+})

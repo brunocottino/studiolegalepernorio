@@ -20,6 +20,8 @@ L898 = "urn:nir:stato:legge:1970-12-01;898"
 L76 = "urn:nir:stato:legge:2016-05-20;76"
 DL132 = "urn:nir:stato:decreto.legge:2014-09-12;132"
 
+DPR602 = "urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;602"
+
 ATTI = {  # URN dell'atto -> nome per esteso (per i dati strutturati)
     CC: "Codice civile (R.D. 16 marzo 1942, n. 262)",
     CPC: "Codice di procedura civile (R.D. 28 ottobre 1940, n. 1443)",
@@ -27,6 +29,7 @@ ATTI = {  # URN dell'atto -> nome per esteso (per i dati strutturati)
     L392: "Legge 27 luglio 1978, n. 392 (equo canone)",
     L898: "Legge 1 dicembre 1970, n. 898 (divorzio)",
     L76: "Legge 20 maggio 2016, n. 76 (unioni civili e convivenze)",
+    DPR602: "D.P.R. 29 settembre 1973, n. 602 (riscossione)",
     DL132: "D.L. 12 settembre 2014, n. 132 (negoziazione assistita)",
     "urn:nir:stato:legge:2004-01-09;6": "Legge 9 gennaio 2004, n. 6 (amministrazione di sostegno)",
     "urn:nir:stato:legge:1998-12-09;431": "Legge 9 dicembre 1998, n. 431 (locazioni abitative)",
@@ -67,7 +70,7 @@ FONTI = {
     "guida-costo-separazione-consensuale": [
         f("Art. 6 D.L. 132/2014, negoziazione assistita per separazione e divorzio", DL132, "6"),
         f("Art. 12 D.L. 132/2014, separazione davanti al sindaco", DL132, "12"),
-        f("Art. 158 c.c., separazione consensuale", CC, "158"),
+        f("Art. 473-bis.51 c.p.c., procedimento su domanda congiunta", CPC, "473bis.51"),
     ],
     "guida-fine-convivenza-diritti": [
         f("Legge 76/2016, art. 1 commi 36-65 (convivenze di fatto)", L76, "1"),
@@ -122,6 +125,7 @@ FONTI = {
     "guida-pignoramento-stipendio-pensione": [
         f("Art. 545 c.p.c., crediti impignorabili", CPC, "545"),
         f("Art. 543 c.p.c., pignoramento presso terzi", CPC, "543"),
+        f("Art. 72-ter D.P.R. 602/1973, limiti per la Riscossione", DPR602, "72ter!vig=2026-12-23"),
     ],
     "guida-domiciliazioni-tribunale-pavia": [
         f("D.Lgs. 155/2012, soppressione del Tribunale di Vigevano", "urn:nir:stato:decreto.legislativo:2012-09-07;155"),

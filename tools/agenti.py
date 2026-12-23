@@ -127,7 +127,7 @@ def pagina_md(slug, html_txt, oggi):
         f"url: {url_di(slug)}\n"
         f"description: {json.dumps(desc, ensure_ascii=False)}\n"
         f"updated: {oggi}\n"
-        "author: Avv. Daniela Pernorio, Studio Legale Pernorio, Vigevano (PV)\n---\n\n"
+        "author: Studio Legale Pernorio, Vigevano (PV)\n---\n\n"
     )
     piede = (
         "\n\n---\n\nStudio Legale Pernorio · Avv. Daniela Pernorio · Via Egidio Sacchetti 14, 27029 Vigevano (PV) · "
@@ -403,7 +403,7 @@ const TOOLS = [
   inputSchema:{type:'object',properties:{id:{type:'string',description:'Page id or URL returned by search.'}},required:['id']},
   annotations:{readOnlyHint:true,openWorldHint:false},
   run:async(a,origin)=>{const x=await leggi(a.id,origin);
-   return x?{id:x.pagina.u,title:x.pagina.t,text:x.testo,url:x.pagina.u,metadata:{author:'Avv. Daniela Pernorio, Studio Legale Pernorio, Vigevano',language:'it'}}:{errore:'Page not found. Use search first.'}}},
+   return x?{id:x.pagina.u,title:x.pagina.t,text:x.testo,url:x.pagina.u,metadata:{author:'Studio Legale Pernorio, Vigevano',language:'it'}}:{errore:'Page not found. Use search first.'}}},
  {name:'calcola_quote_eredita',title:'Quote di eredità senza testamento',
   description:"Quote di eredità nella successione legittima italiana (artt. 565-586 codice civile) tra coniuge, figli, genitori e fratelli. Indicativo.",
   inputSchema:{type:'object',properties:{coniuge:{type:'boolean'},figli:{type:'integer',minimum:0},genitori:{type:'integer',minimum:0,maximum:2},fratelli:{type:'integer',minimum:0},valore:{type:'number',minimum:0,description:'Valore in euro, facoltativo'}},required:['coniuge','figli']},

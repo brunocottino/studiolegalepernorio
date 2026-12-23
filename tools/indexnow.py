@@ -7,7 +7,8 @@ Bing alimenta anche Copilot e la ricerca di ChatGPT: un avviso immediato accorci
 i tempi di indicizzazione da giorni a ore.
 
 Uso:
-    python3 tools/indexnow.py            # tutti gli URL della sitemap in dist/
+    python3 tools/indexnow.py            # solo le pagine cambiate con l'ultimo aggiornamento
+    python3 tools/indexnow.py --tutte    # tutti gli URL della sitemap in dist/
     python3 tools/indexnow.py --prova    # mostra cosa invierebbe, senza inviare
     python3 tools/indexnow.py --online   # usa la sitemap già pubblicata (non quella di dist/)
 """
@@ -31,7 +32,9 @@ def main():
             sm = r.read().decode("utf-8")
     else:
         sm = open(os.path.join(ROOT, "dist", "sitemap.xml"), encoding="utf-8").read()
-    urls = re.findall(r"<loc>(.*?)</loc>", sm)
+    coppie = re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", sm)
+    ultima = max(d for _, d in coppie)
+    urls = [u for u, d in coppie if d == ultima or "--tutte" in sys.argv]
     corpo = {"host": HOST, "key": key, "keyLocation": f"https://{HOST}/{key}.txt", "urlList": urls}
     print(f"{len(urls)} URL, chiave {key}")
     if "--prova" in sys.argv:

@@ -12,6 +12,7 @@ const BOT = [
   ["Perplexity-User", "Perplexity (su richiesta)"],
   ["Google-CloudVertexBot", "Gemini / Vertex"],
   ["GoogleOther", "Google IA"],
+  ["Google-Agent", "Google (agente)"],
   ["Applebot-Extended", "Apple Intelligence"],
   ["Meta-ExternalAgent", "Meta AI"],
   ["meta-externalfetcher", "Meta AI (su richiesta)"],
@@ -29,6 +30,7 @@ export default async (req, context) => {
   if (!hit) return;
   const p = new URL(req.url).pathname;
   if (p.endsWith(".html")) return; // rimanda alla pagina senza .html, che viene contata lì
+  if (/\/\.(?!well-known)|\.(php|env|ya?ml|sql|bak|zip|ini|log)$|\/wp-/i.test(p)) return; // scansioni con nome falso, non letture
   context.waitUntil(
     fetch(new URL("/api/conta", req.url), {
       method: "POST",

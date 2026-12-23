@@ -4,6 +4,7 @@
    visita era entrata. Nessun identificativo,
    nessun cookie, nessun dato personale: solo totali giornalieri. */
 (function () {
+  function misura() {
   if (navigator.webdriver || !navigator.sendBeacon) return;
   try { if (localStorage.getItem("slp_escludi") === "1") return; } catch (x) {} // dispositivo dello Studio
   var FONTI = [
@@ -39,7 +40,11 @@
   }
   var f = fonte(), mem = null, ing = ""; // ing: pagina da cui è entrata la visita
   try { mem = sessionStorage.getItem("slp_fonte"); ing = sessionStorage.getItem("slp_ingresso") || ""; } catch (x) {}
-  if (f) {
+  // Pagina ricaricata o ritrovata con "indietro": è la stessa visita, non un nuovo ingresso
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  if (f && mem && (nav.type === "reload" || nav.type === "back_forward")) {
+    f = mem;
+  } else if (f) {
     ing = location.pathname;
     invia("ingresso", f);
     try { sessionStorage.setItem("slp_fonte", f); sessionStorage.setItem("slp_ingresso", ing); } catch (x) {}
@@ -81,6 +86,10 @@
       for (var i = 0; i < box.length; i++) { box[i].innerHTML = t; box[i].hidden = false; }
     }).catch(function () {});
   }
+  }
+  // Pagina preparata in anticipo dal browser: si conta solo quando viene davvero aperta
+  if (document.prerendering) document.addEventListener("prerenderingchange", misura, { once: true });
+  else misura();
 })();
 
 // Fuori dalla misura: vale anche sui dispositivi esclusi dal conteggio.

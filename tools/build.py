@@ -9,6 +9,7 @@ Uso:  python3 tools/build.py
 """
 import html
 import hashlib
+from bs4 import BeautifulSoup
 import json
 import os
 import re
@@ -26,6 +27,7 @@ import fonti as FO  # noqa: E402
 import ricerche as RI  # noqa: E402
 import cerca as CE  # noqa: E402
 import territorio as TE  # noqa: E402
+import pignoramento as PI  # noqa: E402
 import courmayeur as CM  # noqa: E402
 import milano as MI  # noqa: E402
 
@@ -495,7 +497,7 @@ function run(){var o=document.getElementById('sm-out'),v=f.data.value;if(!v){o.i
  ['Pagamento in misura ridotta (minimo edittale)',60,'Dopo questa data l\'importo può salire fino alla metà del massimo previsto.'],
  ['Ricorso al Prefetto',60,'Gratuito. Se respinto, la sanzione può essere raddoppiata: valutare bene la scelta.']];
  var h='<table class="qt"><thead><tr><th>Cosa</th><th>Entro</th><th></th></tr></thead><tbody>';
- rows.forEach(function(r){var s=add(d,r[1]),late=s<oggi;h+='<tr'+(late?' class="late"':'')+'><td><b>'+r[0]+'</b><br><small>'+r[2]+'</small></td><td>'+fmt(s)+'</td><td>'+(late?'Scaduto':Math.round((s-oggi)/864e5)+' giorni')+'</td></tr>'});
+ rows.forEach(function(r){var s=add(d,r[1]),late=s<oggi;h+='<tr'+(late&&r[1]!==30?' class="late"':'')+'><td><b>'+r[0]+'</b><br><small>'+r[2]+'</small></td><td>'+fmt(s)+'</td><td>'+(late?(r[1]===30?'Da verificare':'Scaduto'):Math.round((s-oggi)/864e5)+' giorni')+'</td></tr>'});
  o.innerHTML=h+'</tbody></table>'}
 f.addEventListener('input',run);run();
 })();
@@ -574,7 +576,7 @@ def pagine_strumenti():
         "<ul><li><strong>5 giorni</strong>: pagamento scontato del 30% sulla sanzione minima, quando previsto.</li>"
         "<li><strong>30 giorni</strong>: ricorso al Giudice di Pace del luogo in cui è stata commessa la violazione.</li>"
         "<li><strong>60 giorni</strong>: pagamento in misura ridotta oppure ricorso al Prefetto.</li></ul>"
-        "<p>I termini decorrono dalla contestazione immediata o dalla notifica del verbale. Per la notifica a mezzo posta conta il giorno del ritiro o, in caso di compiuta giacenza, la data in cui la notifica si considera perfezionata. Se l'ultimo giorno è festivo, per il ricorso al Giudice di Pace la scadenza slitta al primo giorno non festivo.</p>"
+        "<p>I termini decorrono dalla contestazione immediata o dalla notifica del verbale. Per la notifica a mezzo posta conta il giorno del ritiro o, in caso di compiuta giacenza, la data in cui la notifica si considera perfezionata. Se l'ultimo giorno è festivo, per il ricorso al Giudice di Pace la scadenza slitta al primo giorno non festivo. Lo strumento somma soltanto i giorni: se un termine cade di sabato, in un festivo o comprende il mese di agosto, la data va verificata prima di considerarlo scaduto.</p>"
         "<h2>Prefetto o Giudice di Pace?</h2>"
         "<p>Il ricorso al Prefetto è gratuito, ma se viene respinto la sanzione può arrivare al doppio del minimo. Quello al Giudice di Pace richiede il contributo unificato e consente una vera difesa in udienza. Le due strade sono alternative. Per gli autovelox, leggi la <a href='/guida-multa-autovelox-2026'>guida sulle multe da autovelox</a>.</p>"
         f'<p class="note-s">Strumento a scopo informativo, aggiornato a {C.AGGIORNATO}. Verificare sempre le indicazioni riportate sul verbale.</p></article>'
@@ -638,7 +640,8 @@ def pagine_strumenti():
     # Indice strumenti
     cards = strumenti_card()
     body = ('<article class="card panel article rv"><p>Strumenti gratuiti preparati dallo Studio per orientarsi prima di parlare con un avvocato. Funzionano direttamente nel browser: i dati inseriti non vengono inviati né salvati dallo Studio.</p></article>'
-            f'<div style="display:grid;gap:14px;margin-top:14px">{cards}</div>')
+            f'<div style="display:grid;gap:14px;margin-top:14px">{cards}'
+            "<a class='card panel rv gcard' href='/guida-pignoramento-stipendio-pensione#calcolo'><span class=\"label\">Strumento gratuito</span><b>Quanto possono pignorare</b><span class=\"note-s\">Limiti di legge su stipendio, pensione e conto corrente →</span></a></div>")
     out["strumenti"] = pagina("strumenti", "Strumenti legali gratuiti · Studio Legale Pernorio, Vigevano",
                               "Calcolo delle quote di eredità e dell'imposta di successione, scadenze di una multa, checklist per la separazione. Strumenti gratuiti dello Studio Legale Pernorio.",
                               [("Home", BASE + "/"), ("Strumenti", None)], "Strumenti gratuiti", "Strumenti legali gratuiti",
@@ -660,17 +663,17 @@ def pagine_guide():
     out = {}
     for i, g in enumerate(G.GUIDE):
         url = clean_url(g["slug"])
-        corpo = g["corpo"] + f'<p class="note-s">A cura dello Studio Legale Pernorio, <a href=\'/studio\'>Avv. Daniela Pernorio</a>, Vigevano. Aggiornato a {'dicembre 2026' if g['slug'] in GD_SLUG else C.AGGIORNATO}. Informazioni generali: non sostituiscono un parere sul caso concreto.</p>'
+        corpo = g["corpo"].replace("__CALCOLO__", PI.HTML) + f'<p class="note-s">A cura dello Studio Legale Pernorio, Avv. Daniela Pernorio, Vigevano. Aggiornato a {'dicembre 2026' if g['slug'] in GD_SLUG else C.AGGIORNATO}. Informazioni generali: non sostituiscono un parere sul caso concreto.</p>'
         body = '<article class="card panel article rv">' + corpo + "</article>" + faq_html(g["faq"])
         altre = [x for x in G.GUIDE if x["slug"] != g["slug"] and x["cat"] == g["cat"]]
-        altre += [x for x in G.GUIDE if x["slug"] != g["slug"] and x not in altre]
         chips = "".join(f"<a class='chip' href='/{x['slug']}'>{esc(x['titolo'])}</a>" for x in altre[:5])
         extra = ""
         tool = {"guida-costo-separazione-consensuale": 2, "guida-casa-familiare-separazione": 2, "guida-divorzio-tempi": 2,
                 "guida-eredita-con-debiti": 0, "guida-testamento-olografo": 0}.get(g["slug"])
         if tool is not None:
             extra += strumenti_card(tool)
-        extra += f'<div class="card panel rv"><span class="label">Altre guide</span><div class="chips" style="margin-top:14px">{chips}</div></div>'
+        if chips:
+            extra += f'<div class="card panel rv"><span class="label">Altre guide</span><div class="chips" style="margin-top:14px">{chips}</div></div>'
         art = {
             "@context": "https://schema.org", "@type": "Article", "headline": g["titolo"], "description": g["sommario"],
             "inLanguage": "it-IT", "datePublished": OGGI, "dateModified": OGGI, "mainEntityOfPage": url,
@@ -682,7 +685,8 @@ def pagine_guide():
         if len(title) > 70:
             title = g["titolo"] + " · Studio Pernorio"
         out[g["slug"]] = pagina(g["slug"], title, g["sommario"], crumbs, f"Guida · {g['cat']} · {g['min']} min di lettura",
-                                g["titolo"], g["sommario"], body, aside_std(g["materia"], extra=extra), extra_ld=[faq_ld(g["faq"]), art])
+                                g["titolo"], g["sommario"], body, aside_std(g["materia"], extra=extra), extra_ld=[faq_ld(g["faq"]), art],
+                                script=PI.JS if "__CALCOLO__" in g["corpo"] else "")
     return out
 
 
@@ -756,16 +760,67 @@ DATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "date_pagin
 DATE = json.load(open(DATE_FILE, encoding="utf-8")) if os.path.exists(DATE_FILE) else {}
 
 
+MESI = ["", "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+
+
+def nucleo(s):
+    """Il testo proprio della pagina: paragrafi, elenchi, titoli, tabelle e domande frequenti.
+    Fuori moduli, pulsanti, riquadri, collegamenti di servizio e colonna laterale."""
+    soup = BeautifulSoup(s, "lxml")
+    main = soup.find("main")
+    if not main:
+        return ""
+    for t in main.select("script, style, form, aside, nav, .scrivi, .caso, .cta-card, .materia-l, .approfondisci, .azioni, .actions, "
+                         ".chips, .note-s, .fonti, .dove, .hero-dove, .orari, .gcard, .label"):
+        t.decompose()
+    for h in main.find_all("h2"):
+        if h.get_text().strip().startswith(("Guide correlate", "Guide dello Studio", "Fonti", "Altre guide")):
+            h.parent.decompose()
+    t = re.sub(r"(?i)aggiornat[oaei] a (?:" + "|".join(MESI[1:]) + r") 20\d\d", " ", main.get_text(" "))
+    return re.sub(r"\W+", " ", t).strip().lower()
+
+
 def date_vere(s, slug):
-    """Data di pubblicazione fissa; data di modifica aggiornata solo se cambia il testo della pagina."""
-    m = re.search(r"<main.*?</main>", s, re.S)
-    testo = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<[^>]+>", " ", m.group(0) if m else s, flags=re.S))
-    h = hashlib.sha256(testo.encode("utf-8")).hexdigest()[:16]
+    """Una sola data per pagina, uguale nel testo, nei dati strutturati, nella sitemap e nel Markdown.
+    Cambia solo quando cambia il testo proprio della pagina, non per pulsanti, moduli o collegamenti."""
+    h = hashlib.sha256(nucleo(s).encode("utf-8")).hexdigest()[:16]
     d = DATE.setdefault(slug, {"pub": OGGI})
     if d.get("hash") != h:
         d["hash"], d["mod"] = h, OGGI
+    a, m, _ = d["mod"].split("-")
+    s = re.sub(r"([Aa]ggiornat[oaei] a )(?:" + "|".join(MESI[1:]) + r") 20\d\d", lambda x: f"{x.group(1)}{MESI[int(m)]} {a}", s)
     s = re.sub(r'("datePublished": *")[^"]*"', lambda x: x.group(1) + d["pub"] + '"', s)
     return re.sub(r'("dateModified": *")[^"]*"', lambda x: x.group(1) + d["mod"] + '"', s)
+
+
+def link_testo(s, slug):
+    """Collegamenti dentro frasi già esistenti (tools/territorio.py, LINK_TESTO): il testo non cambia."""
+    for frase, dest in TE.LINK_TESTO.get(slug, []):
+        fatto = False
+        for m in re.finditer(re.escape(frase), s[s.find("<main"):]):
+            i = s.find("<main") + m.start()
+            prima = s[:i]
+            if prima.rfind("<a ") > prima.rfind("</a>") or prima.rfind("<") > prima.rfind(">"):
+                continue
+            tag = re.findall(r"<(/?)(h1|h2|h3|p|li|td|script|summary|details|label)\b", prima)
+            if not tag or tag[-1][0] or tag[-1][1] not in ("p", "li", "td") or prima.rfind("<details") > prima.rfind("</details>"):
+                continue
+            if prima.rfind("<p class=lead") > prima.rfind("</p>"):
+                continue
+            s = prima + f"<a href='/{dest}'>{frase}</a>" + s[i + len(frase):]
+            fatto = True
+            break
+        if not fatto:
+            raise SystemExit(f"Collegamento non inserito in {slug}: «{frase}»")
+    return s
+
+
+def alleggerisci(s, slug):
+    """Guide: nella colonna laterale niente riquadro dei pulsanti e dei comuni (già in testa, nel modulo e nel piè di pagina)."""
+    if not slug.startswith("guida-"):
+        return s
+    s = re.sub(r'<div class="card panel rv"><span class="label">Ne vuole parlare\?</span>.*?</div></div>', "", s, flags=re.S)
+    return re.sub(r'<div class="card panel rv"><span class="label">Dove riceviamo clienti</span>.*?</div></div>', "", s, flags=re.S)
 
 
 def fix_ld(s):
@@ -825,7 +880,10 @@ def fix_ld(s):
                                          "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/cerca?q={search_term_string}"},
                                          "query-input": "required name=search_term_string"}
             elif t == "Article":
-                it["author"] = {"@type": "Person", "@id": BASE + "/#avvocato", "name": "Avv. Daniela Pernorio", "url": clean_url("studio")}
+                it["author"] = {"@type": "Organization", "@id": BASE + "/#studio", "name": "Studio Legale Pernorio", "url": BASE + "/"}
+                img = str(it.get("mainEntityOfPage", "")).rsplit("/", 1)[-1] + ".jpg"
+                if os.path.exists(os.path.join(STATIC, "og", img)):
+                    it["image"] = BASE + "/og/" + img
                 it["publisher"] = {"@id": BASE + "/#studio"}
         return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
@@ -988,7 +1046,7 @@ def fix_pratica(s, key):
     if guide:
         voci = "".join(f"<li><a href='/{g}'>{esc(t)}</a></li>" for g, t in guide)
         locale += (f'<div class="card panel article rv"><h2>Guide dello Studio su {esc(kw)}</h2>'
-                   f"<p>Per orientarsi prima del colloquio, scritte dall'Avv. Daniela Pernorio:</p><ul>{voci}</ul></div>\n")
+                   f"<p>Per orientarsi prima del colloquio, preparate dallo Studio:</p><ul>{voci}</ul></div>\n")
     pannello = locale + pannello
     idx = s.find("</div>\n<aside")
     if idx != -1:
@@ -1010,7 +1068,7 @@ def fix_guida(s, slug):
     if tool is not None:
         s = s.replace('<aside style="display:grid;gap:14px;margin-top:14px">\n', '<aside style="display:grid;gap:14px;margin-top:14px">\n' + strumenti_card(tool), 1)
     s = s.replace("<p class=\"note-s\">A cura dello Studio Legale Pernorio, Avv. Daniela Pernorio, Vigevano.",
-                  "<p class=\"note-s\">A cura dello Studio Legale Pernorio, <a href='/studio'>Avv. Daniela Pernorio</a>, Vigevano.", 1)
+                  "<p class=\"note-s\">A cura dello Studio Legale Pernorio, <a href='/studio'>Studio</a>, Vigevano.", 1)
     return s
 
 
@@ -1045,7 +1103,7 @@ def fix_home(s):
     s = s.replace("<h1>Studio Legale<br><em>Pernorio</em></h1>",
                   '<h1>Studio Legale<br><em>Pernorio</em><span class="h1s">Avvocato civilista a Vigevano</span></h1>', 1)
     # Messaggio sulla distanza, compilato nel browser (conta.js)
-    s = re.sub(r'(<section class="hero.*?<div class="actions">.*?</div>)', r'\1<p class="dove" data-dove hidden></p>', s, count=1, flags=re.S)
+    s = re.sub(r'(<section class="hero.*?<div class="actions">.*?</div>)', r'\1<p class="hero-dove">Via Egidio Sacchetti 14, Vigevano · dal lunedì al venerdì, su appuntamento</p><p class="dove" data-dove hidden></p>', s, count=1, flags=re.S)
     voci = "".join(
         f"<a class='card panel rv gcard prob' href='/{u}'><b>{esc(t)}</b><span class=\"note-s\">{esc(d)} →</span></a>"
         for t, d, u in TE.PROBLEMI)
@@ -1288,6 +1346,16 @@ SPECULATION = ('<script type="speculationrules">' + json.dumps({"prefetch": [{"w
 
 
 CORRELATE = {}
+
+# Materie affini: due guide si propongono a vicenda solo se la materia è la stessa o dello stesso gruppo
+AFFINI = [
+    {"separazione-divorzio", "affidamento-minori", "unioni-civili", "negoziazione-assistita", "mediazione-civile"},
+    {"locazioni-comodato", "sfratti", "condominio"},
+    {"usucapione-diritti-reali", "successioni"},
+    {"successioni", "amministrazione-di-sostegno"},
+    {"saldo-e-stralcio", "recupero-crediti", "crisi-impresa", "contratti"},
+    {"sinistri-responsabilita", "codice-della-strada"},
+]
 STOP = set("della delle degli dello dalla dalle sono come cosa quando quanto anche più può deve fare essere stato alla allo agli alle nella nelle negli nel con per tra fra che non una uno gli dei del dal sul sulla questo questa studio pernorio avvocato vigevano guida guide".split())
 
 
@@ -1306,8 +1374,14 @@ def calcola_correlate(pagine):
     g = {k: ws - comuni for k, ws in g.items()}
     titoli = {k: html.unescape(re.search(r"<h1[^>]*>(.*?)</h1>", v, re.S).group(1)) for k, v in pagine.items() if k in g}
     for a in g:
-        sim = sorted(((len(g[a] & g[b]) / max(1, len(g[a] | g[b])), b) for b in g if b != a), reverse=True)[:3]
-        CORRELATE[a] = [(b, re.sub(r"<[^>]+>", "", titoli[b]).strip()) for _, b in sim]
+        def materie(k):
+            return {x[len("attivita-"):] for x in (GUIDA_MATERIA.get(k), TE.SECONDA_MATERIA.get(k)) if x}
+        ma = materie(a)
+        def grado(b):  # 2 = stessa materia, 1 = materia affine, 0 = fuori tema
+            mb = materie(b)
+            return 2 if ma & mb else 1 if any(ma & g_ and mb & g_ for g_ in AFFINI) else 0
+        sim = sorted(((grado(b), len(g[a] & g[b]) / max(1, len(g[a] | g[b])), b) for b in g if b != a and grado(b)), reverse=True)[:3]
+        CORRELATE[a] = [(b, re.sub(r"<[^>]+>", "", titoli[b]).strip()) for _, _, b in sim]
 
 
 TEL_TXT = "0381 386276"
@@ -1470,7 +1544,8 @@ def fix_agenti(s, slug):
     if m:
         nuovo = esc(TITOLI_NUOVI.get(slug) or titolo_corto(html.unescape(m.group(1).strip())))
         s = s.replace(m.group(0), f"<title>{nuovo}</title>", 1)
-    if slug in CORRELATE and "</article>" in s:
+        s = re.sub(r'<meta property="og:title" content="[^"]*">', lambda _: f'<meta property="og:title" content="{nuovo}">', s, count=1)
+    if CORRELATE.get(slug) and "</article>" in s:
         li = "".join(f"<li><a href='/{b}'>{esc(t)}</a></li>" for b, t in CORRELATE[slug])
         i = s.rfind("</article>") + len("</article>")
         s = s[:i] + f'<div class="card panel rv" style="margin-top:14px"><h2>Guide correlate</h2><ul>{li}</ul></div>' + s[i:]
@@ -1570,7 +1645,7 @@ def scrivi_agenti(tutte, indicizzabili):
     indice, md, meta = [], {}, {}
     for slug in indicizzabili:
         s = tutte[slug]
-        md[slug] = AG.pagina_md(slug, s, OGGI)
+        md[slug] = AG.pagina_md(slug, s, DATE[slug]["mod"])
         with open(os.path.join(DIST, AG.md_di(slug).lstrip("/")), "w", encoding="utf-8") as fh:
             fh.write(md[slug])
         t = html.unescape(re.search(r"<title>(.*?)</title>", s, re.S).group(1).strip())
@@ -1641,8 +1716,8 @@ def main():
     nuove[CO.SLUG] = pagina_colloquio()
     nuove["cerca"] = pagina_cerca()
 
-    calcola_correlate({**pagine, **nuove})
     calcola_materie({**pagine, **nuove})
+    calcola_correlate({**pagine, **nuove})
     tutte = {}
     for slug, s in list(pagine.items()) + list(nuove.items()):
         if slug.startswith("attivita-"):
@@ -1686,6 +1761,10 @@ def main():
             s = fix_agenti(s, slug)
         if slug == "cerca":
             s = re.sub(r'<link rel="alternate" type="text/markdown"[^>]*>', "", s)
+        s = link_testo(s, slug)
+        s = alleggerisci(s, slug)
+        if slug.startswith("attivita-"):
+            s = re.sub(r"(['\"])/contatti#scrivi", r"\1/contatti?tema=" + slug[len("attivita-"):] + "#scrivi", s)
         s = date_vere(s, slug)
         tutte[slug] = s
         with open(os.path.join(DIST, slug + ".html"), "w", encoding="utf-8") as fh:

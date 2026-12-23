@@ -11,19 +11,29 @@ GUIDE = [
         "slug": "guida-costo-separazione-consensuale",
         "cat": "Famiglia",
         "titolo": "Quanto costa una separazione consensuale nel 2026",
-        "sommario": "Le voci di costo di una separazione consensuale in tribunale, con negoziazione assistita o in Comune: tasse, bolli e compenso degli avvocati.",
+        "sommario": "Le voci di costo di una separazione consensuale in tribunale, con negoziazione assistita o in Comune: contributo unificato e compenso degli avvocati.",
         "min": 5,
         "materia": ("attivita-separazione-divorzio", "Separazione e divorzio"),
         "corpo": """
-<p><strong>In sintesi:</strong> la separazione consensuale è la strada meno costosa. In tribunale le spese vive sono contenute, cioè contributo unificato e marca per i diritti di cancelleria. Con la negoziazione assistita non ci sono tasse di iscrizione, ma ciascun coniuge ha il proprio avvocato. In Comune si paga solo un diritto fisso, ma la procedura è possibile solo in casi limitati. La voce principale resta il compenso dell'avvocato, che va concordato con un preventivo scritto.</p>
+<p><strong>In sintesi:</strong> la separazione consensuale è la strada meno costosa. In tribunale si paga un contributo unificato di <strong>43 euro</strong>. Con la negoziazione assistita non ci sono tasse di iscrizione, ma ciascun coniuge ha il proprio avvocato. In Comune si paga solo un diritto fisso, non superiore a 16 euro, ma la procedura è possibile solo in casi limitati. La voce principale resta il compenso dell'avvocato, che va concordato con un preventivo scritto.</p>
 
 <h2>Le tre strade e i loro costi</h2>
 <h3>1. Ricorso congiunto in tribunale</h3>
-<p>I coniugi presentano insieme un ricorso al Tribunale di Pavia, se vivono a Vigevano o in Lomellina, con le condizioni già concordate. Le spese vive sono il <strong>contributo unificato</strong>, in misura fissa e ridotta per i procedimenti consensuali, e una marca da bollo per i diritti di cancelleria. Può bastare un solo avvocato per entrambi i coniugi, anche se spesso è preferibile che ciascuno abbia il proprio.</p>
+<p>I coniugi presentano insieme un ricorso al Tribunale di Pavia, se vivono a Vigevano o in Lomellina, con le condizioni già concordate. Si paga il <strong>contributo unificato</strong>, in misura fissa e ridotta per i procedimenti consensuali; la marca per le anticipazioni forfettarie non è dovuta. Può bastare un solo avvocato per entrambi i coniugi, anche se spesso è preferibile che ciascuno abbia il proprio.</p>
 <h3>2. Negoziazione assistita</h3>
-<p>Ciascun coniuge ha il suo avvocato. L'accordo si firma in studio, viene trasmesso al Pubblico Ministero per il nulla osta (o l'autorizzazione, se ci sono figli minori) e poi all'ufficiale di stato civile. Non c'è contributo unificato e non ci sono udienze. I costi sono i compensi dei due avvocati.</p>
+<p>Ciascun coniuge ha il suo avvocato. L'accordo si firma in studio, viene trasmesso al Pubblico Ministero per il nulla osta (o l'autorizzazione, se ci sono figli minori, maggiorenni non autosufficienti o con disabilità grave) e poi all'ufficiale di stato civile. Non c'è contributo unificato e non ci sono udienze. I costi sono i compensi dei due avvocati.</p>
 <h3>3. Accordo davanti al sindaco</h3>
-<p>È la strada più economica, ma è possibile solo se non ci sono figli minori, maggiorenni non autosufficienti o con disabilità grave, e se l'accordo non contiene trasferimenti di beni. Si paga un diritto fisso al Comune. L'assistenza dell'avvocato è facoltativa.</p>
+<p>È la strada più economica, ma è possibile solo se non ci sono figli minori, maggiorenni non autosufficienti o con disabilità grave, e se l'accordo non contiene trasferimenti di beni. Si paga un diritto fisso al Comune, non superiore a 16 euro. L'assistenza dell'avvocato è facoltativa.</p>
+
+<h2>Quanto si paga di contributo unificato</h2>
+<table class="qt"><thead><tr><th>Procedura</th><th>Contributo unificato</th></tr></thead><tbody>
+<tr><td>Separazione consensuale</td><td>43 €</td></tr>
+<tr><td>Divorzio congiunto</td><td>43 €</td></tr>
+<tr><td>Separazione consensuale e divorzio congiunto nello stesso ricorso</td><td>43 € + 43 €</td></tr>
+<tr><td>Separazione giudiziale</td><td>98 €</td></tr>
+<tr><td>Negoziazione assistita</td><td>Non dovuto</td></tr>
+</tbody></table>
+<p>Gli importi in tribunale sono quelli della <a href="https://tribunale-pavia.giustizia.it/resources/cms/documents/Tabella_contributi_unificati_procedimenti_in_materia_di_famiglia_1.pdf" target="_blank" rel="noopener">tabella del Tribunale di Pavia</a>, che segue la circolare ministeriale del 19 dicembre 2024. Vanno confermati al momento del deposito.</p>
 
 <h2>Da cosa dipende il compenso dell'avvocato</h2>
 <ul>
@@ -45,7 +55,7 @@ GUIDE = [
 """,
         "faq": [
             ("Basta un solo avvocato per la separazione consensuale?", "In tribunale sì, con ricorso congiunto. Nella negoziazione assistita invece ogni coniuge deve avere il proprio avvocato."),
-            ("La separazione in Comune è gratis?", "Si paga solo un diritto fisso. Però è possibile solo senza figli minori o non autosufficienti e senza trasferimenti di beni."),
+            ("La separazione in Comune è gratis?", "Si paga solo un diritto fisso, non superiore a 16 euro. Però è possibile solo senza figli minori o non autosufficienti e senza trasferimenti di beni."),
             ("Conviene chiedere subito anche il divorzio?", "Spesso sì: con un'unica domanda si risparmia una seconda procedura. Va valutato se gli accordi sono stabili nel tempo."),
         ],
     },
@@ -545,6 +555,7 @@ GUIDE = [
         "corpo": """
 <p><strong>In sintesi:</strong> per i debiti ordinari si può pignorare al massimo <strong>un quinto</strong> dello stipendio netto. Sulla pensione è impignorabile una parte pari al <strong>doppio dell'assegno sociale</strong>, con un minimo di 1.000 euro; sul resto si applica il quinto. L'Agenzia delle Entrate Riscossione ha limiti più bassi per gli stipendi fino a 5.000 euro.</p>
 
+__CALCOLO__
 <h2>Lo stipendio</h2>
 <ul>
 <li>Crediti ordinari (banche, finanziarie, fornitori): fino a <strong>un quinto</strong> del netto.</li>
@@ -561,6 +572,7 @@ GUIDE = [
 <li>le somme <strong>già presenti</strong> al momento del pignoramento sono pignorabili per la parte che supera il triplo dell'assegno sociale;</li>
 <li>gli accrediti <strong>successivi</strong> seguono i limiti di stipendio e pensione.</li>
 </ul>
+<p>Il pignoramento oltre questi limiti è inefficace per la parte in eccesso, e il giudice può rilevarlo anche d'ufficio.</p>
 
 <h2>Agenzia delle Entrate Riscossione</h2>
 <p>Per i debiti fiscali riscossi con cartella i limiti sullo stipendio sono progressivi:</p>
@@ -569,6 +581,7 @@ GUIDE = [
 <li>un <strong>settimo</strong> tra 2.500 e 5.000 euro;</li>
 <li>un <strong>quinto</strong> oltre 5.000 euro.</li>
 </ul>
+<p>Se lo stipendio è accreditato sul conto, gli obblighi della banca non si estendono all'ultimo accredito.</p>
 
 <h2>Cosa si può fare</h2>
 <ul>

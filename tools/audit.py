@@ -230,6 +230,9 @@ def main():
         p("info", "Nessuno strumento WebMCP (document.modelContext.registerTool) per gli agenti nel browser")
     if not any("toolname=" in h for h in pagine.values()):
         p("info", "Nessun modulo con attributi WebMCP dichiarativi (toolname, tooldescription)")
+    vecchia = [k for k, v in pagine.items() if "SsMJufJ4bxDbWaok7" in v]
+    if vecchia:
+        p("errore", "Link alle recensioni sbagliato (profilo vuoto) in: " + ", ".join(sorted(vecchia)))
     # Fonti citate (GEO, Princeton KDD 2024) e server MCP
     senza_fonti = [x for x in indicizzabili if x.startswith("guida-") and "normattiva.it" not in pagine[x]]
     if senza_fonti:

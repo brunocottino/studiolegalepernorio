@@ -218,3 +218,16 @@ Corretto, NON ancora pubblicato:
 Dati (6/11-23/12, visite ripulite): resa per pagina di ingresso materie 27% (8/30), home 8% (9/111), guide 0,8% (3/368). I 51 contatti sono circa 31 persone. Per giudicare le novità servono mesi, non due settimane.
 
 Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide più lette; tre temi nuovi (mantenimento non pagato, erede che non vuole vendere, debiti insostenibili); pannello statistiche più prudente; description troncate; titoli senza animazione. Non investire oltre in llms.txt né in nuove pagine di comuni.
+
+## 23 dicembre 2026, secondo studio con dieci agenti (NON ancora pubblicato)
+
+- **Link alle recensioni**: apriva un profilo Google vuoto, ora la scheda dello Studio. `audit.py` blocca il vecchio indirizzo.
+- **Costo della separazione**: tolta la marca non dovuta, aggiunti gli importi (43 € e 98 €, tabella del Tribunale di Pavia, dicembre 2024) e il diritto fisso in Comune (massimo 16 €, art. 12 D.L. 132/2014).
+- **Calcolo del pignoramento** in `tools/pignoramento.py`, dentro la guida. OGNI GENNAIO: aggiungere il nuovo assegno sociale dalla circolare INPS e verificare se l'art. 72-ter è passato nell'art. 171 D.Lgs. 33/2025.
+- **Date vere**: `date_vere()` guarda solo il testo proprio della pagina; date ricostruite dalla cronologia git, uguali nel testo, nei dati strutturati, nella sitemap e nel Markdown.
+- **Firma delle guide**: "A cura dello Studio" e autore Organizzazione, finché l'avvocata non conferma la rilettura di ciascuna guida.
+- **Guide correlate** solo della stessa materia o affini; 20 collegamenti dentro frasi esistenti (`LINK_TESTO` in `territorio.py`); guida sfratto collegata alla materia Sfratti.
+- **Materie**: descrizioni intere, sei titoli accorciati, tema già scritto nel modulo da ogni pulsante Scrivi.
+- **Statistiche**: ricaricare la pagina non conta più come nuovo ingresso. Dalla pubblicazione gli ingressi caleranno di qualche punto senza un calo reale.
+- **Scartato**: calcolatore dei 40 giorni (una data sbagliata fa perdere il diritto), altro schema per le IA, pagine per ogni variante, prerender completo.
+- **In attesa di decisione**: rimozione di WebMCP (tocca l'informativa privacy), nuova struttura delle pagine delle materie, orario 18:30 o 19:00.
