@@ -6,9 +6,9 @@ Pagine HTML: 88, indicizzabili: 84.
 
 - Nessuno
 
-## Avviso (1)
+## Avviso (0)
 
-- Ricerca: la pagina attesa non è tra le prime tre per «alimenti per i figli -> guida-fine-convivenza-diritti, attivita-affidamento-minori, guida-mantenimento-figli-maggiorenni»
+- Nessuno
 
 ## Info (9)
 
@@ -28,5 +28,5 @@ Pagine HTML: 88, indicizzabili: 84.
 - Pagine dei comuni: somiglianza massima 46% (avvocato-gravellona-lomellina / avvocato-parona); soglia di allarme 50%
 - Grafo delle entità: /#studio citato in 85 pagine, /#avvocato citato in 56 pagine, /#sito citato in 85 pagine; 84 pagine con nodo WebPage proprio
 - Tutte le guide citano le fonti normative su Normattiva
-- Ricerca: 84 pagine, 696 passaggi; 29 domande di prova su 30 trovano la pagina giusta tra le prime tre
+- Ricerca: 84 pagine, 697 passaggi; 30 domande di prova su 30 trovano la pagina giusta tra le prime tre
 - Token weight più basso: domiciliazioni 10%, 404 10%, grazie 11%

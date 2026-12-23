@@ -130,6 +130,7 @@ GUIDE = [
 <p>Si può chiedere al datore di lavoro dell'obbligato di versare direttamente l'importo, oppure procedere con pignoramento. Il mancato pagamento può integrare il reato di violazione degli obblighi di assistenza familiare.</p>
 """,
         "faq": [
+            ("Alimenti e mantenimento dei figli sono la stessa cosa?", "No, anche se nel linguaggio comune si dice \"alimenti per i figli\". Il mantenimento dei figli copre tutte le loro esigenze, in proporzione ai redditi dei genitori (art. 337-ter c.c.). Gli alimenti in senso tecnico spettano invece a chi è in stato di bisogno e non può provvedere a sé stesso (art. 438 c.c.)."),
             ("Esiste una percentuale fissa dello stipendio?", "No. Alcuni tribunali usano tabelle orientative, ma il giudice decide caso per caso secondo i criteri dell'art. 337-ter c.c."),
             ("Se i figli stanno metà tempo con ciascuno si paga l'assegno?", "Può non esserci, se i redditi sono simili. Se sono molto diversi, il genitore più forte economicamente può dover comunque contribuire."),
             ("Le spese straordinarie vanno sempre concordate?", "Quelle non urgenti e rilevanti di regola sì. I protocolli dei tribunali indicano quali richiedono il consenso preventivo."),
