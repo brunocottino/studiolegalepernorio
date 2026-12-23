@@ -97,7 +97,7 @@ SEZIONI = {
 <p>Per una casa o un appartamento il termine è di regola di <strong>vent'anni</strong> di possesso. Il caso tipico è l'immobile di famiglia abitato da sempre da un parente senza che sia mai stato intestato, o con proprietari ormai irreperibili. Conta come ci si è comportati: pagare le spese, fare lavori, decidere dell'immobile come farebbe il proprietario. Chi abita la casa con il permesso del proprietario (ad esempio in comodato) è solo detentore e non usucapisce, finché non manifesta in modo chiaro al proprietario di volerla tenere per sé.</p>
 
 <h2>Usucapione di un terreno</h2>
-<p>Anche per un terreno il termine ordinario è di vent'anni. Le prove tipiche sono la coltivazione, le recinzioni, le piantumazioni, i lavori di manutenzione, la testimonianza di vicini e confinanti. Una semplice tolleranza del proprietario (lasciar passare, lasciar parcheggiare) non basta.</p>
+<p>Anche per un terreno il termine ordinario è di vent'anni. La sola coltivazione, di regola, non basta: servono atti che mostrino la volontà di comportarsi da proprietario ed escludere gli altri, come una recinzione, opere stabili o piantumazioni, confermati da documenti e dalla testimonianza di vicini e confinanti. Una semplice tolleranza del proprietario (lasciar passare, lasciar parcheggiare) non basta.</p>
 
 <h2>Terreni agricoli: 15 anni o 5 anni</h2>
 <p>Per i <strong>fondi rustici con annessi fabbricati</strong> il Codice prevede termini più brevi (art. 1159-bis c.c.):</p>

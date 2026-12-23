@@ -8,6 +8,7 @@ genera le pagine nuove e scrive il sito pronto per Netlify in dist/.
 Uso:  python3 tools/build.py
 """
 import html
+import hashlib
 import json
 import os
 import re
@@ -36,11 +37,14 @@ FO.FONTI.update(CM.FONTI)
 
 # Guide di dicembre 2026 (dalle statistiche): fonti, riquadro "Il suo caso" e collegamenti dalle guide più lette
 import guide_dicembre as GD  # noqa: E402
+FO.ATTI.setdefault("urn:nir:stato:legge:1969-10-07;742", "Legge 7 ottobre 1969, n. 742")
+FO.ATTI.setdefault("urn:nir:stato:decreto.legge:2014-09-12;132", "Decreto-legge 12 settembre 2014, n. 132")
 for _g in GD.GUIDE:
     if _g["slug"] not in {x["slug"] for x in G.GUIDE}:
         G.GUIDE.append(_g)
     FO.FONTI[_g["slug"]] = _g["fonti"]
     RI.CTA[_g["slug"]] = _g["cta"]
+GD_SLUG = {g["slug"] for g in GD.GUIDE + CM.GUIDE}
 _TIT = {g["slug"]: g["titolo"] for g in G.GUIDE}
 for _g in G.GUIDE:
     _nuove = GD.APPROFONDIMENTI.get(_g["slug"])
@@ -656,7 +660,7 @@ def pagine_guide():
     out = {}
     for i, g in enumerate(G.GUIDE):
         url = clean_url(g["slug"])
-        corpo = g["corpo"] + f'<p class="note-s">A cura dello Studio Legale Pernorio, <a href=\'/studio\'>Avv. Daniela Pernorio</a>, Vigevano. Aggiornato a {C.AGGIORNATO}. Informazioni generali: non sostituiscono un parere sul caso concreto.</p>'
+        corpo = g["corpo"] + f'<p class="note-s">A cura dello Studio Legale Pernorio, <a href=\'/studio\'>Avv. Daniela Pernorio</a>, Vigevano. Aggiornato a {'dicembre 2026' if g['slug'] in GD_SLUG else C.AGGIORNATO}. Informazioni generali: non sostituiscono un parere sul caso concreto.</p>'
         body = '<article class="card panel article rv">' + corpo + "</article>" + faq_html(g["faq"])
         altre = [x for x in G.GUIDE if x["slug"] != g["slug"] and x["cat"] == g["cat"]]
         altre += [x for x in G.GUIDE if x["slug"] != g["slug"] and x not in altre]
@@ -748,6 +752,22 @@ def fix_urls(s):
     return s
 
 
+DATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "date_pagine.json")
+DATE = json.load(open(DATE_FILE, encoding="utf-8")) if os.path.exists(DATE_FILE) else {}
+
+
+def date_vere(s, slug):
+    """Data di pubblicazione fissa; data di modifica aggiornata solo se cambia il testo della pagina."""
+    m = re.search(r"<main.*?</main>", s, re.S)
+    testo = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<[^>]+>", " ", m.group(0) if m else s, flags=re.S))
+    h = hashlib.sha256(testo.encode("utf-8")).hexdigest()[:16]
+    d = DATE.setdefault(slug, {"pub": OGGI})
+    if d.get("hash") != h:
+        d["hash"], d["mod"] = h, OGGI
+    s = re.sub(r'("datePublished": *")[^"]*"', lambda x: x.group(1) + d["pub"] + '"', s)
+    return re.sub(r'("dateModified": *")[^"]*"', lambda x: x.group(1) + d["mod"] + '"', s)
+
+
 def fix_ld(s):
     def repl(m):
         try:
@@ -757,7 +777,7 @@ def fix_ld(s):
         items = data if isinstance(data, list) else [data]
         for it in items:
             t = it.get("@type")
-            if t == "LegalService":
+            if t == "LegalService" and "#sede-" not in str(it.get("@id", "")):
                 it["@id"] = BASE + "/#studio"
                 it["url"] = BASE + "/"
                 it.setdefault("logo", BASE + "/img/icon-512.png")
@@ -1092,7 +1112,7 @@ MISURA_TXT = ("<p><b>Misura delle visite, senza cookie.</b> Il sito conta in for
 def fix_privacy(s):
     add = ("<p><b>Colloqui a distanza.</b> Con il modulo di richiesta di colloquio online si possono inviare documenti, conservati "
            "dal fornitore del modulo (Netlify, Inc.) per il tempo necessario a gestire la richiesta e poi trasferiti nel fascicolo dello Studio. "
-           "Le videochiamate si svolgono, a scelta del cliente, tramite Jitsi Meet (8x8, Inc.) con un link personale non pubblicato, "
+           "Le videochiamate si svolgono, a scelta del cliente, tramite Microsoft Teams (Microsoft), Jitsi Meet (8x8, Inc.) con un link personale non pubblicato, "
            "WhatsApp o telefono. I colloqui non vengono registrati. La prova di videocamera e microfono presente sul sito funziona solo nel browser "
            "e non trasmette immagini né audio.</p>\n"
            "<p><b>Calcolatori e strumenti per assistenti IA.</b> I calcolatori del sito funzionano nel browser e non inviano allo Studio i dati inseriti. "
@@ -1181,8 +1201,9 @@ CSS_EXTRA += """
 .article .caso .chi span{display:block;font-size:.8rem;opacity:.8}
 .article .caso .dove{color:var(--on-dark)}
 /* barra in basso: nascosta mentre si vedono i pulsanti in testa e mentre si scorre in giù */
-.dock{transition:transform .35s var(--ease),opacity .35s var(--ease)}
+.dock{transition:transform .35s var(--ease),opacity .35s var(--ease),visibility .35s}
 .dock.via{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+.dock.via,body.typing .dock{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.dock{transition:none}}
 .article .materia-l{margin:18px 0 26px;padding:12px 16px;border-left:3px solid var(--forest);background:color-mix(in srgb,var(--forest) 5%,var(--card));border-radius:0 12px 12px 0;font-size:.95rem}
 .article .scrivi{margin:34px 0 24px;padding:22px;border-radius:18px;border:1px solid var(--rule);background:var(--card)}
@@ -1347,7 +1368,7 @@ def azioni_testa(s, slug):
     links = re.findall(r'<a [^>]*>.*?</a>', m.group(2), re.S)
     href = lambda x: re.search(r'href=["\']([^"\']+)', x).group(1)
     wa = next((href(x) for x in links if "wa.me" in x), WA)
-    scrivi = next((href(x) for x in links if "#scrivi" in x), "#scrivi" if slug.startswith("guida-") else "/contatti#scrivi")
+    scrivi = next((href(x) for x in links if "#scrivi" in x), "#scrivi" if "id='scrivi'" in s else "/contatti#scrivi")
     nuovo = ('<div class="azioni">'
              '<a class="btn btn-primary full" href="tel:+390381386276">Chiama lo Studio</a>'
              f'<p class="orari">{TEL_TXT} · {ORARI_TXT}</p>'
@@ -1477,7 +1498,7 @@ def fix_agenti(s, slug):
     if fonti and "</article>" in s:
         li = "".join(f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["etichetta"])}</a></li>' for x in fonti)
         box = ('<div class="card panel rv fonti" style="margin-top:14px"><h2>Fonti normative</h2>'
-               f'<ul>{li}</ul><p class="note-s">Testi ufficiali su Normattiva, la banca dati pubblica della normativa italiana. Collegamenti controllati il {OGGI[8:10]}/{OGGI[5:7]}/{OGGI[:4]}.</p></div>')
+               f'<ul>{li}</ul><p class="note-s">Testi ufficiali su Normattiva, la banca dati pubblica della normativa italiana. Collegamenti controllati il 23/12/2026.</p></div>')
         i = s.rfind("</article>") + len("</article>")
         s = s[:i] + box + s[i:]
     nodi = []
@@ -1659,14 +1680,19 @@ def main():
         s = fix_nav(s)
         s = fix_cerca_nav(s, slug)
         s = fix_footer(s)
+        s = s.replace(" a Abbiategrasso", " ad Abbiategrasso")
         s = ancore_h2(s)
         if slug not in ("404", "grazie"):
             s = fix_agenti(s, slug)
         if slug == "cerca":
             s = re.sub(r'<link rel="alternate" type="text/markdown"[^>]*>', "", s)
+        s = date_vere(s, slug)
         tutte[slug] = s
         with open(os.path.join(DIST, slug + ".html"), "w", encoding="utf-8") as fh:
             fh.write(s)
+
+    with open(DATE_FILE, "w", encoding="utf-8") as fh:
+        json.dump(DATE, fh, ensure_ascii=False, indent=1, sort_keys=True)
 
     # Sitemap
     esclusi = {"404", "grazie", "cerca"}
@@ -1676,7 +1702,7 @@ def main():
         if slug in esclusi:
             continue
         p = prio.get(slug, "0.9" if slug in (CM.SLUG, MI.SLUG) else "0.8" if slug.startswith(("attivita-", "avvocato-")) else "0.7")
-        urls.append(f"<url><loc>{clean_url(slug)}</loc><lastmod>{OGGI}</lastmod><priority>{p}</priority></url>")
+        urls.append(f"<url><loc>{clean_url(slug)}</loc><lastmod>{DATE[slug]['mod']}</lastmod><priority>{p}</priority></url>")
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 

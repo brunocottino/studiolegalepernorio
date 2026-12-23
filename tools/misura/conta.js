@@ -90,13 +90,28 @@
   var dock = document.querySelector(".dock");
   if (dock) {
     var testa = document.querySelector(".phero .azioni, .phero .actions");
-    var inVista = false, ultimo = window.scrollY, pausa;
+    var inVista = false, moduli = 0, ultimo = window.scrollY, pausa;
     var aggiorna = function (giu) {
-      dock.classList.toggle("via", inVista || !!giu);
+      dock.classList.toggle("via", inVista || moduli > 0 || !!giu);
     };
     if (testa && "IntersectionObserver" in window) {
       var oss = new IntersectionObserver(function (e) { inVista = e[0].isIntersecting; aggiorna(false); });
       oss.observe(testa);
+    }
+    // Mai sopra un modulo di contatto: coprirebbe il pulsante di invio.
+    if ("IntersectionObserver" in window) {
+      var visti = [];
+      var ossM = new IntersectionObserver(function (e) {
+        e.forEach(function (x) {
+          var k = visti.indexOf(x.target);
+          if (x.isIntersecting && k < 0) visti.push(x.target);
+          if (!x.isIntersecting && k >= 0) visti.splice(k, 1);
+        });
+        moduli = visti.length; aggiorna(false);
+      });
+      [].forEach.call(document.forms, function (m) {
+        if ((m.getAttribute("method") || "").toUpperCase() === "POST") ossM.observe(m);
+      });
     }
     window.addEventListener("scroll", function () {
       var y = window.scrollY, giu = y > ultimo + 4;

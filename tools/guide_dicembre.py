@@ -4,8 +4,8 @@
 il lettore sul sito con collegamenti incrociati."""
 
 _R = "https://www.normattiva.it/uri-res/N2Ls?"
-_CC = "urn:nir:stato:codice.civile:1942-03-16;262"
-_CPC = "urn:nir:stato:codice.procedura.civile:1940-10-28;1443"
+_CC = "urn:nir:stato:regio.decreto:1942-03-16;262:2"
+_CPC = "urn:nir:stato:regio.decreto:1940-10-28;1443:1"
 _L76 = "urn:nir:stato:legge:2016-05-20;76"
 _D28 = "urn:nir:stato:decreto.legislativo:2010-03-04;28"
 
@@ -24,14 +24,14 @@ GUIDE = [
         "min": 5,
         "materia": ("attivita-recupero-crediti", "Recupero crediti ed esecuzioni"),
         "corpo": """
-<p><strong>In sintesi:</strong> il decreto ingiuntivo è un ordine di pagamento emesso dal giudice su richiesta del creditore, senza sentire prima il debitore. Dalla notifica ci sono <strong>40 giorni</strong> per proporre opposizione. Se non si fa nulla, il decreto diventa definitivo e il creditore può procedere al pignoramento. Il termine non si sospende e non va lasciato scadere.</p>
+<p><strong>In sintesi:</strong> il decreto ingiuntivo è un ordine di pagamento emesso dal giudice su richiesta del creditore, senza sentire prima il debitore. Dalla notifica ci sono <strong>40 giorni</strong> per proporre opposizione. Se non si fa nulla, il decreto diventa definitivo e il creditore può procedere al pignoramento. Il termine è perentorio: è sospeso dal 1° al 31 agosto, salvo eccezioni come i crediti di lavoro, e il calcolo va fatto verificare subito.</p>
 
 <h2>Primo passo: la data di notifica</h2>
-<p>I 40 giorni decorrono dalla data in cui il decreto è stato notificato, non da quella in cui è stato emesso. Conviene annotare subito la data indicata nella relata di notifica, o nella ricevuta della PEC, e conservare la busta. Se la notifica è avvenuta all'estero, i termini sono più lunghi.</p>
-<p>Il decreto deve essere notificato entro 60 giorni dalla pronuncia: se la notifica arriva oltre questo termine, il decreto perde efficacia.</p>
+<p>I 40 giorni decorrono dalla data in cui il decreto è stato notificato, non da quella in cui è stato emesso. Conviene annotare subito la data indicata nella relata di notifica, o nella ricevuta della PEC, e conservare la busta. Se il debitore risiede in un altro Stato dell'Unione europea il termine è di 50 giorni, in altri Stati di 60. Il giudice può ridurre o aumentare i termini: vale quello indicato nel decreto.</p>
+<p>Il decreto deve essere notificato entro 60 giorni dalla pronuncia, 90 se la notifica va eseguita all'estero: oltre questo termine diventa inefficace, ma il creditore può riproporre la domanda. L'inefficacia va fatta valere: non conviene ignorare un decreto notificato in ritardo.</p>
 
 <h2>Quando è subito esecutivo</h2>
-<p>Di regola il creditore deve attendere che scadano i 40 giorni. Il giudice può però concedere la <strong>provvisoria esecuzione</strong> fin dall'inizio, ad esempio se il credito si basa su una cambiale, un assegno o un atto notarile. In questo caso al decreto segue spesso l'atto di precetto e il pignoramento può arrivare prima della decisione sull'opposizione. Con l'opposizione si può chiedere di sospenderla.</p>
+<p>Di regola il creditore deve attendere che scadano i 40 giorni. Se il credito si basa su una cambiale, un assegno o un atto notarile, però, il giudice autorizza su richiesta del creditore la <strong>provvisoria esecuzione</strong> fin dall'inizio. Può concederla anche se il ritardo comporta un grave pregiudizio o se il creditore produce un documento firmato dal debitore. In questo caso al decreto segue spesso l'atto di precetto e il pignoramento può arrivare prima della decisione sull'opposizione. Con l'opposizione si può chiedere di sospenderla.</p>
 
 <h2>Cosa verificare prima di decidere</h2>
 <ul>
@@ -43,7 +43,7 @@ GUIDE = [
 
 <h2>L'opposizione</h2>
 <p>Si propone con un atto dell'avvocato davanti allo stesso giudice che ha emesso il decreto. Si apre una causa ordinaria in cui il creditore deve provare il proprio credito e il debitore può far valere le sue ragioni. Se la controversia riguarda materie come contratti bancari e finanziari, condominio o locazioni, dopo la decisione del giudice sulla provvisoria esecuzione va avviata la mediazione, a cura del creditore.</p>
-<p>Chi non ha avuto conoscenza del decreto per una notifica irregolare può, in casi limitati, proporre un'opposizione tardiva.</p>
+<p>Chi prova di non aver avuto tempestiva conoscenza del decreto per una notifica irregolare, per caso fortuito o per forza maggiore può proporre un'opposizione tardiva, al più tardi entro dieci giorni dal primo atto di esecuzione.</p>
 
 <h2>Quando conviene un accordo</h2>
 <p>Se il debito è fondato, l'opposizione serve a poco e aumenta le spese. In questi casi conviene trattare subito un <a href='/guida-saldo-e-stralcio-banche-finanziarie'>saldo e stralcio</a> o una rateizzazione, prima che si aggiungano i costi del pignoramento. Per chi ha più debiti e non riesce a sostenerli esistono le procedure di <a href='/attivita-crisi-impresa'>sovraindebitamento</a>.</p>
@@ -51,9 +51,9 @@ GUIDE = [
 <blockquote>Quaranta giorni passano in fretta: la scelta tra opposizione e accordo va fatta nelle prime settimane, con i documenti alla mano.</blockquote>
 """,
         "faq": [
-            ("Entro quanto si fa opposizione al decreto ingiuntivo?", "Entro 40 giorni dalla notifica. Il termine è perentorio: scaduto, il decreto diventa definitivo."),
+            ("Entro quanto si fa opposizione al decreto ingiuntivo?", "Di regola entro 40 giorni dalla notifica, con la sospensione dal 1° al 31 agosto salvo eccezioni. Il termine è perentorio: vale quello indicato nel decreto e, una volta scaduto, il decreto diventa definitivo."),
             ("Se non faccio opposizione cosa succede?", "Il decreto diventa definitivo e il creditore può notificare l'atto di precetto e procedere al pignoramento di conto, stipendio o beni."),
-            ("Posso fare opposizione da solo?", "No, serve un avvocato. Prima di decidere conviene far verificare il debito: a volte la strada migliore è un accordo."),
+            ("Posso fare opposizione da solo?", "Di regola no, serve un avvocato; davanti al giudice di pace si può stare in giudizio di persona nelle cause fino a 1.100 euro. Prima di decidere conviene far verificare il debito: a volte la strada migliore è un accordo."),
         ],
         "fonti": [
             _f("Art. 633 c.p.c., condizioni del decreto ingiuntivo", _CPC, "633"),
@@ -61,6 +61,8 @@ GUIDE = [
             _f("Art. 642 c.p.c., esecuzione provvisoria", _CPC, "642"),
             _f("Art. 644 c.p.c., notifica entro 60 giorni", _CPC, "644"),
             _f("Art. 647 c.p.c., decreto non opposto", _CPC, "647"),
+            _f("Art. 650 c.p.c., opposizione tardiva", _CPC, "650"),
+            _f("Legge 742/1969, art. 1, sospensione dei termini in agosto", "urn:nir:stato:legge:1969-10-07;742", "1"),
             _f("Art. 5-bis D.Lgs. 28/2010, mediazione nell'opposizione", _D28, "5bis"),
         ],
         "cta": ("Ha ricevuto un decreto ingiuntivo?", "Con il decreto, la data di notifica e i documenti del debito si valuta subito se opporsi o trattare un accordo, prima che scadano i 40 giorni."),
@@ -76,7 +78,7 @@ GUIDE = [
 <p><strong>In sintesi:</strong> i conviventi di fatto possono regolare i loro rapporti patrimoniali con un <strong>contratto di convivenza</strong>. Deve essere fatto per iscritto, con atto pubblico o con scrittura privata autenticata da un notaio o da un avvocato, che lo trasmette al Comune per l'iscrizione all'anagrafe. Può stabilire dove vivere, come dividere le spese e se mettere i beni in comunione.</p>
 
 <h2>Chi può farlo</h2>
-<p>Due persone maggiorenni unite stabilmente da un legame di coppia e di reciproca assistenza, che non siano sposate, unite civilmente o parenti tra loro. La convivenza si dimostra con la dichiarazione anagrafica di residenza comune.</p>
+<p>Due persone maggiorenni unite stabilmente da un legame di coppia e di reciproca assistenza, non vincolate da rapporti di parentela, affinità o adozione, da matrimonio o da un'unione civile. La convivenza si dimostra con la dichiarazione anagrafica di residenza comune.</p>
 
 <h2>La forma</h2>
 <ul>
@@ -88,14 +90,15 @@ GUIDE = [
 <h2>Cosa si può prevedere</h2>
 <ul>
 <li>La <strong>residenza</strong> comune.</li>
-<li>Come ciascuno <strong>contribuisce</strong> alle spese della vita in comune, in proporzione ai redditi e al lavoro in casa.</li>
-<li>Il regime della <strong>comunione dei beni</strong>, se lo si desidera, per gli acquisti fatti durante la convivenza.</li>
+<li>L'<strong>indirizzo</strong> di ciascuno per le comunicazioni relative al contratto, che va sempre indicato.</li>
+<li>Come ciascuno <strong>contribuisce</strong> alle spese della vita in comune, in relazione alle sostanze e alla capacità di lavoro, professionale o casalingo.</li>
+<li>Il regime della <strong>comunione dei beni</strong>, se lo si desidera, secondo le regole del codice civile.</li>
 <li>Altri accordi patrimoniali, ad esempio sulla ripartizione delle spese della casa e sul suo uso.</li>
 </ul>
-<p>Non si possono invece inserire termini o condizioni, né disporre dell'eredità: per pensare al convivente dopo la propria morte serve un <a href='/guida-testamento-olografo'>testamento</a>.</p>
+<p>Termini e condizioni, se inseriti, si considerano non apposti. Non si può neppure disporre dell'eredità: per pensare al convivente dopo la propria morte serve un <a href='/guida-testamento-olografo'>testamento</a>.</p>
 
 <h2>Come si scioglie</h2>
-<p>Per accordo, per recesso di uno dei due, per matrimonio o unione civile o per morte. Il recesso va formalizzato con le stesse forme del contratto. Se la casa è di proprietà di chi recede, all'altro va lasciato un termine di almeno <strong>novanta giorni</strong> per trasferirsi.</p>
+<p>Per accordo, per recesso di uno dei due, per matrimonio o unione civile o per morte. Il recesso va formalizzato con le stesse forme del contratto. Se la casa è nella disponibilità esclusiva di chi recede, la dichiarazione deve indicare, a pena di nullità, un termine di almeno <strong>novanta giorni</strong> per consentire all'altro di lasciarla. Il professionista che riceve o autentica il recesso ne notifica copia all'altro convivente.</p>
 
 <h2>Senza contratto</h2>
 <p>Anche senza contratto la legge riconosce alcuni diritti: assistenza in ospedale, diritto di abitazione temporaneo nella casa comune dopo la morte del partner, alimenti in caso di bisogno alla fine della convivenza. Per i dettagli: <a href='/guida-fine-convivenza-diritti'>fine della convivenza, cosa spetta a ciascuno</a>.</p>
@@ -103,9 +106,9 @@ GUIDE = [
 <blockquote>Il contratto si scrive quando le cose vanno bene: è il modo più semplice per evitare liti se un giorno dovessero andare male.</blockquote>
 """,
         "faq": [
-            ("Il contratto di convivenza si può fare senza notaio?", "Sì. Basta una scrittura privata con le firme autenticate da un avvocato, che ne verifica la conformità alla legge e la trasmette al Comune."),
+            ("Il contratto di convivenza si può fare senza notaio?", "Sì. Basta una scrittura privata con le firme autenticate da un avvocato, che ne verifica la conformità alla legge e la trasmette al Comune. Il notaio resta necessario se il contratto comporta il trasferimento di immobili."),
             ("Il contratto di convivenza dà diritti sull'eredità?", "No, il convivente non diventa erede per effetto del contratto. Per lasciargli dei beni serve un testamento, nei limiti della quota riservata ai familiari."),
-            ("Si può recedere dal contratto di convivenza?", "Sì, anche da soli, con le stesse forme del contratto. Se la casa è di chi recede, l'altro ha almeno novanta giorni per lasciarla."),
+            ("Si può recedere dal contratto di convivenza?", "Sì, anche da soli, con le stesse forme del contratto. Se la casa è nella disponibilità esclusiva di chi recede, l'altro ha almeno novanta giorni per lasciarla."),
         ],
         "fonti": [
             _f("Legge 76/2016, art. 1 commi 36-65 (convivenze di fatto)", _L76, "1"),
@@ -120,7 +123,7 @@ GUIDE = [
         "min": 5,
         "materia": ("attivita-affidamento-minori", "Affidamento dei figli"),
         "corpo": """
-<p><strong>In sintesi:</strong> l'obbligo di mantenere i figli <strong>non cessa con la maggiore età</strong>. Dura finché il figlio non è economicamente autosufficiente, oppure finché la mancata autosufficienza non dipende da lui, ad esempio perché rifiuta senza motivo occasioni di lavoro. Per smettere di pagare l'assegno serve però un provvedimento del giudice o un accordo: chi sospende da solo rischia il pignoramento e conseguenze penali.</p>
+<p><strong>In sintesi:</strong> l'obbligo di mantenere i figli <strong>non cessa con la maggiore età</strong>. Dura finché il figlio non è economicamente autosufficiente, oppure finché la mancata autosufficienza non dipende da lui, ad esempio perché rifiuta senza motivo occasioni di lavoro. Per smettere di pagare l'assegno serve però un provvedimento del giudice o un accordo formalizzato, in tribunale o con la negoziazione assistita: chi sospende da solo rischia il pignoramento e conseguenze penali.</p>
 
 <h2>Quando cessa l'obbligo</h2>
 <ul>
@@ -131,24 +134,25 @@ GUIDE = [
 <p>Per i figli maggiorenni con disabilità grave valgono le stesse regole previste per i figli minori.</p>
 
 <h2>A chi si paga</h2>
-<p>Di regola l'assegno continua a essere versato al genitore con cui il figlio vive. Il giudice può però disporre che venga pagato <strong>direttamente al figlio</strong> maggiorenne, su sua richiesta o quando è più opportuno.</p>
+<p>La legge prevede che l'assegno disposto per il figlio maggiorenne sia versato <strong>direttamente a lui</strong>, salvo diversa decisione del giudice. Se il provvedimento in vigore indica come destinatario il genitore con cui il figlio vive, si continua però a pagare quel genitore finché il provvedimento non viene modificato: chi versa di propria iniziativa al figlio rischia di dover pagare di nuovo.</p>
 
 <h2>Come si chiede la modifica</h2>
-<p>Se il figlio è diventato autosufficiente, o se sono cambiati i redditi dei genitori, si chiede al giudice la <strong>modifica delle condizioni</strong> di separazione o divorzio. Spesso si arriva a un accordo, che poi viene recepito dal tribunale. Fino al nuovo provvedimento resta dovuto l'importo stabilito.</p>
+<p>Se il figlio è diventato autosufficiente, o se sono cambiati i redditi dei genitori, si chiede al giudice la <strong>modifica delle condizioni</strong> di separazione, di divorzio o di mantenimento dei figli nati fuori dal matrimonio. Se c'è accordo, va formalizzato in tribunale o con la negoziazione assistita, con l'intervento del Pubblico Ministero: un'intesa privata non basta. Fino al nuovo provvedimento resta dovuto l'importo stabilito.</p>
 
 <h2>Le spese straordinarie</h2>
 <p>Università, master, spese mediche importanti: per i figli maggiorenni si dividono secondo quanto stabilito nel provvedimento, di solito a metà o in proporzione ai redditi. Conviene concordarle prima per iscritto. Per il calcolo dell'assegno: <a href='/guida-assegno-mantenimento-figli'>come si calcola l'assegno di mantenimento</a>.</p>
 
-<blockquote>Il figlio maggiorenne che lavora non fa cessare l'assegno da sé: serve un accordo o un nuovo provvedimento del giudice.</blockquote>
+<blockquote>Il figlio maggiorenne che lavora non fa cessare l'assegno da sé: serve un nuovo provvedimento del giudice o un accordo formalizzato.</blockquote>
 """,
         "faq": [
             ("Il mantenimento finisce a 18 anni?", "No. Dura finché il figlio non è economicamente autosufficiente o finché la mancata autosufficienza non dipende da lui."),
-            ("Posso smettere di pagare se mio figlio lavora?", "Non da solo. Bisogna chiedere la modifica al giudice o trovare un accordo con l'altro genitore: fino ad allora l'assegno resta dovuto."),
-            ("L'assegno si può versare direttamente al figlio?", "Sì, il giudice può disporlo per il figlio maggiorenne, anche su sua richiesta."),
+            ("Posso smettere di pagare se mio figlio lavora?", "Non da solo. Bisogna chiedere la modifica al giudice o formalizzare un accordo con l'altro genitore, in tribunale o con la negoziazione assistita. Un'intesa privata non basta: fino ad allora l'assegno resta dovuto."),
+            ("L'assegno si può versare direttamente al figlio?", "Sì, è la regola prevista dalla legge per l'assegno disposto in favore del figlio maggiorenne, salvo diversa decisione del giudice. Occorre però rispettare il provvedimento in vigore finché non viene modificato."),
         ],
         "fonti": [
             _f("Art. 337-septies c.c., figli maggiorenni", _CC, "337septies"),
             _f("Art. 337-ter c.c., mantenimento dei figli", _CC, "337ter"),
+            _f("Art. 6 D.L. 132/2014, negoziazione assistita in materia di famiglia", "urn:nir:stato:decreto.legge:2014-09-12;132", "6"),
         ],
         "cta": ("Suo figlio è maggiorenne e l'assegno va rivisto?", "Con il provvedimento di separazione o divorzio e la situazione attuale del figlio si valuta se e come chiedere la modifica, cercando prima un accordo."),
     },
@@ -177,7 +181,7 @@ GUIDE = [
 <p>Per legge il prestito si presume a interesse, al tasso legale, salvo che le parti abbiano stabilito diversamente. Interessi più alti del tasso legale sono dovuti solo se pattuiti per iscritto. Interessi oltre la soglia dell'usura non sono dovuti affatto.</p>
 
 <h2>La data certa</h2>
-<p>Per poter far valere la scrittura anche verso terzi, ad esempio altri creditori o gli eredi, serve una data certa: l'invio della scrittura via PEC, la firma digitale, la registrazione all'Agenzia delle Entrate o l'autentica delle firme.</p>
+<p>Per far valere la data della scrittura anche verso i terzi, ad esempio altri creditori, serve una data certa: la registrazione all'Agenzia delle Entrate, l'autentica delle firme o, per un documento informatico, la marca temporale. La scrittura può essere soggetta a registrazione, con la relativa imposta: conviene verificarlo prima di firmare.</p>
 
 <h2>Il pagamento tracciabile</h2>
 <p>Conviene sempre il bonifico, con causale chiara. Oltre a provare il prestito, evita contestazioni fiscali sull'origine delle somme e rispetta i limiti di legge all'uso del contante. Tra familiari, un bonifico senza scritto può essere scambiato per una donazione.</p>
@@ -189,7 +193,7 @@ GUIDE = [
 """,
         "faq": [
             ("Un prestito a voce è valido?", "Sì, ma va provato. Senza scritto valgono bonifici, messaggi e testimoni, con molte più difficoltà."),
-            ("Devo registrare la scrittura privata di prestito?", "Non è obbligatorio. La registrazione o un altro mezzo, come la PEC, servono a dare una data certa alla scrittura."),
+            ("Devo registrare la scrittura privata di prestito?", "Dipende da come è formato l'accordo: una scrittura firmata da entrambi può essere soggetta a registrazione entro un termine e a imposta, mentre per altre forme la registrazione è richiesta solo in caso d'uso. Conviene verificarlo prima di firmare. La registrazione dà anche data certa alla scrittura."),
             ("Se non scrivo nulla sugli interessi?", "Il prestito si presume a interesse al tasso legale. Se lo si vuole gratuito, conviene scriverlo espressamente."),
         ],
         "fonti": [

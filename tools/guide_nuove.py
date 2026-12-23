@@ -137,12 +137,12 @@ GUIDE = [
 <p><strong>In sintesi:</strong> quando finisce una convivenza non c'è separazione né assegno di mantenimento per l'ex partner. Ognuno tiene i beni intestati a sé. Il convivente in stato di bisogno può però chiedere gli alimenti per un periodo limitato. Per i figli valgono esattamente le stesse regole dei genitori sposati.</p>
 
 <h2>Chi sono i conviventi di fatto</h2>
-<p>La legge 76/2016 riconosce come conviventi di fatto due persone maggiorenni unite stabilmente da legami affettivi di coppia e di reciproca assistenza, non sposate né unite civilmente tra loro. La convivenza si dimostra di solito con la dichiarazione anagrafica al Comune di residenza.</p>
+<p>La legge 76/2016 riconosce come conviventi di fatto due persone maggiorenni unite stabilmente da legami affettivi di coppia e di reciproca assistenza, non vincolate da parentela, affinità o adozione, da matrimonio o da unione civile. La convivenza si dimostra di solito con la dichiarazione anagrafica al Comune di residenza.</p>
 
 <h2>La casa</h2>
 <ul>
 <li>Se la casa è di <strong>uno solo</strong>, alla fine della convivenza l'altro non ha diritto di restarvi, salvo che ci siano figli: in quel caso il giudice può assegnarla al genitore con cui vivono, come per le coppie sposate.</li>
-<li>Se è in <strong>affitto</strong> intestato a uno solo, l'altro non subentra; ma in caso di morte del conduttore il convivente può succedergli nel contratto.</li>
+<li>Se è in <strong>affitto</strong> intestato a uno solo, l'altro non subentra in modo automatico; in caso di morte del conduttore, o se questi recede dal contratto, il convivente di fatto può succedergli.</li>
 <li>In caso di <strong>morte</strong> del convivente proprietario, il superstite può continuare ad abitare la casa per un periodo da due a cinque anni, a seconda della durata della convivenza.</li>
 </ul>
 
@@ -463,13 +463,13 @@ GUIDE = [
         "min": 5,
         "materia": ("attivita-recupero-crediti", "Recupero crediti ed esecuzioni"),
         "corpo": """
-<p><strong>In sintesi:</strong> per recuperare un prestito tra privati il punto decisivo è la <strong>prova</strong>: un bonifico con causale, una scrittura, dei messaggi in cui il debitore riconosce di dover restituire. Con una prova scritta si può chiedere un <strong>decreto ingiuntivo</strong>. Il credito si prescrive in <strong>dieci anni</strong>.</p>
+<p><strong>In sintesi:</strong> per recuperare un prestito tra privati il punto decisivo è la <strong>prova</strong> dell'obbligo di restituire: una scrittura firmata o messaggi in cui il debitore lo riconosce. Il bonifico, anche con causale, prova il versamento e aiuta, ma da solo può non bastare. Con una prova scritta si può chiedere un <strong>decreto ingiuntivo</strong>. Il credito si prescrive in <strong>dieci anni</strong>.</p>
 
 <h2>Prestito o regalo?</h2>
 <p>Il problema più frequente è che chi ha ricevuto il denaro sostiene che si trattava di una donazione o di un contributo. Un bonifico da solo prova il passaggio di denaro, non l'obbligo di restituirlo. Servono elementi che dimostrino che era un prestito:</p>
 <ul>
 <li>una <strong>scrittura privata</strong> firmata, anche semplice;</li>
-<li>la <strong>causale</strong> del bonifico ("prestito", "mutuo");</li>
+<li>la <strong>causale</strong> del bonifico ("prestito", "mutuo"), utile insieme ad altri elementi, perché è scritta da chi versa;</li>
 <li><strong>messaggi o email</strong> in cui il debitore parla di restituzione, chiede tempo o propone rate;</li>
 <li>pagamenti parziali già ricevuti.</li>
 </ul>

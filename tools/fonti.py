@@ -12,8 +12,8 @@ import time
 import urllib.request
 
 R = "https://www.normattiva.it/uri-res/N2Ls?"
-CC = "urn:nir:stato:codice.civile:1942-03-16;262"
-CPC = "urn:nir:stato:codice.procedura.civile:1940-10-28;1443"
+CC = "urn:nir:stato:regio.decreto:1942-03-16;262:2"
+CPC = "urn:nir:stato:regio.decreto:1940-10-28;1443:1"
 CDS = "urn:nir:stato:decreto.legislativo:1992-04-30;285"
 L392 = "urn:nir:stato:legge:1978-07-27;392"
 L898 = "urn:nir:stato:legge:1970-12-01;898"

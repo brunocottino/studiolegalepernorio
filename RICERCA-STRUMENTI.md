@@ -204,3 +204,17 @@ Pubblicato con il permesso di Bruno (deploy 6b2840573c20b007a5825053): SEO tecni
 - Deploy Netlify 6b2b6647b5f066788930570c: quattro guide nuove, modulo breve `caso-guida` nelle guide, nuovi pulsanti di contatto (intestazione, riquadro "Il suo caso" con ritratto, barra in basso discreta).
 - Verifiche: pagine nuove 200, modulo `caso-guida` registrato da Netlify, nessun errore nel browser, IndexNow 200.
 - Confronto da fare dal 6 gennaio: contatti partiti dalle guide nelle due settimane prima e dopo il 23 dicembre.
+
+## 23 dicembre 2026: studio con dieci agenti (SEO ed engagement)
+
+Corretto, NON ancora pubblicato:
+- Guide di dicembre: sospensione dei termini in agosto, termini per chi risiede all'estero, opposizione tardiva, registrazione e data certa della scrittura di prestito, accordi sul mantenimento da formalizzare, recesso dal contratto di convivenza. Ritocchi a usucapione di terreni, prestito e fine convivenza. Da far rileggere all'avvocata.
+- Link a Normattiva per i codici: aprivano l'art. 1 del decreto di approvazione, ora l'articolo citato (formato `regio.decreto:1942-03-16;262:2~art…` e `regio.decreto:1940-10-28;1443:1~art…`). Il controllo deve leggere il numero dell'articolo, non solo il codice 200.
+- `fix_ld`: le sedi di Milano e Courmayeur non sovrascrivono più `#studio` (Vigevano).
+- Barra in basso mai sopra un modulo (copriva "Invia la richiesta") e non raggiungibile col Tab quando è nascosta.
+- "Scrivi" nella guida sulle domiciliazioni; "ad Abbiategrasso"; Teams nell'informativa privacy.
+- Date vere per pagina in `tools/date_pagine.json`: la modifica cambia solo se cambia il testo.
+
+Dati (6/11-23/12, visite ripulite): resa per pagina di ingresso materie 27% (8/30), home 8% (9/111), guide 0,8% (3/368). I 51 contatti sono circa 31 persone. Per giudicare le novità servono mesi, non due settimane.
+
+Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide più lette; tre temi nuovi (mantenimento non pagato, erede che non vuole vendere, debiti insostenibili); pannello statistiche più prudente; description troncate; titoli senza animazione. Non investire oltre in llms.txt né in nuove pagine di comuni.

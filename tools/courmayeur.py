@@ -208,7 +208,7 @@ GUIDE = [
 
 # Fonti normative (link permanenti a Normattiva, come tools/fonti.py)
 _R = "https://www.normattiva.it/uri-res/N2Ls?"
-_CC = "urn:nir:stato:codice.civile:1942-03-16;262"
+_CC = "urn:nir:stato:regio.decreto:1942-03-16;262:2"
 ATTI = {
     "urn:nir:stato:decreto.legislativo:2021-02-28;40": "D.Lgs. 28 febbraio 2021, n. 40 (sicurezza nelle discipline sportive invernali)",
     "urn:nir:stato:decreto.legge:2017-04-24;50": "D.L. 24 aprile 2017, n. 50 (locazioni brevi)",
