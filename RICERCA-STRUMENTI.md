@@ -219,7 +219,7 @@ Dati (6/11-23/12, visite ripulite): resa per pagina di ingresso materie 27% (8/3
 
 Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide più lette; tre temi nuovi (mantenimento non pagato, erede che non vuole vendere, debiti insostenibili); pannello statistiche più prudente; description troncate; titoli senza animazione. Non investire oltre in llms.txt né in nuove pagine di comuni.
 
-## 23 dicembre 2026, secondo studio con dieci agenti (NON ancora pubblicato)
+## 23 dicembre 2026, secondo studio con dieci agenti (pubblicato il 23/12, deploy 6b2c50a267713883bd0c7c30)
 
 - **Link alle recensioni**: apriva un profilo Google vuoto, ora la scheda dello Studio. `audit.py` blocca il vecchio indirizzo.
 - **Costo della separazione**: tolta la marca non dovuta, aggiunti gli importi (43 € e 98 €, tabella del Tribunale di Pavia, dicembre 2024) e il diritto fisso in Comune (massimo 16 €, art. 12 D.L. 132/2014).
