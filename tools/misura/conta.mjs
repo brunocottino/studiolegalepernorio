@@ -76,11 +76,19 @@ export function zona(geo) {
   return "Lombardia";
 }
 
+// Programmi automatici che eseguono la pagina come un browser: non sono visite.
+// Il 24/12/2026 quello di Meta (meta-externalads) ha aperto quasi tutte le pagine: 110 falsi ingressi.
+const AUTOMATICI = /(?<!cu)bot\b|crawler|spider|externalads|externalagent|externalfetcher|facebookexternalhit|headless|lighthouse|google-agent|googleother/i;
+const FALSI_DAL = "2026-12-23T23:21:00Z", FALSI_AL = "2026-12-24T02:42:00Z";
+export const falso = (ev) => ev.e === "ingresso" && ev.z === "Estero" && ev.f === "Diretto o app"
+  && Date.parse(ev.t) >= Date.parse(FALSI_DAL) && Date.parse(ev.t) <= Date.parse(FALSI_AL);
+
 async function registra(req, context) {
   let d;
   try { d = JSON.parse(await req.text()); } catch { return new Response("", { status: 400 }); }
   if (!EVENTI.has(d.e)) return new Response("", { status: 400 });
   if (d.e === "bot" && req.headers.get("x-misura") !== "edge") return new Response("", { status: 403 });
+  if (d.e !== "bot" && AUTOMATICI.test(req.headers.get("user-agent") || "")) return new Response(null, { status: 204 });
   const ora = new Date();
   const ev = { e: d.e, p: pulisci(d.p, 120), f: pulisci(d.f, 40), t: ora.toISOString() };
   if (d.e !== "bot") {
@@ -120,7 +128,7 @@ async function statistiche(url) {
   };
   for (let i = 0; i < date.length; i += 15) {
     const lotti = await Promise.all(date.slice(i, i + 15).map(leggi));
-    for (const l of lotti) for (const ev of l) if (ev) out.eventi.push(ev);
+    for (const l of lotti) for (const ev of l) if (ev && !falso(ev)) out.eventi.push(ev);
   }
   return Response.json(out, { headers: { "cache-control": "no-store" } });
 }

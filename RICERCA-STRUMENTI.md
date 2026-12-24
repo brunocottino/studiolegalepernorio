@@ -231,3 +231,9 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - **Statistiche**: ricaricare la pagina non conta più come nuovo ingresso. Dalla pubblicazione gli ingressi caleranno di qualche punto senza un calo reale.
 - **Scartato**: calcolatore dei 40 giorni (una data sbagliata fa perdere il diritto), altro schema per le IA, pagine per ogni variante, prerender completo.
 - **In attesa di decisione**: rimozione di WebMCP (tocca l'informativa privacy), nuova struttura delle pagine delle materie, orario 18:30 o 19:00.
+
+## 24 dicembre 2026: picco di falsi ingressi (filtro NON ancora pubblicato)
+
+- Tra le 00:21 e le 01:37 il programma automatico di Meta (meta-externalads) ha aperto quasi tutte le pagine: 110 ingressi "Diretto, Estero", più uno alle 03:41. Nessun contatto.
+- `conta.mjs`: i programmi automatici non vengono più registrati e questi 111 ingressi sono esclusi dalla lettura.
+- Nella stessa notte circa 270 richieste a file inesistenti (.env, phpinfo): scansione automatica, tutte respinte con 404.
