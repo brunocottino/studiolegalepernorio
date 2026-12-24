@@ -39,6 +39,8 @@ FO.FONTI.update(CM.FONTI)
 
 # Guide di dicembre 2026 (dalle statistiche): fonti, riquadro "Il suo caso" e collegamenti dalle guide più lette
 import guide_dicembre as GD  # noqa: E402
+FO.ATTI.setdefault("urn:nir:stato:decreto.legislativo:2019-01-12;14", "D.Lgs. 12 gennaio 2019, n. 14 (Codice della crisi)")
+FO.ATTI.setdefault("urn:nir:stato:regio.decreto:1930-10-19;1398:1", "Codice penale (R.D. 19 ottobre 1930, n. 1398)")
 FO.ATTI.setdefault("urn:nir:stato:legge:1969-10-07;742", "Legge 7 ottobre 1969, n. 742")
 FO.ATTI.setdefault("urn:nir:stato:decreto.legge:2014-09-12;132", "Decreto-legge 12 settembre 2014, n. 132")
 for _g in GD.GUIDE:
@@ -270,7 +272,7 @@ def pagine_comuni():
     for c in C.COMUNI:
         nome = c["nome"]
         title = f"Avvocato per {nome} · Studio Legale Pernorio, Vigevano"
-        desc = trim(f"Avvocato civilista per chi vive a {nome}: separazioni, figli, eredità, casa, debiti. Studio a Vigevano, {c['km']} da {nome}. Tribunale competente, costi e contatti.")
+        desc = f"Avvocato civilista per chi vive a {nome}: separazioni, eredità, sfratti, debiti. Studio a Vigevano, a {c['km']}. Tribunale competente e costi."
         temi = "".join(
             f"<li><a href='/{s}'><strong>{esc(n)}</strong></a>: {esc(d)}.</li>" for s, n, d in c["temi"]
         )
@@ -1042,7 +1044,7 @@ def fix_pratica(s, key):
     if key in TE.LOCALE:
         locale = (f'<div class="card panel article rv"><h2>{esc(TE.TITOLO_LOCALE[key])}</h2>{TE.LOCALE[key]}'
                   f'<p class="note-s">Indicazioni generali, aggiornate a {TE_AGGIORNATO}.{TE.VERIFICA}</p></div>\n')
-    guide = MATERIA_GUIDE.get("attivita-" + key, [])
+    guide = sorted(MATERIA_GUIDE.get("attivita-" + key, []), key=lambda x: GUIDA_MATERIA.get(x[0]) != "attivita-" + key)  # prima quelle dedicate
     if guide:
         voci = "".join(f"<li><a href='/{g}'>{esc(t)}</a></li>" for g, t in guide)
         locale += (f'<div class="card panel article rv"><h2>Guide dello Studio su {esc(kw)}</h2>'

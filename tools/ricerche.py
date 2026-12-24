@@ -298,3 +298,21 @@ DESCRIZIONI.update({
     "attivita-unioni-civili": "Scioglimento dell'unione civile, contratti di convivenza e fine della convivenza di fatto. Assistenza alle coppie a Vigevano e in Lomellina.",
     "attivita-usucapione-diritti-reali": "Usucapione di case e terreni, servitù di passaggio, confini, distanze e beni in comproprietà. Assistenza a Vigevano, anche in mediazione."
 })
+
+# 24/12/2026: descrizioni intere al posto di quelle troncate
+DESCRIZIONI.update({
+    "avvocato-lomellina": "Avvocato civilista per Vigevano e la Lomellina, da Mortara a Garlasco: famiglia, eredità, casa e debiti. Studio a Vigevano, su appuntamento.",
+    "colloquio-online": "Colloquio con l'Avv. Daniela Pernorio in videoconferenza su Microsoft Teams: appuntamento, invio dei documenti e preventivo scritto. Da tutta Italia.",
+    "costi-avvocato": "Quanto costa un avvocato: come si calcola il compenso, cosa contiene il preventivo scritto, spese vive e contributo unificato per separazione e sfratto.",
+    "guida-affitti-brevi-regole": "Affittare casa per pochi giorni: contratto, codice CIN, comunicazione degli ospiti, tasse, regolamento di condominio e danni. Le regole da rispettare.",
+    "guida-incidente-sci-chi-paga": "Scontro tra sciatori o caduta su una pista mal tenuta: chi risponde, assicurazione obbligatoria, prove da raccogliere e tempi per il risarcimento.",
+    "guida-lavoro-stagionale-diritti": "Lavoro stagionale in alberghi, ristoranti e impianti: contratto a termine, diritto di precedenza, straordinari, TFR e NASpI. Come far valere i diritti.",
+    "guida-mantenimento-figli-maggiorenni": "L'assegno non finisce a 18 anni: quando cessa, chi deve provare l'autosufficienza, il pagamento diretto al figlio e come chiedere la modifica.",
+    "guida-scrittura-privata-prestito": "Cosa scrivere in un prestito tra amici o familiari: importo, restituzione, interessi, data certa e bonifico. Per avere una prova se non viene restituito.",
+    "strumenti": "Strumenti gratuiti: quote di eredità, imposta di successione, scadenze di una multa, limiti del pignoramento e documenti per la separazione.",
+    "strumento-calcolo-imposta-successione": "Calcolo dell'imposta di successione: franchigie per coniuge, figli e fratelli, aliquote del 4, 6 e 8%, imposte ipotecaria e catastale, prima casa.",
+    "strumento-scadenze-multa": "Dalla data di notifica del verbale alle scadenze: sconto del 30% entro 5 giorni, ricorso al Giudice di Pace entro 30, al Prefetto entro 60.",
+    "guida-mantenimento-non-pagato": "L'ex non versa il mantenimento: messa in mora, pagamento diretto dal datore di lavoro dopo 30 giorni, pignoramento degli arretrati e altre tutele.",
+    "guida-erede-non-vuole-vendere": "Un erede blocca la vendita della casa ereditata: accordo, cessione della quota, mediazione e divisione davanti al giudice. Cosa si può fare.",
+    "guida-sovraindebitamento-come-uscirne": "Troppi debiti da pagare: piano del consumatore, liquidazione controllata ed esdebitazione dopo tre anni. Chi può accedere e quali documenti servono."
+})

@@ -263,7 +263,7 @@ __IMPOSTA_TOOL__,
  description:"Prepara una richiesta di contatto allo Studio Legale Pernorio compilando il modulo della pagina Contatti. Non invia nulla: la persona rilegge, accetta l'informativa privacy e preme Invia.",
  inputSchema:{type:'object',properties:{
   nome:{type:'string',description:'Nome e cognome.'},email:{type:'string',description:'Email per la risposta.'},
-  telefono:{type:'string',description:'Telefono, facoltativo.'},messaggio:{type:'string',description:'Breve descrizione della questione legale, senza dati sensibili non necessari.'}},required:['nome','messaggio']},
+  telefono:{type:'string',description:'Telefono per la risposta.'},messaggio:{type:'string',description:'Breve descrizione della questione legale, senza dati sensibili non necessari.'}},required:['nome','messaggio']},
  execute:function(a){try{sessionStorage.setItem('slp-bozza',JSON.stringify(a||{}))}catch(e){}
   if(!document.getElementById('cf')){location.href='/contatti#cf';return{stato:'Apro la pagina Contatti con il modulo precompilato: la persona deve rileggere, spuntare la privacy e premere Invia.'}}
   riempi();return{stato:'Modulo precompilato. La persona deve rileggere, spuntare la privacy e premere Invia.'}}}
@@ -287,8 +287,8 @@ def modulo_webmcp(s):
     s = s.replace("<form action='/grazie' class='cf' id='cf' method='POST' name='contatti'",
                   "<form action='/grazie' class='cf' id='cf' method='POST' name='contatti' toolname='richiesta-contatto-studio' "
                   "tooldescription=\"Invia una richiesta di primo contatto allo Studio Legale Pernorio di Vigevano. La persona deve accettare l'informativa privacy.\"", 1)
-    for nome, d in (("nome", "Nome e cognome di chi scrive"), ("email", "Email per la risposta"),
-                    ("telefono", "Telefono, facoltativo"), ("messaggio", "Breve descrizione della questione legale")):
+    for nome, d in (("nome", "Nome e cognome di chi scrive"), ("email", "Email, facoltativa"),
+                    ("telefono", "Telefono per la risposta"), ("messaggio", "Breve descrizione della questione legale")):
         s = re.sub(rf'(<(?:input|textarea) id="cf-[a-z]+" name="{nome}")', rf'\1 toolparamdescription="{d}"', s, count=1)
     return s
 

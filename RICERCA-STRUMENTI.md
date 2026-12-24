@@ -237,3 +237,14 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - Tra le 00:21 e le 01:37 il programma automatico di Meta (meta-externalads) ha aperto quasi tutte le pagine: 110 ingressi "Diretto, Estero", più uno alle 03:41. Nessun contatto.
 - `conta.mjs`: i programmi automatici non vengono più registrati e questi 111 ingressi sono esclusi dalla lettura.
 - Nella stessa notte circa 270 richieste a file inesistenti (.env, phpinfo): scansione automatica, tutte respinte con 404.
+
+## 24 dicembre 2026: controllo del percorso fino al contatto (NON ancora pubblicato)
+
+- Dati a 50 giorni, visite ripulite: pagina saldo e stralcio 7 contatti su 15 ingressi, home 14 su 175; costo separazione, prestito e pignoramento 264 ingressi e nessun contatto. Le guide solo informative portano visite, non incarichi.
+- **Tre guide nuove** su problemi che richiedono un avvocato: `guida-mantenimento-non-pagato`, `guida-erede-non-vuole-vendere`, `guida-sovraindebitamento-come-uscirne`. Norme lette su Normattiva il 24/12. DA FAR RILEGGERE all'avvocata.
+- **Modulo contatti**: telefono obbligatorio, email facoltativa (prima il contrario), come nel modulo delle guide.
+- **Pagina Grazie**: numero da chiamare se c'è una scadenza vicina e documenti da preparare.
+- **Courmayeur**: titolo con "Valle d'Aosta" e frase iniziale più chiara.
+- Descrizioni per Google: nessuna più troncata. Nelle materie prima le guide dedicate.
+- Statistiche: escluse anche le prove tecniche e le ricerche nel sito contate come moduli.
+- Collegamenti a Normattiva: 104 su 104 aprono l'articolo giusto.

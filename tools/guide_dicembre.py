@@ -221,3 +221,217 @@ APPROFONDIMENTI = {
     "guida-pignoramento-stipendio-pensione": ["guida-decreto-ingiuntivo-cosa-fare"],
     "guida-costo-separazione-consensuale": ["guida-mantenimento-figli-maggiorenni"],
 }
+
+
+# ---------------------------------------------------------------------------
+# 24/12/2026: tre guide su problemi che non si risolvono da soli. Le guide solo informative (costi, prestito,
+# pignoramento) avevano 264 ingressi e nessun contatto; la pagina saldo e stralcio 7 contatti su 15 ingressi.
+# Norme lette su Normattiva il 24/12/2026.
+_CCII = "urn:nir:stato:decreto.legislativo:2019-01-12;14"
+_CP = "urn:nir:stato:regio.decreto:1930-10-19;1398:1"
+
+GUIDE += [
+    {
+        "slug": "guida-mantenimento-non-pagato",
+        "cat": "Famiglia",
+        "titolo": "Mantenimento non pagato: come recuperare l'assegno",
+        "sommario": "L'altro genitore o l'ex coniuge non versa l'assegno: la messa in mora, il pagamento diretto dal datore di lavoro, il pignoramento e le altre tutele.",
+        "min": 5,
+        "materia": ("attivita-affidamento-minori", "Affidamento dei minori"),
+        "corpo": """
+<p><strong>In sintesi:</strong> se l'assegno è stabilito da un provvedimento del giudice o da un accordo di negoziazione assistita, non serve una nuova causa per accertarlo. Dopo la messa in mora e <strong>almeno 30 giorni</strong> di inadempimento, si può chiedere che lo versi <strong>direttamente il datore di lavoro</strong> o l'ente che paga la pensione. Per gli arretrati si può procedere con il pignoramento. Ogni rata si prescrive in <strong>cinque anni</strong>.</p>
+
+<h2>Prima di tutto: c'è un provvedimento?</h2>
+<p>I provvedimenti sul contributo economico, anche temporanei, sono immediatamente esecutivi. Permettono anche di iscrivere ipoteca sugli immobili di chi non paga. Se i genitori si sono separati di fatto e nessun atto stabilisce la somma, occorre invece chiedere al giudice di fissarla, oppure raggiungere un accordo valido.</p>
+
+<h2>Il pagamento diretto dal datore di lavoro</h2>
+<p>È spesso la strada più efficace quando chi deve pagare ha uno stipendio o una pensione. I passaggi sono questi:</p>
+<ol>
+<li>si mette in mora chi non paga, con una richiesta scritta di cui resti la prova;</li>
+<li>se l'inadempimento dura da almeno 30 giorni, si notifica il provvedimento, o l'accordo di negoziazione assistita, a chi gli versa periodicamente lo stipendio o la pensione;</li>
+<li>si comunica la richiesta anche a chi non ha pagato;</li>
+<li>dal mese successivo alla notifica, il datore di lavoro o l'ente è tenuto a versare l'assegno a chi ne ha diritto.</li>
+</ol>
+<p>Se il datore di lavoro non versa, si può agire direttamente nei suoi confronti.</p>
+
+<h2>Gli arretrati</h2>
+<p>Per le somme già scadute si notifica un atto di precetto e, se il pagamento non arriva, si procede al pignoramento di stipendio, conto corrente o altri beni. Per i crediti alimentari la quota di stipendio pignorabile è autorizzata dal giudice: i limiti sono spiegati nella guida al <a href='/guida-pignoramento-stipendio-pensione'>pignoramento di stipendio e pensione</a>.</p>
+
+<h2>Le altre tutele</h2>
+<ul>
+<li><strong>Garanzie e sequestro</strong>: se c'è il pericolo che chi deve pagare si sottragga all'obbligo, il giudice può imporre una garanzia. Si può chiedere anche il sequestro dei suoi beni o crediti.</li>
+<li><strong>Provvedimenti verso il genitore inadempiente</strong>: in caso di gravi inadempienze, anche economiche, il giudice può ammonirlo, fissare una somma per ogni ulteriore violazione, applicare una sanzione da 75 a 5.000 euro e condannarlo al risarcimento dei danni.</li>
+<li><strong>Tutela penale</strong>: il mancato versamento può costituire reato. Se e quando presentare una querela va valutato con attenzione, perché incide sui rapporti familiari.</li>
+</ul>
+
+<h2>Cosa non fare</h2>
+<ul>
+<li>Non impedire gli incontri con i figli perché l'assegno non arriva: sono due obblighi distinti.</li>
+<li>Non accettare riduzioni a voce: le modifiche vanno formalizzate.</li>
+<li>Non lasciare passare gli anni: le rate più vecchie si prescrivono, se non si interrompe il termine con una richiesta scritta.</li>
+</ul>
+
+<h2>I documenti utili</h2>
+<ul>
+<li>Il provvedimento o l'accordo che stabilisce l'assegno.</li>
+<li>L'elenco delle mensilità non pagate, o pagate solo in parte, e gli estratti conto.</li>
+<li>Le spese straordinarie anticipate, con le ricevute.</li>
+<li>Il nome del datore di lavoro dell'altro genitore, se conosciuto.</li>
+</ul>
+""",
+        "faq": [
+            ("Dopo quanti mesi non pagati si può agire?", "Per il pagamento diretto dal datore di lavoro bastano la messa in mora e almeno 30 giorni di inadempimento. Per il precetto e il pignoramento non è previsto un numero minimo di mesi."),
+            ("Se l'altro genitore non paga, posso non fargli vedere i figli?", "No. Il diritto dei figli a frequentare entrambi i genitori non dipende dal pagamento dell'assegno. Chi ostacola gli incontri può subire a sua volta provvedimenti del giudice."),
+            ("Si possono recuperare gli assegni di anni fa?", "Sì, se non sono prescritti. Ogni rata si prescrive in cinque anni, ma una richiesta scritta di pagamento interrompe il termine, che ricomincia a decorrere."),
+        ],
+        "fonti": [
+            _f("Art. 473-bis.36 c.p.c., garanzie a tutela del credito", _CPC, "473bis.36"),
+            _f("Art. 473-bis.37 c.p.c., pagamento diretto del terzo", _CPC, "473bis.37"),
+            _f("Art. 473-bis.39 c.p.c., inadempienze e violazioni", _CPC, "473bis.39"),
+            _f("Art. 2948 c.c., prescrizione di cinque anni", _CC, "2948"),
+            _f("Art. 570-bis c.p., violazione degli obblighi di assistenza", _CP, "570bis"),
+        ],
+        "cta": ("L'assegno di mantenimento non arriva?", "Con il provvedimento e l'elenco delle mensilità non pagate, lo Studio valuta la strada più rapida: messa in mora, pagamento diretto dal datore di lavoro o pignoramento."),
+    },
+    {
+        "slug": "guida-erede-non-vuole-vendere",
+        "cat": "Successioni",
+        "titolo": "Casa ereditata: cosa fare se un erede non vuole vendere",
+        "sommario": "Un coerede blocca la vendita della casa: accordo, cessione della quota, mediazione e divisione giudiziale. Quando il giudice può disporre la vendita.",
+        "min": 5,
+        "materia": ("attivita-successioni", "Successioni ed eredità"),
+        "corpo": """
+<p><strong>In sintesi:</strong> nessun erede è obbligato a restare comproprietario per sempre. Ciascuno può <strong>sempre chiedere la divisione</strong>, anche se gli altri non sono d'accordo. Per vendere l'intera casa serve il consenso di tutti; se manca, si tenta un accordo in <strong>mediazione</strong> e, in ultima istanza, si chiede la divisione al giudice. Se la casa non si può dividere e nessuno la vuole per sé, viene venduta all'incanto.</p>
+
+<h2>Cosa si può fare senza il consenso degli altri</h2>
+<ul>
+<li><strong>Chiedere la divisione</strong>: è un diritto di ogni coerede. Il testamento può rinviarla solo entro limiti precisi, di regola non oltre cinque anni dalla morte.</li>
+<li><strong>Cedere la propria quota</strong>: è possibile, ma se l'acquirente è un estraneo bisogna prima notificare la proposta agli altri coeredi, indicando il prezzo. Hanno due mesi per esercitare la prelazione. Se la notifica manca, possono riscattare la quota dall'acquirente finché dura la comunione ereditaria.</li>
+</ul>
+<p>Non si può invece vendere l'intera casa, né impegnarsi a venderla per conto di tutti, senza la partecipazione degli altri comproprietari.</p>
+
+<h2>Le soluzioni con un accordo</h2>
+<ul>
+<li>Un erede tiene la casa e versa agli altri il valore delle loro quote.</li>
+<li>La casa si vende e il ricavato si divide in base alle quote.</li>
+<li>Se ci sono più beni, si formano porzioni diverse e si compensa la differenza in denaro.</li>
+<li>Se la casa è abbastanza grande, si ricavano unità separate.</li>
+</ul>
+<p>Una stima di un tecnico scelto insieme aiuta spesso a sbloccare la trattativa, perché il disaccordo riguarda quasi sempre il valore.</p>
+
+<h2>La mediazione è obbligatoria</h2>
+<p>Prima di chiedere la divisione al giudice va tentata la <a href='/attivita-mediazione-civile'>mediazione</a>, obbligatoria per divisioni e successioni. Non è solo un passaggio formale: con l'assistenza degli avvocati si può chiudere la questione senza una causa.</p>
+
+<h2>La divisione davanti al giudice</h2>
+<p>La domanda va proposta nei confronti di tutti gli eredi. Il giudice verifica se la casa può essere divisa comodamente. Se non è possibile, la assegna di preferenza per intero all'erede con la quota maggiore, o a più eredi che la chiedono insieme, con il pagamento della differenza agli altri. Se nessuno la vuole, ne dispone la vendita.</p>
+<p>È la strada più lunga e costosa, e con la vendita all'incanto il prezzo può essere inferiore a quello di mercato. Spesso questa prospettiva convince anche chi si opponeva a trattare.</p>
+
+<h2>Se un erede abita nella casa</h2>
+<p>Ogni comproprietario può usare il bene comune, ma non può impedire agli altri di farne pari uso. Se uno solo occupa la casa ed esclude gli altri, si può valutare la richiesta di un'indennità. È utile mettere per iscritto la richiesta di usare la casa, o di trovare un accordo.</p>
+
+<h2>I documenti utili</h2>
+<ul>
+<li>Il testamento, se c'è, e la dichiarazione di successione.</li>
+<li>Visura e planimetria catastale, atto di provenienza.</li>
+<li>Le spese sostenute per la casa da ciascun erede.</li>
+<li>I messaggi e le proposte già scambiate.</li>
+</ul>
+<p>Per conoscere le quote quando non c'è un testamento si può usare il <a href='/strumento-calcolo-quote-eredita'>calcolo delle quote di eredità</a>.</p>
+""",
+        "faq": [
+            ("Un solo erede può bloccare la vendita della casa?", "Può rifiutarsi di firmare la vendita, ma non può impedire la divisione. Gli altri possono avviare la mediazione e poi chiedere al giudice di dividere il bene o, se non è divisibile, di disporne la vendita."),
+            ("Posso vendere solo la mia quota?", "Sì. Se l'acquirente è un estraneo, però, la proposta con il prezzo va prima notificata agli altri coeredi, che hanno due mesi per esercitare la prelazione."),
+            ("Serve una causa per dividere una casa ereditata?", "No, se tutti sono d'accordo: la divisione si fa con un atto davanti al notaio. In caso di disaccordo bisogna prima tentare la mediazione; la causa è l'ultima possibilità."),
+        ],
+        "fonti": [
+            _f("Art. 713 c.c., facoltà di domandare la divisione", _CC, "713"),
+            _f("Art. 720 c.c., immobili non divisibili", _CC, "720"),
+            _f("Art. 732 c.c., diritto di prelazione", _CC, "732"),
+            _f("Art. 1102 c.c., uso della cosa comune", _CC, "1102"),
+            _f("Art. 784 c.p.c., domanda di divisione", _CPC, "784"),
+            _f("Art. 5 D.Lgs. 28/2010, mediazione obbligatoria", "urn:nir:stato:decreto.legislativo:2010-03-04;28", "5"),
+        ],
+        "cta": ("Un erede blocca la vendita o la divisione?", "Lo Studio esamina quote e documenti, scrive agli altri eredi con una proposta e, se serve, assiste in mediazione prima di pensare a una causa."),
+    },
+    {
+        "slug": "guida-sovraindebitamento-come-uscirne",
+        "cat": "Debiti",
+        "titolo": "Troppi debiti: come funziona il sovraindebitamento",
+        "sommario": "Quando i debiti superano ciò che si può pagare: il piano del consumatore, la liquidazione controllata e l'esdebitazione. Chi può accedere e cosa serve.",
+        "min": 6,
+        "materia": ("attivita-crisi-impresa", "Sovraindebitamento e crisi d'impresa"),
+        "corpo": """
+<p><strong>In sintesi:</strong> chi non riesce più a pagare i propri debiti può rivolgersi al tribunale con una procedura prevista dal Codice della crisi. Il consumatore può proporre un <strong>piano</strong> con pagamento parziale e dilazionato. In alternativa c'è la <strong>liquidazione controllata</strong> dei beni, che dopo tre anni può portare alla liberazione dai debiti rimasti. Chi non ha nulla da offrire può chiedere, una sola volta, l'esdebitazione dell'incapiente. Non è un diritto automatico: il giudice verifica anche il comportamento di chi chiede.</p>
+
+<h2>Chi può accedere</h2>
+<p>Le procedure sono pensate per consumatori, professionisti, piccoli imprenditori, imprenditori agricoli e altri debitori ai quali non si applica la liquidazione giudiziale, cioè il vecchio fallimento. Occorre trovarsi in uno stato di crisi o di insolvenza: una rata in ritardo non basta.</p>
+
+<h2>Le strade possibili</h2>
+<h3>Il piano di ristrutturazione dei debiti del consumatore</h3>
+<p>Il consumatore propone ai creditori tempi e modi di pagamento, anche solo parziale. Il piano può comprendere i prestiti con cessione del quinto. A certe condizioni permette di continuare a pagare il mutuo sull'abitazione principale. Su richiesta, il giudice può sospendere i pignoramenti che mettono a rischio il piano.</p>
+<h3>Il concordato minore</h3>
+<p>È la procedura per professionisti e piccole imprese, soprattutto se l'attività può proseguire.</p>
+<h3>La liquidazione controllata</h3>
+<p>I beni vengono liquidati per pagare i creditori. Restano escluse le cose che la legge dichiara impignorabili e la parte di reddito che il giudice ritiene necessaria al mantenimento della famiglia. La liberazione dai debiti residui può arrivare alla chiusura della procedura o già dopo <strong>tre anni</strong> dall'apertura.</p>
+<h3>L'esdebitazione dell'incapiente</h3>
+<p>Riguarda la persona fisica meritevole che non può offrire nulla ai creditori, nemmeno in prospettiva. Si può ottenere una sola volta. Se nei tre anni successivi arrivano nuove entrate rilevanti, il debito può tornare esigibile nei limiti previsti dalla legge.</p>
+
+<h2>Quando non è possibile</h2>
+<ul>
+<li>Se i debiti sono stati causati con colpa grave, malafede o frode.</li>
+<li>Se si è già ottenuta l'esdebitazione nei cinque anni precedenti, o per due volte.</li>
+</ul>
+<p>Non si cancellano comunque gli obblighi di mantenimento e alimentari, i risarcimenti da fatto illecito e le sanzioni penali e amministrative pecuniarie che non siano accessorie a debiti estinti. Inoltre i creditori possono ancora rivolgersi a garanti e coobbligati.</p>
+
+<h2>Procedura o accordo con i creditori?</h2>
+<p>Se i creditori sono pochi e si dispone di una somma, anche con l'aiuto dei familiari, un <a href='/guida-saldo-e-stralcio-banche-finanziarie'>saldo e stralcio</a> può essere più semplice e veloce. Quando i debiti sono molti, o ci sono già pignoramenti, una procedura che li comprenda tutti può essere preferibile. La scelta dipende da redditi, beni e origine dei debiti.</p>
+
+<h2>Come si comincia</h2>
+<p>La procedura coinvolge un Organismo di composizione della crisi (OCC), che esamina la situazione e prepara la relazione per il giudice. Conviene raccogliere:</p>
+<ul>
+<li>l'elenco dei creditori e degli importi, con contratti e solleciti;</li>
+<li>le dichiarazioni dei redditi degli ultimi tre anni e le buste paga;</li>
+<li>l'elenco di case, auto, conti e altri beni;</li>
+<li>gli atti importanti degli ultimi cinque anni, come vendite e donazioni;</li>
+<li>le spese necessarie della famiglia;</li>
+<li>gli atti di precetto, i pignoramenti e le cartelle ricevuti.</li>
+</ul>
+
+<h2>Errori da evitare</h2>
+<ul>
+<li>Chiedere nuovi prestiti per pagare i vecchi.</li>
+<li>Vendere o donare beni prima di avere un parere: può pregiudicare la procedura.</li>
+<li>Pagare chi promette la cancellazione certa dei debiti: nessuno può garantirla prima della decisione del giudice.</li>
+</ul>
+""",
+        "faq": [
+            ("Con il sovraindebitamento si perde la casa?", "Dipende dalla procedura. Il piano del consumatore può prevedere, a certe condizioni, di continuare a pagare il mutuo sull'abitazione principale. Nella liquidazione controllata, invece, gli immobili di regola rientrano tra i beni da liquidare."),
+            ("Si possono includere i debiti con il Fisco?", "La procedura riguarda l'insieme dei debiti, compresi di regola quelli fiscali. Alcune sanzioni possono restare dovute. Cartelle e avvisi vanno esaminati uno per uno."),
+            ("I pignoramenti in corso si fermano?", "Non automaticamente con la sola richiesta di informazioni. Nel piano del consumatore il giudice, su istanza del debitore, può sospendere le esecuzioni che mettono a rischio il piano."),
+        ],
+        "fonti": [
+            _f("Art. 2 Codice della crisi, definizione di sovraindebitamento", _CCII, "2"),
+            _f("Art. 67 Codice della crisi, ristrutturazione dei debiti del consumatore", _CCII, "67"),
+            _f("Art. 69 Codice della crisi, condizioni ostative", _CCII, "69"),
+            _f("Art. 70 Codice della crisi, omologazione e sospensione delle esecuzioni", _CCII, "70"),
+            _f("Art. 74 Codice della crisi, concordato minore", _CCII, "74"),
+            _f("Art. 268 Codice della crisi, liquidazione controllata", _CCII, "268"),
+            _f("Art. 278 Codice della crisi, esdebitazione", _CCII, "278"),
+            _f("Art. 282 Codice della crisi, esdebitazione dopo tre anni", _CCII, "282"),
+            _f("Art. 283 Codice della crisi, debitore incapiente", _CCII, "283"),
+        ],
+        "cta": ("I debiti superano ciò che riesce a pagare?", "Con l'elenco dei creditori e i documenti sui redditi si valuta se tentare un accordo o una procedura di sovraindebitamento, e con quali prospettive."),
+    },
+]
+
+for _da, _a in {
+    "guida-assegno-mantenimento-figli": "guida-mantenimento-non-pagato",
+    "guida-divorzio-tempi": "guida-mantenimento-non-pagato",
+    "guida-affidamento-figli-condiviso-esclusivo": "guida-mantenimento-non-pagato",
+    "guida-testamento-olografo": "guida-erede-non-vuole-vendere",
+    "guida-eredita-con-debiti": "guida-erede-non-vuole-vendere",
+    "guida-successioni-autoliquidazione-imposta": "guida-erede-non-vuole-vendere",
+    "guida-pignoramento-stipendio-pensione": "guida-sovraindebitamento-come-uscirne",
+    "guida-saldo-e-stralcio-banche-finanziarie": "guida-sovraindebitamento-come-uscirne",
+}.items():
+    APPROFONDIMENTI.setdefault(_da, []).insert(0, _a)

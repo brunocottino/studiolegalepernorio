@@ -80,7 +80,9 @@ export function zona(geo) {
 // Il 24/12/2026 quello di Meta (meta-externalads) ha aperto quasi tutte le pagine: 110 falsi ingressi.
 const AUTOMATICI = /(?<!cu)bot\b|crawler|spider|externalads|externalagent|externalfetcher|facebookexternalhit|headless|lighthouse|google-agent|googleother/i;
 const FALSI_DAL = "2026-12-23T23:21:00Z", FALSI_AL = "2026-12-24T02:42:00Z";
-export const falso = (ev) => ev.e === "ingresso" && ev.z === "Estero" && ev.f === "Diretto o app"
+export const falso = (ev) => ev.p === "/__verifica-tecnica"  // prove tecniche nostre
+  || (ev.e === "modulo" && (ev.p === "/cerca" || ev.p === "/guide"))  // ricerche nel sito contate per errore fino al 23/12
+  || ev.e === "ingresso" && ev.z === "Estero" && ev.f === "Diretto o app"
   && Date.parse(ev.t) >= Date.parse(FALSI_DAL) && Date.parse(ev.t) <= Date.parse(FALSI_AL);
 
 async function registra(req, context) {

@@ -17,14 +17,14 @@ VICINI = []  # si riceve a Courmayeur: nessun comune vicino indicato (richiesta 
 WA_MSG = "Buongiorno Avvocato, vorrei fissare un appuntamento a Courmayeur."
 INDICAZIONI = "https://www.google.com/maps/search/?api=1&query=Via+Roma%2C+11013+Courmayeur+AO"
 
-TITLE = "Avvocato a Courmayeur · Studio Legale, Avv. Daniela Pernorio"
+TITLE = "Avvocato a Courmayeur, Valle d'Aosta · Avv. Daniela Pernorio"
 DESCRIPTION = ("Avvocato civilista a Courmayeur, in Via Roma, previo appuntamento: affitti brevi, seconde case, condominio, "
                "eredità, sinistri sulle piste. Tribunale di Aosta.")
 WIKI = "https://it.wikipedia.org/wiki/Courmayeur"
 LABEL = "Dove riceviamo · Courmayeur"
 H1 = "Avvocato a Courmayeur"
 LEAD = ("L'Avv. Daniela Pernorio riceve a Courmayeur, in centro, in Via Roma, previo appuntamento telefonico, "
-        "residenti e non residenti che necessitino di assistenza in materia civile.")
+        "chi vive, lavora o possiede una casa in Valle d'Aosta e necessita di assistenza in materia civile.")
 
 TEMI = [
     ("attivita-locazioni-comodato", "Affitti e affitti brevi", "contratti, affitti turistici, cauzioni, canoni non pagati"),
