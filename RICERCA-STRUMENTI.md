@@ -249,7 +249,7 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - Statistiche: escluse anche le prove tecniche e le ricerche nel sito contate come moduli.
 - Collegamenti a Normattiva: 104 su 104 aprono l'articolo giusto.
 
-## 30 dicembre 2026: valori 2027 e guide più lette (NON ancora pubblicato)
+## 30 dicembre 2026: valori 2027 e guide più lette (pubblicato, deploy 6b353eadaa4d7a8fddfdd415)
 
 - Dati: 1.146 ingressi e circa 50 contatti dal 1° novembre. Home 221 ingressi, 15 contatti; saldo e stralcio 19/5; guida prestito 124/0; pignoramento 68/0. Fascia 22-50 km: 125 ingressi, 12 contatti.
 - **Assegno sociale 2027**: 563,72 € (circolare INPS 134 del 30/12/2026, allegato 2). Il calcolo usa il valore dell'anno in corso.
