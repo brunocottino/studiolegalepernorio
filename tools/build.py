@@ -1272,9 +1272,24 @@ CSS_EXTRA += """
 .article .scrivi form{margin-top:14px}
 .article .scrivi .cf textarea{min-height:110px}
 .article .scrivi .cf .consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;font-weight:400}
-.article .scrivi .cf .consent input{width:auto;margin-top:3px}
+.article .scrivi .cf .consent input{width:20px;height:20px;margin-top:1px}
+.scrivi,#scrivi,#cf,#calcolo,#interessi{scroll-margin-top:96px}
+@media (max-width:640px){.btn{white-space:normal;max-width:100%;padding-top:7px;padding-bottom:7px;line-height:1.25}}
+.article p,.article li,.panel p,.panel li,main p{overflow-wrap:anywhere}
+@media (max-width:900px){footer ul{gap:0}footer li a{display:inline-block;padding:5px 0}.fzones a{display:inline-block;padding:5px 2px}}
 .article .scrivi .hp{display:none}
 """
+
+
+def accessibile(s):
+    """Nome del logo uguale al testo visibile, titoli del piè di pagina fuori dalla gerarchia, caroselli usabili da tastiera."""
+    s = re.sub(r'aria-label=(["\'])Studio Legale Pernorio, home', r'aria-label=\1Pernorio Studio Legale, home', s)
+    i = s.rfind("<footer")
+    if i > 0:
+        s = s[:i] + re.sub(r"<h4>(.*?)</h4>", r"<p class='fh'>\1</p>", s[i:], flags=re.S)
+    s = s.replace('<div class="rscroll rv"', '<div class="rscroll rv" tabindex="0" role="region" aria-label="Recensioni"')
+    s = re.sub(r'(id="(?:famiglia|casa|crediti|debiti|contratti|accordi)[^"]*">)<h3>(.*?)</h3>', r'\1<h2 class="h3">\2</h2>', s)
+    return s.replace('<div class="gscroll rv"', '<div class="gscroll rv" tabindex="0" role="region" aria-label="Fotografie dello Studio"')
 
 
 def build_css():
@@ -1768,6 +1783,7 @@ def main():
         s = alleggerisci(s, slug)
         if slug.startswith("attivita-"):
             s = re.sub(r"(['\"])/contatti#scrivi", r"\1/contatti?tema=" + slug[len("attivita-"):] + "#scrivi", s)
+        s = accessibile(s)
         s = date_vere(s, slug)
         tutte[slug] = s
         with open(os.path.join(DIST, slug + ".html"), "w", encoding="utf-8") as fh:

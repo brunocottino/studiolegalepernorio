@@ -258,3 +258,4 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - **Contributo unificato**: art. 13 D.P.R. 115/2002 letto nel testo vigente al 2/1/2027, 43 e 98 € confermati. Titolo della guida portato al 2027.
 - Modello di richiesta scritta nella guida prestito, DA FAR RILEGGERE all'avvocata.
 - "In sintesi" in sfratto, saldo e stralcio, usucapione, autovelox, amministrazione di sostegno.
+- Controllo di tutte le pagine a 320, 390 e 1280 px con axe: 14 pagine dei comuni e privacy uscivano dallo schermo sul telefono (pulsante "Indicazioni da…" su una riga sola, indirizzi lunghi). Corretti anche contrasto e spaziatura del piè di pagina, casella privacy, caroselli da tastiera, ordine dei titoli; tolta l'animazione sul titolo e sul testo iniziale.
