@@ -39,6 +39,7 @@ FO.FONTI.update(CM.FONTI)
 
 # Guide di dicembre 2026 (dalle statistiche): fonti, riquadro "Il suo caso" e collegamenti dalle guide più lette
 import guide_dicembre as GD  # noqa: E402
+import interessi as IL  # noqa: E402
 FO.ATTI.setdefault("urn:nir:stato:decreto.legislativo:2019-01-12;14", "D.Lgs. 12 gennaio 2019, n. 14 (Codice della crisi)")
 FO.ATTI.setdefault("urn:nir:stato:regio.decreto:1930-10-19;1398:1", "Codice penale (R.D. 19 ottobre 1930, n. 1398)")
 FO.ATTI.setdefault("urn:nir:stato:legge:1969-10-07;742", "Legge 7 ottobre 1969, n. 742")
@@ -623,7 +624,7 @@ def pagine_strumenti():
         '</form><div id="is-out" aria-live="polite"></div></div>'
         '<article class="card panel article rv">'
         "<h2>Franchigie e aliquote</h2>"
-        "<p>L'imposta si calcola <strong>per ciascun erede</strong>, sul valore della quota ricevuta che supera la franchigia (art. 7 del D.Lgs. 346/1990):</p>"
+        "<p>L'imposta si calcola <strong>per ciascun erede</strong>, sul valore della quota ricevuta che supera la franchigia (art. 93 del D.Lgs. 123/2025 dal 1° gennaio 2027, prima art. 7 del D.Lgs. 346/1990, con gli stessi importi):</p>"
         "<ul><li><strong>Coniuge, unito civilmente e parenti in linea retta</strong> (figli, genitori, nipoti in linea retta): 4% oltre 1.000.000 € a testa.</li>"
         "<li><strong>Fratelli e sorelle</strong>: 6% oltre 100.000 € a testa.</li>"
         "<li><strong>Altri parenti fino al quarto grado e affini</strong>: 6% senza franchigia.</li>"
@@ -633,7 +634,7 @@ def pagine_strumenti():
         "<p>Se nell'eredità ci sono immobili si pagano anche l'<strong>imposta ipotecaria</strong> (2%) e quella <strong>catastale</strong> (1%) sul valore catastale, con un minimo di 200 € ciascuna, una sola volta per immobile. Con l'agevolazione <strong>prima casa</strong>, se almeno un erede ne ha i requisiti, sono fisse: 200 € ciascuna. Per questo, anche quando l'imposta di successione è zero, con una casa nell'eredità qualcosa si paga quasi sempre.</p>"
         "<h2>Cosa il calcolo non considera</h2>"
         "<p>Debiti e spese deducibili, donazioni fatte in vita (che si sommano alla quota ai fini della franchigia), beni esenti come i titoli di Stato, imposta di bollo, tributi speciali e tassa ipotecaria. Dal 2025 l'imposta si autoliquida: lo spiega la <a href='/guida-successioni-autoliquidazione-imposta'>guida sulla dichiarazione di successione</a>. Per sapere chi eredita, c'è il <a href='/strumento-calcolo-quote-eredita'>calcolo delle quote</a>.</p>"
-        f'<p class="note-s">Strumento a scopo informativo, aggiornato a {C.AGGIORNATO}. Fonte: <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1990-10-31;346" target="_blank" rel="noopener">D.Lgs. 346/1990 su Normattiva</a>.</p></article>'
+        f'<p class="note-s">Strumento a scopo informativo, aggiornato a {C.AGGIORNATO}. Fonte: <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-08-01;123" target="_blank" rel="noopener">D.Lgs. 123/2025 su Normattiva</a>.</p></article>'
     )
     out[t["slug"]] = pagina(t["slug"], t["title"], t["description"], crumbs_base + [(t["titolo_breve"], None)],
                             "Strumento gratuito · Successioni", "Calcolo dell'imposta di successione", t["lead"],
@@ -665,7 +666,7 @@ def pagine_guide():
     out = {}
     for i, g in enumerate(G.GUIDE):
         url = clean_url(g["slug"])
-        corpo = g["corpo"].replace("__CALCOLO__", PI.HTML) + f'<p class="note-s">A cura dello Studio Legale Pernorio, Avv. Daniela Pernorio, Vigevano. Aggiornato a {'dicembre 2026' if g['slug'] in GD_SLUG else C.AGGIORNATO}. Informazioni generali: non sostituiscono un parere sul caso concreto.</p>'
+        corpo = g["corpo"].replace("__CALCOLO__", PI.HTML).replace("__INT_PRESTITO__", IL.PRESTITO).replace("__LETTERA__", IL.LETTERA).replace("__INT_DEPOSITO__", IL.DEPOSITO) + f'<p class="note-s">A cura dello Studio Legale Pernorio, Avv. Daniela Pernorio, Vigevano. Aggiornato a {'dicembre 2026' if g['slug'] in GD_SLUG else C.AGGIORNATO}. Informazioni generali: non sostituiscono un parere sul caso concreto.</p>'
         body = '<article class="card panel article rv">' + corpo + "</article>" + faq_html(g["faq"])
         altre = [x for x in G.GUIDE if x["slug"] != g["slug"] and x["cat"] == g["cat"]]
         chips = "".join(f"<a class='chip' href='/{x['slug']}'>{esc(x['titolo'])}</a>" for x in altre[:5])
@@ -688,7 +689,7 @@ def pagine_guide():
             title = g["titolo"] + " · Studio Pernorio"
         out[g["slug"]] = pagina(g["slug"], title, g["sommario"], crumbs, f"Guida · {g['cat']} · {g['min']} min di lettura",
                                 g["titolo"], g["sommario"], body, aside_std(g["materia"], extra=extra), extra_ld=[faq_ld(g["faq"]), art],
-                                script=PI.JS if "__CALCOLO__" in g["corpo"] else "")
+                                script=PI.JS if "__CALCOLO__" in g["corpo"] else IL.JS if "__INT_" in g["corpo"] else "")
     return out
 
 

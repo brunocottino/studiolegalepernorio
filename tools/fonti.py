@@ -37,6 +37,8 @@ ATTI = {  # URN dell'atto -> nome per esteso (per i dati strutturati)
     "urn:nir:stato:decreto.legislativo:2015-03-04;23": "D.Lgs. 4 marzo 2015, n. 23 (tutele crescenti)",
     "urn:nir:stato:decreto.legislativo:2005-09-07;209": "D.Lgs. 7 settembre 2005, n. 209 (Codice delle assicurazioni private)",
     "urn:nir:stato:decreto.legislativo:2010-03-04;28": "D.Lgs. 4 marzo 2010, n. 28 (mediazione civile)",
+    "urn:nir:stato:decreto.legislativo:2025-03-24;33": "D.Lgs. 24 marzo 2025, n. 33 (Testo unico versamenti e riscossione)",
+    "urn:nir:stato:decreto.legislativo:2025-08-01;123": "D.Lgs. 1° agosto 2025, n. 123 (Testo unico imposta di registro e altri tributi indiretti)",
     "urn:nir:stato:decreto.legislativo:1990-10-31;346": "D.Lgs. 31 ottobre 1990, n. 346 (Testo unico imposta di successione)",
     "urn:nir:stato:decreto.legislativo:2012-09-07;155": "D.Lgs. 7 settembre 2012, n. 155 (geografia giudiziaria)",
 }
@@ -95,6 +97,7 @@ FONTI = {
     "guida-deposito-cauzionale-affitto": [
         f("Art. 11 Legge 392/1978, deposito cauzionale", L392, "11"),
         f("Art. 1590 c.c., restituzione della cosa locata", CC, "1590"),
+        f("Art. 1284 c.c., saggio degli interessi", CC, "1284"),
     ],
     "guida-diritti-inquilino": [
         f("Art. 1575 c.c., obblighi del locatore", CC, "1575"),
@@ -115,6 +118,9 @@ FONTI = {
     "guida-prestito-tra-privati": [
         f("Art. 1813 c.c., mutuo", CC, "1813"),
         f("Art. 1815 c.c., interessi", CC, "1815"),
+        f("Art. 1284 c.c., saggio degli interessi", CC, "1284"),
+        f("Art. 1219 c.c., costituzione in mora", CC, "1219"),
+        f("Art. 1817 c.c., termine per la restituzione fissato dal giudice", CC, "1817"),
         f("Art. 2946 c.c., prescrizione ordinaria", CC, "2946"),
     ],
     "guida-impugnare-delibera-condominiale": [
@@ -125,7 +131,7 @@ FONTI = {
     "guida-pignoramento-stipendio-pensione": [
         f("Art. 545 c.p.c., crediti impignorabili", CPC, "545"),
         f("Art. 543 c.p.c., pignoramento presso terzi", CPC, "543"),
-        f("Art. 72-ter D.P.R. 602/1973, limiti per la Riscossione", DPR602, "72ter!vig=2026-12-23"),
+        f("Art. 171 D.Lgs. 33/2025, limiti per la Riscossione dal 1° gennaio 2027 (prima art. 72-ter D.P.R. 602/1973)", "urn:nir:stato:decreto.legislativo:2025-03-24;33"),
     ],
     "guida-domiciliazioni-tribunale-pavia": [
         f("D.Lgs. 155/2012, soppressione del Tribunale di Vigevano", "urn:nir:stato:decreto.legislativo:2012-09-07;155"),
@@ -159,7 +165,8 @@ FONTI = {
         f("Art. 5 Legge 392/1978, inadempimento del conduttore", L392, "5"),
     ],
     "guida-successioni-autoliquidazione-imposta": [
-        f("D.Lgs. 346/1990, Testo unico dell'imposta di successione", "urn:nir:stato:decreto.legislativo:1990-10-31;346"),
+        f("Artt. 93 e seguenti D.Lgs. 123/2025, imposta di successione dal 1° gennaio 2027", "urn:nir:stato:decreto.legislativo:2025-08-01;123"),
+        f("D.Lgs. 346/1990, imposta di successione fino al 31 dicembre 2026", "urn:nir:stato:decreto.legislativo:1990-10-31;346"),
         f("Artt. 565 e seguenti c.c., successione legittima", CC, "565"),
     ],
     "guida-usucapione-quando-si-diventa-proprietari": [

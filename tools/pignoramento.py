@@ -4,11 +4,11 @@
 Regole: art. 545 c.p.c. (commi 3-9) e art. 72-ter D.P.R. 602/1973, letti su Normattiva il 23/12/2026.
 Ogni gennaio: aggiungere qui il nuovo assegno sociale dopo la circolare INPS. Finché manca,
 lo strumento dichiara da solo che i valori sono dell'anno precedente.
-Dal 1/1/2027 l'art. 72-ter è destinato a passare nell'art. 171 D.Lgs. 33/2025: controllare e aggiornare la fonte.
+Dal 1/1/2027 l'art. 72-ter è abrogato e sostituito, con gli stessi limiti, dall'art. 171 D.Lgs. 33/2025 (letto il 30/12/2026).
 """
 import json
 
-ASSEGNO_SOCIALE = {2026: 546.24}  # importo mensile, INPS
+ASSEGNO_SOCIALE = {2026: 546.24, 2027: 563.72}  # importo mensile, INPS (2027: circolare 134 del 30/12/2026)
 ANNO = max(ASSEGNO_SOCIALE)
 AS = ASSEGNO_SOCIALE[ANNO]
 
@@ -33,7 +33,7 @@ HTML = f"""
 <p>Il risultato è il limite massimo previsto dalla legge, non la somma che verrà effettivamente trattenuta. Il calcolo non considera più pignoramenti insieme, cessioni del quinto e deleghe in corso, assegni di mantenimento, TFR, tredicesima e arretrati, prestazioni impignorabili per legge e regole particolari. La verifica va fatta sull'atto ricevuto. I dati inseriti restano sul dispositivo.</p>
 
 <h2>Soglie ed esempi con i valori {ANNO}</h2>
-<p>Le soglie dipendono dall'assegno sociale, che nel {ANNO} è di {eur(AS)} al mese e viene aggiornato ogni anno dall'INPS.</p>
+<p>Le soglie dipendono dall'assegno sociale, che dal 1° gennaio {ANNO} è di {eur(AS)} al mese (nel {ANNO - 1} era di {eur(ASSEGNO_SOCIALE[ANNO - 1])}) e viene aggiornato ogni anno dall'INPS.</p>
 <table class="qt"><thead><tr><th>Caso, creditore ordinario</th><th>Quota massima</th></tr></thead><tbody>
 <tr><td>Stipendio netto di 1.500 €</td><td>{eur(1500 / 5)} al mese</td></tr>
 <tr><td>Stipendio netto di 2.000 €</td><td>{eur(2000 / 5)} al mese</td></tr>
@@ -50,6 +50,7 @@ JS = """
 var f=document.getElementById('pg');if(!f)return;
 var V=""" + json.dumps({str(k): v for k, v in ASSEGNO_SOCIALE.items()}) + r""";
 var oggi=new Date().getFullYear(),anno=V[oggi]?oggi:Math.max.apply(null,Object.keys(V).map(Number)),A=V[anno];
+var R=oggi<2027?'Art. 72-ter D.P.R. 602/1973':'Art. 171 D.Lgs. 33/2025 (già art. 72-ter D.P.R. 602/1973)';
 var o=document.getElementById('pg-out'),opz=document.getElementById('pg-o'),lab=document.getElementById('pg-l');
 function num(v){v=String(v||'').replace(/[\s€]/g,'');if(!v)return null;
  if(v.indexOf(',')>-1)v=v.replace(/\./g,'').replace(',','.');
@@ -62,14 +63,14 @@ function run(){
  opz.hidden=!conto;lab.textContent=conto?'Saldo del conto (€)':'Importo netto al mese (€)';
  if(chi==='alimenti'){o.innerHTML='<p>Per i crediti alimentari non c\'è una quota fissa: la misura è autorizzata dal giudice (art. 545, terzo comma, c.p.c.).</p>';return}
  if(conto&&!f.lavoro.checked){o.innerHTML='<p>La protezione del triplo dell\'assegno sociale vale solo per stipendi e pensioni accreditati sul conto. Per somme di altra provenienza non si applica.</p>';return}
- if(conto&&chi==='ader'){o.innerHTML='<p>Per l\'Agenzia delle Entrate Riscossione valgono regole proprie: gli obblighi della banca non si estendono all\'ultimo stipendio accreditato (art. 72-ter, comma 2-bis, D.P.R. 602/1973). L\'importo va verificato sull\'atto.</p>';return}
+ if(conto&&chi==='ader'){o.innerHTML='<p>Per l\'Agenzia delle Entrate Riscossione valgono regole proprie: gli obblighi della banca non si estendono all\'ultimo stipendio accreditato ('+(oggi<2027?'art. 72-ter, comma 2-bis, D.P.R. 602/1973':'art. 171, comma 3, D.Lgs. 33/2025')+'). L\'importo va verificato sull\'atto.</p>';return}
  var n=num(f.importo.value);
  if(n===null){o.innerHTML='';return}
  if(isNaN(n)){o.innerHTML='<p>Inserisca un importo in cifre, per esempio 1.500 oppure 1.500,50.</p>';return}
  var q,come,norma;
  if(cosa==='stipendio'){
-  if(chi==='ader'&&n<=5000){var d=n<=2500?10:7;q=n/d;come=d===10?'Un decimo del netto (fino a 2.500 €)':'Un settimo del netto (oltre 2.500 e fino a 5.000 €)';norma='Art. 72-ter D.P.R. 602/1973'}
-  else{q=n/5;come='Un quinto del netto';norma=chi==='ader'?'Art. 72-ter D.P.R. 602/1973 e art. 545, quarto comma, c.p.c.':'Art. 545, quarto comma, c.p.c.'}
+  if(chi==='ader'&&n<=5000){var d=n<=2500?10:7;q=n/d;come=d===10?'Un decimo del netto (fino a 2.500 €)':'Un settimo del netto (oltre 2.500 e fino a 5.000 €)';norma=R}
+  else{q=n/5;come='Un quinto del netto';norma=chi==='ader'?R+' e art. 545, quarto comma, c.p.c.':'Art. 545, quarto comma, c.p.c.'}
  }else if(cosa==='pensione'){var p=Math.max(1000,2*A);q=Math.max(0,n-p)/5;come='Un quinto della parte oltre '+eur(p)+(chi==='ader'?'. Per la Riscossione la quota può essere inferiore: va verificata':'');norma='Art. 545, settimo comma, c.p.c.'}
  else{q=Math.max(0,n-3*A);come='La parte del saldo oltre '+eur(3*A);norma='Art. 545, ottavo comma, c.p.c.'}
  q=Math.round(q*100+1e-7)/100;

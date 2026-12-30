@@ -10,7 +10,7 @@ GUIDE = [
     {
         "slug": "guida-costo-separazione-consensuale",
         "cat": "Famiglia",
-        "titolo": "Quanto costa una separazione consensuale nel 2026",
+        "titolo": "Quanto costa una separazione consensuale nel 2027",
         "sommario": "Le voci di costo di una separazione consensuale in tribunale, con negoziazione assistita o in Comune: contributo unificato e compenso degli avvocati.",
         "min": 5,
         "materia": ("attivita-separazione-divorzio", "Separazione e divorzio"),
@@ -33,7 +33,7 @@ GUIDE = [
 <tr><td>Separazione giudiziale</td><td>98 €</td></tr>
 <tr><td>Negoziazione assistita</td><td>Non dovuto</td></tr>
 </tbody></table>
-<p>Gli importi in tribunale sono quelli della <a href="https://tribunale-pavia.giustizia.it/resources/cms/documents/Tabella_contributi_unificati_procedimenti_in_materia_di_famiglia_1.pdf" target="_blank" rel="noopener">tabella del Tribunale di Pavia</a>, che segue la circolare ministeriale del 19 dicembre 2024. Vanno confermati al momento del deposito.</p>
+<p>Gli importi in tribunale sono quelli della <a href="https://tribunale-pavia.giustizia.it/resources/cms/documents/Tabella_contributi_unificati_procedimenti_in_materia_di_famiglia_1.pdf" target="_blank" rel="noopener">tabella del Tribunale di Pavia</a>, che segue la circolare ministeriale del 19 dicembre 2024. Corrispondono all'art. 13 del D.P.R. 115/2002 nel testo in vigore dal 1° gennaio 2027. Vanno confermati al momento del deposito.</p>
 
 <h2>Da cosa dipende il compenso dell'avvocato</h2>
 <ul>
@@ -317,6 +317,7 @@ GUIDE = [
 <li>Gli <strong>interessi legali</strong> vanno corrisposti all'inquilino alla fine di ogni anno.</li>
 <li>Una clausola che dice che il deposito non produce interessi è nulla.</li>
 </ul>
+__INT_DEPOSITO__
 
 <h2>Cosa può trattenere il proprietario</h2>
 <p>Il deposito garantisce gli obblighi dell'inquilino. Il proprietario può trattenere somme per:</p>
@@ -493,6 +494,8 @@ GUIDE = [
 <li><strong>Pignoramento</strong>: se il debitore non paga, su stipendio, conto o beni.</li>
 </ol>
 
+__LETTERA__
+__INT_PRESTITO__
 <h2>Contanti</h2>
 <p>I trasferimenti in contanti tra privati sono soggetti al limite di legge, oggi di 5.000 euro. Un prestito in contanti è anche più difficile da dimostrare: chi presta somme importanti dovrebbe sempre usare il bonifico e mettere per iscritto le condizioni di restituzione.</p>
 
@@ -502,7 +505,7 @@ GUIDE = [
         "faq": [
             ("Ho solo i messaggi WhatsApp: bastano?", "Possono essere una prova utile, soprattutto se il debitore riconosce il debito. La loro efficacia va valutata insieme agli altri elementi."),
             ("Dopo quanto tempo non posso più chiedere i soldi?", "Il credito si prescrive in dieci anni; ogni richiesta scritta di pagamento interrompe la prescrizione."),
-            ("Posso chiedere gli interessi?", "Gli interessi legali decorrono almeno dalla messa in mora. Interessi più alti devono essere pattuiti per iscritto."),
+            ("Posso chiedere gli interessi?", "Sì. Gli interessi legali decorrono almeno dalla messa in mora: il tasso è dell'1,60% nel 2026 e del 3,40% dal 1° gennaio 2027. Interessi più alti devono essere pattuiti per iscritto."),
         ],
     },
     # 13 ------------------------------------------------------------------

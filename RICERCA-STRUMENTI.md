@@ -248,3 +248,13 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - Descrizioni per Google: nessuna più troncata. Nelle materie prima le guide dedicate.
 - Statistiche: escluse anche le prove tecniche e le ricerche nel sito contate come moduli.
 - Collegamenti a Normattiva: 104 su 104 aprono l'articolo giusto.
+
+## 30 dicembre 2026: valori 2027 e guide più lette (NON ancora pubblicato)
+
+- Dati: 1.146 ingressi e circa 50 contatti dal 1° novembre. Home 221 ingressi, 15 contatti; saldo e stralcio 19/5; guida prestito 124/0; pignoramento 68/0. Fascia 22-50 km: 125 ingressi, 12 contatti.
+- **Assegno sociale 2027**: 563,72 € (circolare INPS 134 del 30/12/2026, allegato 2). Il calcolo usa il valore dell'anno in corso.
+- **Tasso legale 2027**: 3,40% (D.M. 14/12/2026, G.U. 291 del 15/12/2026). Nuovo `tools/interessi.py`: calcolo nelle guide prestito e deposito. OGNI DICEMBRE aggiungere il tasso nuovo in `TASSI` e aggiornare i testi.
+- **Testi unici dal 1/1/2027**: art. 72-ter D.P.R. 602/1973 → art. 171 D.Lgs. 33/2025; D.Lgs. 346/1990 → artt. 93 e seguenti D.Lgs. 123/2025. Limiti e aliquote identici, letti su Normattiva.
+- **Contributo unificato**: art. 13 D.P.R. 115/2002 letto nel testo vigente al 2/1/2027, 43 e 98 € confermati. Titolo della guida portato al 2027.
+- Modello di richiesta scritta nella guida prestito, DA FAR RILEGGERE all'avvocata.
+- "In sintesi" in sfratto, saldo e stralcio, usucapione, autovelox, amministrazione di sostegno.

@@ -339,7 +339,7 @@ CALC_IMPOSTA_JS = r"""function impostaSuccessione(a){
  if(im>0){if(a.primaCasa){ipo=200;cat=200}else{ipo=Math.max(200,Math.round(im*0.02));cat=Math.max(200,Math.round(im*0.01))}}
  return{erede:r.n,quota_euro:q,franchigia_euro:fr,base_imponibile_euro:base,aliquota_percento:r.al*100,imposta_successione_euro:imp,
   imposte_ipotecaria_catastale:im>0?{ipotecaria_euro:ipo,catastale_euro:cat,nota:a.primaCasa?'Agevolazione prima casa: imposte fisse di 200 euro ciascuna.':'2% e 1% del valore catastale, minimo 200 euro ciascuna. Si pagano una volta per immobile, non per ogni erede.'}:null,
-  nota:'Calcolo indicativo (D.Lgs. 346/1990). Non considera passività deducibili, donazioni precedenti, beni esenti (es. titoli di Stato), bollo, tributi speciali e tassa ipotecaria.'}}"""
+  nota:'Calcolo indicativo (D.Lgs. 123/2025, prima D.Lgs. 346/1990). Non considera passività deducibili, donazioni precedenti, beni esenti (es. titoli di Stato), bollo, tributi speciali e tassa ipotecaria.'}}"""
 
 
 IMPOSTA_TOOL_JS = r"""{name:'calcola-imposta-successione',

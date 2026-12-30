@@ -240,8 +240,8 @@
   "pub": "2026-12-09"
  },
  "guida-amministrazione-di-sostegno": {
-  "hash": "81bdc2dcd86c8193",
-  "mod": "2026-11-06",
+  "hash": "27b575213ed6130b",
+  "mod": "2026-12-30",
   "pub": "2026-10-28"
  },
  "guida-assegno-mantenimento-figli": {
@@ -260,8 +260,8 @@
   "pub": "2026-12-23"
  },
  "guida-costo-separazione-consensuale": {
-  "hash": "ed06908651d39d58",
-  "mod": "2026-12-23",
+  "hash": "4a05cc4d9983828f",
+  "mod": "2026-12-30",
   "pub": "2026-11-02"
  },
  "guida-decreto-ingiuntivo-cosa-fare": {
@@ -270,8 +270,8 @@
   "pub": "2026-12-23"
  },
  "guida-deposito-cauzionale-affitto": {
-  "hash": "f7b95aa108f8cd7d",
-  "mod": "2026-11-02",
+  "hash": "38863b7e77ec76b1",
+  "mod": "2026-12-30",
   "pub": "2026-11-02"
  },
  "guida-diritti-inquilino": {
@@ -340,8 +340,8 @@
   "pub": "2026-12-24"
  },
  "guida-multa-autovelox-2026": {
-  "hash": "48f6f29a76e6ca8a",
-  "mod": "2026-11-02",
+  "hash": "2ac6c2c310ebe94c",
+  "mod": "2026-12-30",
   "pub": "2026-10-28"
  },
  "guida-negoziazione-assistita-o-mediazione": {
@@ -350,18 +350,18 @@
   "pub": "2026-10-28"
  },
  "guida-pignoramento-stipendio-pensione": {
-  "hash": "a6116ac6a3c951a8",
-  "mod": "2026-12-23",
+  "hash": "08493107d296e319",
+  "mod": "2026-12-30",
   "pub": "2026-11-02"
  },
  "guida-prestito-tra-privati": {
-  "hash": "1f198be6bea10a7f",
-  "mod": "2026-12-23",
+  "hash": "c5fa338f70e79969",
+  "mod": "2026-12-30",
   "pub": "2026-11-02"
  },
  "guida-saldo-e-stralcio-banche-finanziarie": {
-  "hash": "0012d412be84f7b1",
-  "mod": "2026-11-06",
+  "hash": "5dfb70d4a1044266",
+  "mod": "2026-12-30",
   "pub": "2026-10-28"
  },
  "guida-scioglimento-unione-civile": {
@@ -380,8 +380,8 @@
   "pub": "2026-10-28"
  },
  "guida-sfratto-per-morosita": {
-  "hash": "6b3628d46220661d",
-  "mod": "2026-11-06",
+  "hash": "e774e5366f45209b",
+  "mod": "2026-12-30",
   "pub": "2026-10-28"
  },
  "guida-sovraindebitamento-come-uscirne": {
@@ -400,13 +400,13 @@
   "pub": "2026-11-02"
  },
  "guida-usucapione-quando-si-diventa-proprietari": {
-  "hash": "a4490eec7dea6d35",
-  "mod": "2026-12-23",
+  "hash": "72abc2c97b920bb3",
+  "mod": "2026-12-30",
   "pub": "2026-10-28"
  },
  "guide": {
-  "hash": "4b42250d1dad896d",
-  "mod": "2026-12-24",
+  "hash": "7fa8dd22f52a5bc6",
+  "mod": "2026-12-30",
   "pub": "2026-10-28"
  },
  "index": {
@@ -430,8 +430,8 @@
   "pub": "2026-11-02"
  },
  "strumento-calcolo-imposta-successione": {
-  "hash": "10079305f8a0308c",
-  "mod": "2026-11-06",
+  "hash": "1ef5cc06508bfdb9",
+  "mod": "2026-12-30",
   "pub": "2026-11-06"
  },
  "strumento-calcolo-quote-eredita": {
