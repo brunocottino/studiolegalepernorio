@@ -1424,7 +1424,9 @@ def cta_guida(s, slug):
         segue = (f"<p>Lo Studio segue queste pratiche a Vigevano e in tutta la Lomellina: {coll}. "
                  "Per chi risiede altrove, il primo colloquio può svolgersi <a href='/colloquio-online'>in videoconferenza</a>.</p>")
         if slug in {g["slug"] for g in CM.GUIDE}:
-            segue = f"<p>Lo Studio segue queste pratiche a Vigevano e, previo appuntamento, a Courmayeur: {coll}; <a href='/{CM.SLUG}'>avvocato a Courmayeur</a>.</p>"
+            coll = " e ".join(f"<a href='/{x}'>{esc(TE.ANCORA[x].replace(' a Vigevano', ''))}</a>" for x in mat)
+            segue = (f"<p>Lo Studio segue queste pratiche ({coll}) anche per chi vive lontano, <a href='/colloquio-online'>in videoconferenza</a>. "
+                     f"Di persona riceve a Vigevano e, previo appuntamento, a <a href='/{CM.SLUG}'>Courmayeur</a>.</p>")
     titolo = re.sub(r"<[^>]+>", "", html.unescape(re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1))).strip()
     s = wa_pagina(s, TE.WA_GUIDA.format(titolo=titolo))
     a = s.find('<article class="card panel article')

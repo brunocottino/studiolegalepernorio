@@ -85,7 +85,7 @@ GUIDE = [
         "min": 5,
         "materia": ("attivita-sinistri-responsabilita", "Sinistri e responsabilità"),
         "corpo": """
-<p><strong>In sintesi:</strong> sulle piste valgono regole di comportamento precise, raccolte nel decreto legislativo 40 del 2021. In uno <strong>scontro tra sciatori</strong>, se non si prova come è andata, si presume che la colpa sia di entrambi in parti uguali. Chi scia in pista deve avere un'<strong>assicurazione di responsabilità civile</strong>. Se la caduta dipende dalla pista, ad esempio per un ostacolo non segnalato, può rispondere il <strong>gestore</strong> degli impianti.</p>
+<p><strong>In sintesi:</strong> sulle piste valgono regole di comportamento precise, raccolte nel decreto legislativo 40 del 2021. In uno <strong>scontro tra sciatori</strong>, se non si prova come è andata, si presume che la colpa sia di entrambi in parti uguali. Chi scia in pista deve avere un'<strong>assicurazione di responsabilità civile</strong> e indossare il <strong>casco</strong>. Se la caduta dipende dalla pista, ad esempio per un ostacolo non segnalato, può rispondere il <strong>gestore</strong> degli impianti.</p>
 
 <h2>Subito dopo l'incidente</h2>
 <ul>
@@ -99,6 +99,12 @@ GUIDE = [
 <h2>Scontro tra due sciatori</h2>
 <p>Lo sciatore a monte deve tenere una condotta che eviti di investire chi sta più in basso, che ha la precedenza. Valgono anche le regole su velocità, sorpasso, incroci e soste. Se non si riesce a ricostruire la dinamica, la legge presume che ciascuno abbia concorso <strong>in egual misura</strong> a causare lo scontro. Per questo testimoni, foto e verbale sono decisivi.</p>
 <p>Il risarcimento si chiede all'altro sciatore e alla sua assicurazione di responsabilità civile, che per chi scia in pista è obbligatoria. Spesso è inclusa nello skipass o in polizze già possedute, come quella della casa o della famiglia.</p>
+
+<h2>Il casco è obbligatorio per tutti</h2>
+<p>Per sci alpino, snowboard, telemark, slitta e slittino il casco è obbligatorio a ogni età. La sanzione va da 100 a 150 euro; se la violazione si ripete può essere ritirato lo skipass da uno a tre giorni. Chi si ferisce senza casco può inoltre vedersi ridurre il risarcimento, se il casco avrebbe evitato o limitato le lesioni.</p>
+
+<h2>Fuori pista</h2>
+<p>Il gestore degli impianti non risponde degli incidenti nei percorsi fuori pista. Dove c'è rischio di valanghe sono obbligatori dispositivo di segnalazione e ricerca, pala e sonda.</p>
 
 <h2>Caduta per colpa della pista</h2>
 <p>Chi gestisce le piste deve tenerle in sicurezza: battitura, segnalazione dei pericoli, protezioni sugli ostacoli come piloni e cannoni da neve, chiusura dei tratti pericolosi. Con lo skipass si conclude un contratto con il gestore. Per questo, se la caduta dipende da un difetto della pista, può bastare dimostrare il danno e il collegamento con quel difetto: spetta al gestore provare di aver fatto tutto il necessario.</p>
@@ -119,6 +125,7 @@ GUIDE = [
         "faq": [
             ("L'assicurazione per sciare è obbligatoria?", "Sì, chi scia sulle piste deve avere un'assicurazione di responsabilità civile per i danni che può causare agli altri. Si può comprare con lo skipass o può essere già compresa in altre polizze."),
             ("Se non si sa di chi è la colpa dello scontro?", "La legge presume che entrambi gli sciatori abbiano concorso in egual misura, salvo prova contraria. Ciascuno risponde quindi per metà dei danni dell'altro."),
+            ("L'incidente è avvenuto lontano da casa: devo tornare sul posto?", "Per la richiesta di risarcimento di regola no: documenti e trattativa si gestiscono a distanza. Se si arriva a una causa, il tribunale dipende dal luogo dell'incidente e da chi deve rispondere."),
             ("Il gestore della pista risponde sempre delle cadute?", "No. Risponde se la caduta dipende da un difetto della pista, come un ostacolo non protetto o un pericolo non segnalato, non dai rischi normali dello sci."),
         ],
     },
@@ -144,7 +151,8 @@ GUIDE = [
 <p>Anche per pochi giorni conviene un contratto scritto, o condizioni chiare accettate sulla piattaforma: date, canone, cauzione, regole della casa, cosa succede in caso di danni o di partenza anticipata. Entro <strong>24 ore</strong> dall'arrivo gli ospiti vanno comunicati alla Questura con il servizio Alloggiati Web.</p>
 
 <h2>Le tasse</h2>
-<p>Il canone si può tassare con la <strong>cedolare secca</strong>, con un'aliquota più alta dal secondo immobile affittato in questo modo. Se passano da una piattaforma o da un intermediario, questi trattengono la ritenuta e la versano. Oltre un certo numero di appartamenti l'attività si considera d'impresa. Aliquote e soglie cambiano spesso con la legge di bilancio: conviene verificarle ogni anno con il commercialista.</p>
+<p>Il canone si può tassare con la <strong>cedolare secca</strong>, al <strong>21%</strong> per un solo immobile scelto in dichiarazione dei redditi e al <strong>26%</strong> per l'altro. Se passano da una piattaforma o da un intermediario, questi trattengono la ritenuta e la versano. Dal <strong>terzo appartamento</strong> affittato in questo modo nello stesso anno l'attività si presume d'impresa. Dal 1° gennaio 2027 queste regole sono nell'art. 207 del Testo unico delle imposte sui redditi (D.Lgs. 117/2026). Conviene verificarle ogni anno con il commercialista.</p>
+<p>Alcune Regioni aggiungono obblighi propri, ad esempio un codice regionale: è il caso degli <a href='/guida-affitti-brevi-valle-d-aosta'>affitti brevi in Valle d'Aosta</a>.</p>
 
 <h2>Quando qualcosa va storto</h2>
 <ul>
@@ -206,12 +214,168 @@ GUIDE = [
     },
 ]
 
+# ---------------------------------------------------------------------------
+# 31/12/2026: chi ha casa in montagna cerca il problema, non l'avvocato del paese. Norme lette il 31/12/2026
+# (Normattiva; L.R. Valle d'Aosta 11/2023 e FAQ regionali dal sito della Regione).
+GUIDE += [
+    {
+        "slug": "guida-affitti-brevi-valle-d-aosta",
+        "cat": "Locazioni",
+        "titolo": "Affitti brevi in Valle d'Aosta: CIR, CIN e condominio",
+        "sommario": "Affittare la seconda casa ai turisti in Valle d'Aosta: dichiarazione al Comune, codici CIR e CIN, comunicazione all'amministratore, ospiti, tasse e sanzioni.",
+        "min": 5,
+        "materia": ("attivita-locazioni-comodato", "Locazioni e comodato"),
+        "corpo": """
+<p><strong>In sintesi:</strong> chi affitta un alloggio ai turisti in Valle d'Aosta, fino a 30 giorni consecutivi, deve presentare una <strong>dichiarazione al Comune</strong> prima di iniziare, ottenere il <strong>codice regionale (CIR)</strong> e poi il <strong>codice nazionale (CIN)</strong>. Se la casa è in condominio, deve avvisare l'<strong>amministratore entro 30 giorni</strong>. Le regole sono nella legge regionale 11 del 2023; chi non le rispetta rischia sanzioni da 300 a 6.000 euro, raddoppiate se le violazioni si ripetono.</p>
+
+<h2>I passaggi, in ordine</h2>
+<ol>
+<li><strong>Dichiarazione al Comune</strong> in cui si trova l'alloggio, sulla piattaforma regionale "Locazioni turistiche": indirizzo, dati catastali, camere, posti letto, servizi igienici e titolo per affittare.</li>
+<li><strong>CIR</strong>: il codice rilasciato dal Comune va riportato in ogni annuncio, anche da chi pubblicizza l'alloggio per conto del proprietario.</li>
+<li><strong>CIN</strong>: si chiede nella banca dati nazionale delle strutture ricettive dopo aver ottenuto il CIR.</li>
+<li><strong>Amministratore di condominio</strong>, se nominato: va avvisato entro 30 giorni dalla dichiarazione al Comune, con la data di inizio e il CIR.</li>
+</ol>
+<p>Per affitti turistici di durata superiore a 30 giorni la legge regionale non si applica, ma la Regione richiede comunque il CIR per poter ottenere il CIN. Chi non risiede in Valle d'Aosta può delegare un'altra persona agli adempimenti sulla piattaforma.</p>
+
+<h2>Seconda casa o abitazione principale</h2>
+<p>Conta la <strong>destinazione d'uso urbanistica</strong> dell'immobile. Se è ad abitazione temporanea, come molte seconde case, si può affittare l'intero alloggio. Se è ad abitazione permanente o principale, si possono affittare soltanto <strong>camere</strong>, purché l'uso abitativo resti prevalente, e per non più di <strong>180 giorni all'anno</strong>. Conviene verificarla in Comune prima di presentare la dichiarazione.</p>
+
+<h2>A ogni soggiorno</h2>
+<ul>
+<li>Comunicare le generalità degli ospiti alla Questura.</li>
+<li>Comunicare arrivi e presenze per la statistica, entro il <strong>5 del mese successivo</strong>, tramite la piattaforma regionale.</li>
+<li>Applicare l'<strong>imposta di soggiorno</strong> nella misura prevista dal Comune.</li>
+</ul>
+
+<h2>I servizi consentiti</h2>
+<p>Sono ammessi l'accoglienza, la pulizia a ogni cambio di ospite, la biancheria iniziale e la fornitura delle utenze. Non si possono offrire altri servizi di tipo alberghiero, come la colazione o la pulizia quotidiana: in quel caso servono le regole delle strutture ricettive.</p>
+
+<h2>Le sanzioni regionali</h2>
+<table class="qt"><thead><tr><th>Violazione</th><th>Sanzione</th></tr></thead><tbody>
+<tr><td>Dichiarazione al Comune non presentata</td><td>da 1.000 a 6.000 €</td></tr>
+<tr><td>Dichiarazione falsa o incompleta</td><td>da 300 a 1.800 €</td></tr>
+<tr><td>CIR assente o errato negli annunci, per ogni alloggio</td><td>da 500 a 5.000 €</td></tr>
+<tr><td>Amministratore non avvisato, o più posti letto del dichiarato</td><td>da 400 a 2.400 €</td></tr>
+</tbody></table>
+<p>Se arriva un verbale, conviene verificare subito i termini indicati nell'atto e i documenti già trasmessi: non sempre la violazione contestata sussiste.</p>
+
+<h2>Se il condominio si oppone</h2>
+<p>L'obbligo di avvisare l'amministratore non significa dover chiedere un permesso. Il condominio può però vietare gli affitti turistici se il divieto è scritto in modo chiaro in un <strong>regolamento contrattuale</strong>, accettato da tutti i proprietari. Di regola non basta una delibera a maggioranza. Prima di investire nella casa è bene leggere regolamento e rogito.</p>
+
+<h2>Le tasse</h2>
+<p>Con la cedolare secca l'aliquota è del <strong>21%</strong> per un solo appartamento scelto in dichiarazione dei redditi e del <strong>26%</strong> per l'altro. Dal <strong>terzo appartamento</strong> affittato per periodi brevi nello stesso anno, l'attività si presume d'impresa. Le regole generali sono nella guida agli <a href='/guida-affitti-brevi-regole'>affitti brevi</a>.</p>
+""",
+        "faq": [
+            ("Per affittare casa ai turisti in Valle d'Aosta servono sia il CIR sia il CIN?", "Sì. Prima si ottiene il CIR, con la dichiarazione al Comune sulla piattaforma regionale, poi si chiede il CIN nella banca dati nazionale."),
+            ("Devo chiedere il permesso al condominio?", "No, ma se c'è un amministratore va avvisato entro 30 giorni dalla dichiarazione al Comune. Va anche verificato che un regolamento contrattuale non vieti questo uso."),
+            ("Abito in un'altra regione: posso delegare gli adempimenti?", "Sì. La Regione mette a disposizione un modello di delega per la piattaforma. La responsabilità di quanto dichiarato va comunque definita bene con la persona incaricata."),
+        ],
+    },
+    {
+        "slug": "guida-seconda-casa-montagna-condominio",
+        "cat": "Casa e immobili",
+        "titolo": "Seconda casa in montagna: spese di condominio e assemblee",
+        "sommario": "Riscaldamento, sgombero neve, lavori: quali spese paga chi usa la casa poche settimane l'anno, come partecipare all'assemblea a distanza e contestare una delibera.",
+        "min": 5,
+        "materia": ("attivita-condominio", "Condominio"),
+        "corpo": """
+<p><strong>In sintesi:</strong> chi usa la casa poche settimane l'anno paga di regola le <strong>spese comuni come gli altri</strong>, in base ai millesimi, perché conta la proprietà e non la presenza. Può però partecipare all'assemblea con una <strong>delega scritta</strong> e contestare una delibera entro <strong>30 giorni</strong>, che per gli assenti decorrono da quando la ricevono.</p>
+
+<h2>Quali spese sono dovute</h2>
+<ul>
+<li><strong>Tetto, facciate, scale, amministratore, sgombero neve</strong>: si pagano in proporzione ai millesimi, salvo un accordo diverso tra tutti i proprietari.</li>
+<li><strong>Servizi che servono i condomini in misura diversa</strong>: si dividono in base all'uso che ciascuno <em>può</em> farne, non a quello che ne fa davvero.</li>
+<li><strong>Parti che servono solo una scala o un gruppo di appartamenti</strong>: le paga chi ne trae utilità.</li>
+</ul>
+
+<h2>Il riscaldamento di una casa quasi sempre vuota</h2>
+<p>Con i contabilizzatori si paga una parte a consumo e una quota fissa, dovuta anche se i termosifoni restano chiusi. Ci si può <strong>staccare dall'impianto centralizzato</strong> se il distacco non crea notevoli squilibri né maggiori spese per gli altri, da dimostrare di regola con la relazione di un tecnico. Restano dovute le spese di manutenzione straordinaria, conservazione e messa a norma dell'impianto.</p>
+<p>Prima di chiudere tutto per l'inverno conviene pensare al gelo: se una tubazione dell'appartamento si rompe e allaga il vicino, di regola ne risponde il proprietario.</p>
+
+<h2>L'assemblea quando si vive lontano</h2>
+<ul>
+<li>La convocazione deve arrivare <strong>almeno cinque giorni prima</strong> della data fissata in prima convocazione, con raccomandata, PEC, fax o consegna a mano, e indicare l'ordine del giorno.</li>
+<li>Si può mandare un rappresentante con <strong>delega scritta</strong>. L'amministratore non può ricevere deleghe.</li>
+<li>Con il consenso della maggioranza dei condomini l'assemblea si può tenere anche in <strong>videoconferenza</strong>.</li>
+<li>Se la casa è di più persone, i comproprietari hanno un solo rappresentante.</li>
+</ul>
+<p>È utile comunicare per iscritto all'amministratore il proprio indirizzo attuale e la PEC: molte contestazioni nascono da avvisi spediti alla casa di montagna.</p>
+
+<h2>Contestare una delibera</h2>
+<p>Se manca la convocazione, se arriva tardi o se la delibera è contraria alla legge o al regolamento, chi era assente può chiederne l'annullamento entro <strong>30 giorni da quando gli è stata comunicata</strong>. Prima della causa va tentata la mediazione. Contestare non sospende l'obbligo di pagare, salvo che lo decida il giudice. I passaggi sono spiegati nella guida su come <a href='/guida-impugnare-delibera-condominiale'>impugnare una delibera</a>.</p>
+
+<h2>Se non si paga</h2>
+<p>Con il riparto approvato dall'assemblea l'amministratore può ottenere un <strong>decreto ingiuntivo immediatamente esecutivo</strong>. Dopo sei mesi di mora può anche sospendere i servizi comuni che si possono separare. Chi compra casa risponde, insieme al venditore, delle spese dell'anno in corso e di quello precedente: prima del rogito è bene chiedere una dichiarazione all'amministratore.</p>
+
+<h2>Quale tribunale decide</h2>
+<p>Per le liti di condominio è di regola competente il giudice del luogo in cui si trova l'edificio, non quello in cui vive il proprietario. Gran parte della pratica può essere comunque seguita a distanza.</p>
+""",
+        "faq": [
+            ("Se non uso mai la seconda casa devo pagare le spese condominiali?", "Sì, di regola. Le spese per le parti comuni si pagano in proporzione al valore della proprietà, anche se l'appartamento resta vuoto."),
+            ("Posso staccarmi dal riscaldamento centralizzato?", "Sì, se il distacco non provoca notevoli squilibri o maggiori spese per gli altri condomini. Restano dovute manutenzione straordinaria, conservazione e messa a norma dell'impianto."),
+            ("Non ho ricevuto la convocazione dell'assemblea: cosa posso fare?", "La delibera è annullabile. Chi non è stato convocato regolarmente può agire entro 30 giorni da quando la delibera gli viene comunicata, dopo avere tentato la mediazione."),
+        ],
+    },
+    {
+        "slug": "guida-neve-dal-tetto-danni",
+        "cat": "Sinistri",
+        "titolo": "Neve o ghiaccio caduti dal tetto: chi paga i danni",
+        "sommario": "Auto danneggiata o persona ferita dalla neve caduta da un tetto: quando rispondono il condominio o il proprietario, quali prove servono e come chiedere il risarcimento.",
+        "min": 4,
+        "materia": ("attivita-sinistri-responsabilita", "Sinistri e responsabilità"),
+        "corpo": """
+<p><strong>In sintesi:</strong> dei danni causati dalla neve o dal ghiaccio caduti da un tetto risponde di regola chi ha in <strong>custodia</strong> l'edificio: il <strong>condominio</strong> per il tetto comune, il <strong>proprietario</strong> per una casa singola. Chi ha subito il danno deve provare il danno e che è stato causato dalla caduta. Il custode si libera solo se dimostra il <strong>caso fortuito</strong>. Il risarcimento può ridursi se il danneggiato è stato imprudente.</p>
+
+<h2>Cosa fare subito</h2>
+<ul>
+<li>Fotografare l'auto o il punto della caduta, la neve a terra e il tetto <strong>prima di spostare</strong> qualsiasi cosa, se è possibile farlo in sicurezza.</li>
+<li>Annotare giorno e ora e raccogliere i contatti di chi ha visto.</li>
+<li>Se c'è pericolo, chiamare i Vigili del Fuoco o la Polizia locale: il loro intervento lascia una traccia scritta.</li>
+<li>In caso di ferite, andare al pronto soccorso e conservare il referto.</li>
+<li>Chiedere un preventivo di riparazione prima di far sistemare l'auto.</li>
+</ul>
+
+<h2>Una nevicata forte basta a escludere la responsabilità?</h2>
+<p>Non sempre. Nelle zone in cui nevica ogni inverno la neve sul tetto è un evento prevedibile. Conta molto anche <strong>quanto tempo è passato</strong>: se il distacco avviene giorni dopo la nevicata, diventa più difficile sostenere che non si potesse intervenire. In questo senso si è espresso, ad esempio, il Tribunale di Teramo con la sentenza n. 1477 del 2025, per un'auto colpita nove giorni dopo la nevicata.</p>
+<p>Contano anche la presenza e lo stato dei fermaneve, l'uso di transenne e cartelli e le eventuali ordinanze del Comune.</p>
+
+<h2>Quando il risarcimento si riduce</h2>
+<p>Se l'auto era in divieto di sosta o oltre una transenna, o se il pericolo era evidente e facilmente evitabile, il giudice può ridurre il risarcimento o escluderlo. Un cartello generico, da solo, non libera automaticamente il proprietario dell'edificio.</p>
+
+<h2>A chi chiedere il risarcimento</h2>
+<ol>
+<li>Inviare una richiesta scritta all'<strong>amministratore</strong>, o al proprietario dell'edificio, con foto, preventivo ed eventuali referti.</li>
+<li>Chiedere che sia avvisata l'<strong>assicurazione del fabbricato</strong>, se esiste.</li>
+<li>Controllare la propria polizza auto: alcune garanzie facoltative coprono gli eventi naturali.</li>
+<li>Se non c'è accordo, prima di una causa per somme fino a 50.000 euro va tentata la <a href='/attivita-negoziazione-assistita'>negoziazione assistita</a>.</li>
+</ol>
+<p>Il diritto al risarcimento si prescrive di regola in <strong>cinque anni</strong>. Una richiesta scritta interrompe il termine.</p>
+
+<h2>Se il danno è alla propria casa</h2>
+<p>Quando la neve accumulata sul tetto comune provoca infiltrazioni nell'appartamento sottostante, valgono gli stessi principi: si segnala subito il danno per iscritto all'amministratore e si documentano le macchie e la loro evoluzione. Anche il proprietario danneggiato, come condomino, partecipa però alla spesa per la riparazione del tetto.</p>
+""",
+        "faq": [
+            ("La neve caduta dal tetto mi ha rovinato l'auto: chi paga?", "Di regola il condominio, se il tetto è comune, o il proprietario della casa. Spesso interviene l'assicurazione del fabbricato. Servono foto, testimoni e preventivo di riparazione."),
+            ("Il cartello \"attenzione caduta neve\" esclude la responsabilità?", "Non da solo. Può però incidere sul risarcimento se il pericolo era evidente e si poteva evitare facilmente."),
+            ("Entro quanto tempo va chiesto il risarcimento?", "Il diritto si prescrive di regola in cinque anni, ma conviene scrivere subito: con il passare dei giorni le prove della neve e del distacco scompaiono."),
+        ],
+    },
+]
+CTA.update({
+    "guida-affitti-brevi-valle-d-aosta": ("Affitta, o vuole affittare, una casa in Valle d'Aosta?", "Contratto, regolamento di condominio, comunicazioni e verbali di sanzione si possono esaminare in un colloquio, di persona o in videoconferenza."),
+    "guida-seconda-casa-montagna-condominio": ("Ha ricevuto una delibera o una richiesta di spese che non la convince?", "Per contestare una delibera ci sono 30 giorni. Con il verbale, il riparto e il regolamento si valuta in un colloquio, anche in videoconferenza, se conviene agire."),
+    "guida-neve-dal-tetto-danni": ("La neve caduta da un tetto le ha causato un danno?", "Con foto, preventivo o referto si valuta chi deve rispondere e si prepara la richiesta di risarcimento al condominio, al proprietario o all'assicurazione."),
+})
+
 # Fonti normative (link permanenti a Normattiva, come tools/fonti.py)
 _R = "https://www.normattiva.it/uri-res/N2Ls?"
 _CC = "urn:nir:stato:regio.decreto:1942-03-16;262:2"
+_DA = "urn:nir:stato:regio.decreto:1942-03-30;318:1"
 ATTI = {
+    "vda-11-2023": "L.R. Valle d'Aosta 18 luglio 2023, n. 11",
     "urn:nir:stato:decreto.legislativo:2021-02-28;40": "D.Lgs. 28 febbraio 2021, n. 40 (sicurezza nelle discipline sportive invernali)",
-    "urn:nir:stato:decreto.legge:2017-04-24;50": "D.L. 24 aprile 2017, n. 50 (locazioni brevi)",
+    "urn:nir:stato:decreto.legislativo:2026-06-19;117": "D.Lgs. 19 giugno 2026, n. 117 (Testo unico delle imposte sui redditi)",
+    "urn:nir:stato:regio.decreto:1942-03-30;318:1": "Disposizioni di attuazione del Codice civile (R.D. 30 marzo 1942, n. 318)",
     "urn:nir:stato:decreto.legge:2023-10-18;145": "D.L. 18 ottobre 2023, n. 145 (codice identificativo nazionale)",
     "urn:nir:stato:decreto.legislativo:2015-06-15;81": "D.Lgs. 15 giugno 2015, n. 81 (contratti di lavoro)",
     "urn:nir:stato:decreto.legislativo:2015-03-04;22": "D.Lgs. 4 marzo 2015, n. 22 (NASpI)",
@@ -230,7 +394,7 @@ FONTI = {
         _f("Art. 2947 c.c., prescrizione del risarcimento", _CC, "2947"),
     ],
     "guida-affitti-brevi-regole": [
-        _f("Art. 4 D.L. 50/2017, locazioni brevi", "urn:nir:stato:decreto.legge:2017-04-24;50", "4"),
+        _f("Art. 207 D.Lgs. 117/2026, regime fiscale delle locazioni brevi dal 1° gennaio 2027 (prima art. 4 D.L. 50/2017)", "urn:nir:stato:decreto.legislativo:2026-06-19;117"),
         _f("Art. 13-ter D.L. 145/2023, codice identificativo nazionale (CIN)", "urn:nir:stato:decreto.legge:2023-10-18;145", "13ter"),
         _f("Art. 1138 c.c., regolamento di condominio", _CC, "1138"),
     ],
@@ -238,5 +402,24 @@ FONTI = {
         _f("Art. 21 D.Lgs. 81/2015, proroghe e rinnovi", "urn:nir:stato:decreto.legislativo:2015-06-15;81", "21"),
         _f("Art. 24 D.Lgs. 81/2015, diritto di precedenza", "urn:nir:stato:decreto.legislativo:2015-06-15;81", "24"),
         _f("D.Lgs. 22/2015, NASpI", "urn:nir:stato:decreto.legislativo:2015-03-04;22"),
+    ],
+    "guida-affitti-brevi-valle-d-aosta": [
+        {"etichetta": "Legge regionale Valle d'Aosta 11/2023, locazioni turistiche", "urn": "urn:nir:regione.valle.d.aosta:legge:2023-07-18;11", "atto": "vda-11-2023", "url": "https://www.regione.vda.it/asstur/locazioni_turistiche/default_i.aspx"},
+        _f("Art. 13-ter D.L. 145/2023, codice identificativo nazionale (CIN)", "urn:nir:stato:decreto.legge:2023-10-18;145", "13ter"),
+        _f("Art. 207 D.Lgs. 117/2026, regime fiscale delle locazioni brevi", "urn:nir:stato:decreto.legislativo:2026-06-19;117"),
+        _f("Art. 1138 c.c., regolamento di condominio", _CC, "1138"),
+    ],
+    "guida-seconda-casa-montagna-condominio": [
+        _f("Art. 1123 c.c., ripartizione delle spese", _CC, "1123"),
+        _f("Art. 1118 c.c., distacco dal riscaldamento", _CC, "1118"),
+        _f("Art. 1137 c.c., impugnazione delle deliberazioni", _CC, "1137"),
+        _f("Art. 66 disp. att. c.c., convocazione dell'assemblea", _DA, "66"),
+        _f("Art. 67 disp. att. c.c., delega", _DA, "67"),
+        _f("Art. 63 disp. att. c.c., riscossione dei contributi", _DA, "63"),
+    ],
+    "guida-neve-dal-tetto-danni": [
+        _f("Art. 2051 c.c., danno da cosa in custodia", _CC, "2051"),
+        _f("Art. 1227 c.c., concorso del danneggiato", _CC, "1227"),
+        _f("Art. 2947 c.c., prescrizione del risarcimento", _CC, "2947"),
     ],
 }

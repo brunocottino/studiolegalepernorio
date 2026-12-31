@@ -120,8 +120,8 @@
   "pub": "2026-11-02"
  },
  "avvocato-courmayeur": {
-  "hash": "28a321ce8a443468",
-  "mod": "2026-12-24",
+  "hash": "e109d44d9fb8056e",
+  "mod": "2026-12-31",
   "pub": "2026-12-09"
  },
  "avvocato-gambolo": {
@@ -235,9 +235,14 @@
   "pub": "2026-10-28"
  },
  "guida-affitti-brevi-regole": {
-  "hash": "af16e24a3f19ca72",
-  "mod": "2026-12-09",
+  "hash": "2dc6ad857881bbbb",
+  "mod": "2026-12-31",
   "pub": "2026-12-09"
+ },
+ "guida-affitti-brevi-valle-d-aosta": {
+  "hash": "7f085d604149a738",
+  "mod": "2026-12-31",
+  "pub": "2026-12-31"
  },
  "guida-amministrazione-di-sostegno": {
   "hash": "27b575213ed6130b",
@@ -310,8 +315,8 @@
   "pub": "2026-11-02"
  },
  "guida-incidente-sci-chi-paga": {
-  "hash": "85dc26263eee4bca",
-  "mod": "2026-12-09",
+  "hash": "f6ac955343738e2a",
+  "mod": "2026-12-31",
   "pub": "2026-12-09"
  },
  "guida-incidente-stradale-cosa-fare": {
@@ -349,6 +354,11 @@
   "mod": "2026-11-02",
   "pub": "2026-10-28"
  },
+ "guida-neve-dal-tetto-danni": {
+  "hash": "c2c176e0f22208d2",
+  "mod": "2026-12-31",
+  "pub": "2026-12-31"
+ },
  "guida-pignoramento-stipendio-pensione": {
   "hash": "08493107d296e319",
   "mod": "2026-12-30",
@@ -373,6 +383,11 @@
   "hash": "d13d9eeee342f90f",
   "mod": "2026-12-23",
   "pub": "2026-12-23"
+ },
+ "guida-seconda-casa-montagna-condominio": {
+  "hash": "e88e529e32ecaa57",
+  "mod": "2026-12-31",
+  "pub": "2026-12-31"
  },
  "guida-separazione-divorzio-unica-domanda": {
   "hash": "a9eb94c493fd1f29",
@@ -405,8 +420,8 @@
   "pub": "2026-10-28"
  },
  "guide": {
-  "hash": "7fa8dd22f52a5bc6",
-  "mod": "2026-12-30",
+  "hash": "e246d2c312800b7b",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "index": {

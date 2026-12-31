@@ -259,3 +259,11 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - Modello di richiesta scritta nella guida prestito, DA FAR RILEGGERE all'avvocata.
 - "In sintesi" in sfratto, saldo e stralcio, usucapione, autovelox, amministrazione di sostegno.
 - Controllo di tutte le pagine a 320, 390 e 1280 px con axe: 14 pagine dei comuni e privacy uscivano dallo schermo sul telefono (pulsante "Indicazioni da…" su una riga sola, indirizzi lunghi). Corretti anche contrasto e spaziatura del piè di pagina, casella privacy, caroselli da tastiera, ordine dei titoli; tolta l'animazione sul titolo e sul testo iniziale.
+
+## 31/12/2026 · Chi ha casa in montagna (preparato, NON pubblicato)
+
+- Dati dal 9/12: nessuna visita umana alla pagina Courmayeur e nessuna visita rilevata dalla Valle d'Aosta; la guida sullo sci invece riceve visite da Google. Si punta quindi sui problemi cercati, non sul nome del paese.
+- Guide nuove: affitti brevi in Valle d'Aosta (L.R. 11/2023, dal sito della Regione), seconda casa in montagna e condominio, neve caduta dal tetto.
+- Guida sci: casco obbligatorio per tutti, fuori pista, pratica seguita a distanza. Guida affitti brevi: aliquote 21/26%, impresa dal terzo appartamento, fonte aggiornata all'art. 207 D.Lgs. 117/2026 (dal 1/1/2027; l'art. 4 D.L. 50/2017 è in gran parte abrogato).
+- In queste guide la frase di contatto cita la videoconferenza, Vigevano e Courmayeur su appuntamento. Home invariata.
+- Da ricontrollare: L.R. 11/2023 e aliquote a ogni inizio anno.

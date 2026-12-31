@@ -435,3 +435,12 @@ for _da, _a in {
     "guida-saldo-e-stralcio-banche-finanziarie": "guida-sovraindebitamento-come-uscirne",
 }.items():
     APPROFONDIMENTI.setdefault(_da, []).insert(0, _a)
+
+for _da, _a in {
+    "guida-impugnare-delibera-condominiale": "guida-seconda-casa-montagna-condominio",
+    "guida-affitti-brevi-regole": "guida-affitti-brevi-valle-d-aosta",
+    "guida-incidente-sci-chi-paga": "guida-neve-dal-tetto-danni",
+    "guida-incidente-stradale-cosa-fare": "guida-neve-dal-tetto-danni",
+    "guida-erede-non-vuole-vendere": "guida-seconda-casa-montagna-condominio",
+}.items():
+    APPROFONDIMENTI.setdefault(_da, []).insert(0, _a)

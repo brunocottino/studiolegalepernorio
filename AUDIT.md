@@ -1,6 +1,6 @@
 # Audit del sito (dist/)
 
-Pagine HTML: 91, indicizzabili: 87.
+Pagine HTML: 94, indicizzabili: 90.
 
 ## Errore (0)
 
@@ -26,7 +26,7 @@ Pagine HTML: 91, indicizzabili: 87.
 
 - `guida-domiciliazioni-tribunale-pavia` ha un solo link interno in entrata
 - Pagine dei comuni: somiglianza massima 46% (avvocato-gravellona-lomellina / avvocato-parona); soglia di allarme 50%
-- Grafo delle entità: /#studio citato in 88 pagine, /#avvocato citato in 59 pagine, /#sito citato in 88 pagine; 87 pagine con nodo WebPage proprio
+- Grafo delle entità: /#studio citato in 91 pagine, /#avvocato citato in 62 pagine, /#sito citato in 91 pagine; 90 pagine con nodo WebPage proprio
 - Tutte le guide citano le fonti normative su Normattiva
-- Ricerca: 87 pagine, 731 passaggi; 33 domande di prova su 33 trovano la pagina giusta tra le prime tre
+- Ricerca: 90 pagine, 764 passaggi; 36 domande di prova su 36 trovano la pagina giusta tra le prime tre
 - Token weight più basso: domiciliazioni 10%, 404 10%, cerca 11%

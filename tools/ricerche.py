@@ -316,3 +316,18 @@ DESCRIZIONI.update({
     "guida-erede-non-vuole-vendere": "Un erede blocca la vendita della casa ereditata: accordo, cessione della quota, mediazione e divisione davanti al giudice. Cosa si può fare.",
     "guida-sovraindebitamento-come-uscirne": "Troppi debiti da pagare: piano del consumatore, liquidazione controllata ed esdebitazione dopo tre anni. Chi può accedere e quali documenti servono."
 })
+
+# 31/12/2026: guide per chi ha casa in montagna
+DESCRIZIONI.update({
+    "guida-affitti-brevi-valle-d-aosta": "Affittare casa ai turisti in Valle d'Aosta: dichiarazione al Comune, CIR e CIN, avviso all'amministratore, imposta di soggiorno, tasse e sanzioni.",
+    "guida-seconda-casa-montagna-condominio": "Seconda casa in montagna: spese condominiali, riscaldamento, sgombero neve, assemblea con delega e 30 giorni per contestare una delibera.",
+    "guida-neve-dal-tetto-danni": "Auto rovinata o ferite per la neve caduta da un tetto: quando paga il condominio, quali prove raccogliere e come chiedere il risarcimento."
+})
+TITOLI.update({
+    # chi ha casa in montagna spesso non vive a Vigevano: titolo senza città
+    "guida-affitti-brevi-valle-d-aosta": "Affitti brevi in Valle d'Aosta: CIR, CIN, condominio, sanzioni",
+    "guida-seconda-casa-montagna-condominio": "Seconda casa in montagna: spese di condominio e assemblee",
+    "guida-neve-dal-tetto-danni": "Neve o ghiaccio caduti dal tetto: chi paga i danni",
+    "guida-incidente-sci-chi-paga": "Incidente sugli sci: chi paga i danni e cosa fare subito",
+})
+DESCRIZIONI["guida-incidente-sci-chi-paga"] = "Scontro tra sciatori o caduta in pista: chi risponde, casco e assicurazione obbligatori, prove da raccogliere e tempi per il risarcimento."
