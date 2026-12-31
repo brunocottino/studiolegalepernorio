@@ -480,7 +480,7 @@ function quote(c,f,p,s){var r=[],rest,pt,gt;
  r.push([p===1?'Genitore':'Ciascun genitore',div(gt,p),p]); r.push([s===1?'Fratello o sorella':'Ciascun fratello o sorella',div(sub(F(1,1),gt),s),s]); return r;}
 window.__quote=quote;
 var f=document.getElementById('qe');if(!f)return;
-function eur(x){return x.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0})}
+function eur(x){return x.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'})}
 function run(){var c=f.coniuge.checked,fi=+f.figli.value||0,p=+f.genitori.value||0,s=+f.fratelli.value||0,v=parseFloat((f.valore.value||'').replace(/\./g,'').replace(',','.'))||0;
  var r=quote(c,fi,p,s),o=document.getElementById('qe-out');
  if(!r.length){o.innerHTML='<p>Senza coniuge, figli, genitori o fratelli l\'eredità va agli altri parenti fino al sesto grado e, in mancanza, allo Stato (artt. 572 e 586 c.c.). È un caso da valutare con un avvocato.</p>';return}
@@ -529,7 +529,7 @@ JS_IMPOSTA = """
 """ + AG.CALC_IMPOSTA_JS + r"""
 var f=document.getElementById('is');if(!f)return;
 function num(v){return parseFloat(String(v||'').replace(/\./g,'').replace(',','.'))||0}
-function eur(x){return x.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0})}
+function eur(x){return x.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'})}
 function run(){var r=impostaSuccessione({quota:num(f.quota.value),rapporto:f.rapporto.value,disabile:f.disabile.checked,immobili:num(f.immobili.value),primaCasa:f.primaCasa.checked});
  var h='<table class="qt"><tbody><tr><td>Franchigia</td><td>'+eur(r.franchigia_euro)+'</td></tr><tr><td>Base imponibile</td><td>'+eur(r.base_imponibile_euro)+'</td></tr><tr><td>Aliquota</td><td>'+r.aliquota_percento+'%</td></tr><tr><td><b>Imposta di successione</b></td><td><b>'+eur(r.imposta_successione_euro)+'</b></td></tr>';
  if(r.imposte_ipotecaria_catastale){h+='<tr><td>Imposta ipotecaria (per l\'intera eredità)</td><td>'+eur(r.imposte_ipotecaria_catastale.ipotecaria_euro)+'</td></tr><tr><td>Imposta catastale (per l\'intera eredità)</td><td>'+eur(r.imposte_ipotecaria_catastale.catastale_euro)+'</td></tr>'}
@@ -585,7 +585,7 @@ def pagine_strumenti():
         "<li><strong>60 giorni</strong>: pagamento in misura ridotta oppure ricorso al Prefetto.</li></ul>"
         "<p>I termini decorrono dalla contestazione immediata o dalla notifica del verbale. Per la notifica a mezzo posta conta il giorno del ritiro o, in caso di compiuta giacenza, la data in cui la notifica si considera perfezionata. Se l'ultimo giorno è festivo, per il ricorso al Giudice di Pace la scadenza slitta al primo giorno non festivo. Lo strumento somma soltanto i giorni: se un termine cade di sabato, in un festivo o comprende il mese di agosto, la data va verificata prima di considerarlo scaduto.</p>"
         "<h2>Prefetto o Giudice di Pace?</h2>"
-        "<p>Il ricorso al Prefetto è gratuito, ma se viene respinto la sanzione può arrivare al doppio del minimo. Quello al Giudice di Pace richiede il contributo unificato e consente una vera difesa in udienza. Le due strade sono alternative. Per gli autovelox, leggi la <a href='/guida-multa-autovelox-2026'>guida sulle multe da autovelox</a>.</p>"
+        "<p>Il ricorso al Prefetto è gratuito, ma se viene respinto la sanzione può arrivare al doppio del minimo. Quello al Giudice di Pace richiede il contributo unificato e consente una vera difesa in udienza. Le due strade sono alternative. Per gli autovelox, si veda la <a href='/guida-multa-autovelox-2026'>guida sulle multe da autovelox</a>.</p>"
         f'<p class="note-s">Strumento a scopo informativo, aggiornato a {C.AGGIORNATO}. Verificare sempre le indicazioni riportate sul verbale.</p></article>'
     )
     out[t["slug"]] = pagina(t["slug"], t["title"], t["description"], crumbs_base + [(t["titolo_breve"], None)],
@@ -699,7 +699,7 @@ def pagine_guide():
 
 def pagina_colloquio():
     body = CO.COME + CO.form_html(esc)
-    aside = CO.TEST_AV + f'<div class="card panel rv"><span class="label">Preferisci parlarne subito?</span><div class="actions" style="margin-top:14px">{BTN_CALL}{BTN_WA}</div></div>' + zone_card()
+    aside = CO.TEST_AV + f'<div class="card panel rv"><span class="label">Preferisce parlarne subito?</span><div class="actions" style="margin-top:14px">{BTN_CALL}{BTN_WA}</div></div>' + zone_card()
     svc = {
         "@context": "https://schema.org", "@type": "Service", "name": "Colloquio legale online",
         "serviceType": "Consulenza legale a distanza in videochiamata", "provider": {"@id": BASE + "/#studio"},
@@ -1231,6 +1231,10 @@ footer .fzones span{text-transform:uppercase;letter-spacing:.16em;font-size:.66r
 
 
 CSS_EXTRA += """
+/* 31/12/2026: nelle griglie lo spazio lo dà il gap, non il margine tra riquadri */
+.prob-grid>.panel+.panel,.tools-grid>.panel+.panel,.area-layout>aside>.panel+.panel,[style*="display:grid"]>.panel+.panel{margin-top:0}
+.gcard{align-content:start}
+@media (min-width:1000px){.area-layout>aside{margin-top:0!important}}
 .dove{margin:14px 0 0;font-size:.92rem;line-height:1.5;color:var(--graphite)}
 .dove a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .chip-n{font-size:.78rem;color:var(--graphite)}
@@ -1793,6 +1797,7 @@ def main():
         if slug.startswith("attivita-"):
             s = re.sub(r"(['\"])/contatti#scrivi", r"\1/contatti?tema=" + slug[len("attivita-"):] + "#scrivi", s)
         s = accessibile(s)
+        s = RF.visivo(s, slug)
         s = date_vere(s, slug)
         tutte[slug] = s
         with open(os.path.join(DIST, slug + ".html"), "w", encoding="utf-8") as fh:

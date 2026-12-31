@@ -221,7 +221,7 @@ STRUMENTI = [
         "slug": "strumento-scadenze-multa",
         "titolo_breve": "Scadenze di una multa",
         "title": "Multa: entro quando pagare o fare ricorso · Calcolo scadenze",
-        "description": "Inserisci la data di notifica del verbale e scopri le scadenze: sconto del 30% in 5 giorni, pagamento in 60 giorni, ricorso al Prefetto (60) o al Giudice di Pace (30).",
+        "description": "Dalla data di notifica del verbale, tutte le scadenze: sconto del 30% in 5 giorni, pagamento in 60 giorni, ricorso al Prefetto (60) o al Giudice di Pace (30).",
         "lead": "Dalla data di notifica del verbale, le scadenze per pagare con lo sconto, pagare in misura ridotta o fare ricorso.",
         "intro": "Sconto del 30%, pagamento in misura ridotta, ricorso al Prefetto o al Giudice di Pace: tutte le date.",
         "materia": ("attivita-codice-della-strada", "Ricorsi al Codice della strada"),

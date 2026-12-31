@@ -70,3 +70,26 @@ def applica(s, slug, correlate, titoli, faq_html, ld):
         s = s.replace("<h1>Domiciliazioni</h1>", "<h1>Domiciliazioni presso il Tribunale di Pavia</h1>", 1)
         s = s.replace("</main>", DOM_CORPO.replace("__FAQ__", faq_html(DOM_FAQ)) + ld(DOM_FAQ) + "</main>", 1)
     return s
+
+
+def visivo(s, slug):
+    """Difetti visivi trovati nel controllo del 31/12/2026."""
+    s = s.replace("\u00a9 2026 Studio", "\u00a9 Studio")
+    if slug in ("guida-affitti-brevi-valle-d-aosta", "guida-seconda-casa-montagna-condominio", "guida-neve-dal-tetto-danni"):
+        s = s.replace("Collegamenti controllati il 23/12/2026", "Collegamenti controllati il 31/12/2026")
+    if slug.startswith("guida-"):
+        # guide storiche: articolo e riquadri seguenti in un'unica colonna, laterale a destra
+        a, b = '<div class="wrap area-layout">', "<aside style="
+        i = s.find(a)
+        if i > -1 and not s[i + len(a):].lstrip().startswith("<div>"):
+            j = s.index(b, i)
+            s = s[:i + len(a)] + "<div>" + s[i + len(a):j] + "</div>" + s[j:]
+        # "Altre guide" senza ripetere le "Guide correlate"
+        m = re.search(r"Guide correlate</h2><ul>(.*?)</ul>", s, re.S)
+        gia = set(re.findall(r"href=['\"]/([^'\"]+)", m.group(1))) if m else set()
+        k = re.search(r'<div class="card panel rv"><span class="label">Altre guide</span><div class="chips"[^>]*>(.*?)</div></div>', s, re.S)
+        if k:
+            chips = [c for c in re.findall(r"<a class='chip'.*?</a>", k.group(1), re.S) if re.search(r"href='/([^']+)", c).group(1) not in gia]
+            nuovo = k.group(0).replace(k.group(1), "".join(chips)) if chips else ""
+            s = s.replace(k.group(0), nuovo, 1)
+    return s

@@ -275,3 +275,8 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - "In sintesi" aggiunta alle cinque guide che ne erano prive.
 - Titolo della guida autovelox senza anno; calcolo successione 2027 (aliquote e franchigie verificate, art. 93 D.Lgs. 123/2025).
 - Da seguire: possibile nuovo Codice della strada nel 2027 e importi delle multe (fonti di stampa, da verificare in Gazzetta Ufficiale).
+
+## 31/12/2026 · Controllo visivo di tutte le pagine (preparato, NON pubblicato)
+
+- 94 pagine viste a 390 e 1280 px. Corretti: riquadri disallineati nelle griglie, colonna laterale delle dieci guide storiche, "Altre guide" doppie rispetto a "Guide correlate", punto delle migliaia nei calcolatori, forme con il "tu", anno nel piè di pagina.
+- Attenzione: `.panel + .panel` aggiunge 14 px; nelle griglie il margine va azzerato (regola in CSS_EXTRA).

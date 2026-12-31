@@ -19,7 +19,7 @@ Pagine HTML: 94, indicizzabili: 90.
 - `strumenti`: testo visibile al 14% dell'HTML (token weight)
 - `strumento-calcolo-quote-eredita`: testo visibile al 14% dell'HTML (token weight)
 - `strumento-scadenze-multa`: testo visibile al 15% dell'HTML (token weight)
-- `studio`: testo visibile al 15% dell'HTML (token weight)
+- `studio`: testo visibile al 14% dell'HTML (token weight)
 
 ## Note
 
