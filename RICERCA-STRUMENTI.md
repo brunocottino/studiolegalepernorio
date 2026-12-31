@@ -260,7 +260,7 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - "In sintesi" in sfratto, saldo e stralcio, usucapione, autovelox, amministrazione di sostegno.
 - Controllo di tutte le pagine a 320, 390 e 1280 px con axe: 14 pagine dei comuni e privacy uscivano dallo schermo sul telefono (pulsante "Indicazioni da…" su una riga sola, indirizzi lunghi). Corretti anche contrasto e spaziatura del piè di pagina, casella privacy, caroselli da tastiera, ordine dei titoli; tolta l'animazione sul titolo e sul testo iniziale.
 
-## 31/12/2026 · Chi ha casa in montagna (preparato, NON pubblicato)
+## 31/12/2026 · Chi ha casa in montagna (pubblicato il 31/12, deploy 6b36cb424b743aaea45056ac)
 
 - Dati dal 9/12: nessuna visita umana alla pagina Courmayeur e nessuna visita rilevata dalla Valle d'Aosta; la guida sullo sci invece riceve visite da Google. Si punta quindi sui problemi cercati, non sul nome del paese.
 - Guide nuove: affitti brevi in Valle d'Aosta (L.R. 11/2023, dal sito della Regione), seconda casa in montagna e condominio, neve caduta dal tetto.
@@ -268,7 +268,7 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - In queste guide la frase di contatto cita la videoconferenza, Vigevano e Courmayeur su appuntamento. Home invariata.
 - Da ricontrollare: L.R. 11/2023 e aliquote a ogni inizio anno.
 
-## 31/12/2026 · SEO generale (preparato, NON pubblicato)
+## 31/12/2026 · SEO generale (pubblicato il 31/12, deploy 6b36cb424b743aaea45056ac)
 
 - Pagina Domiciliazioni: era quasi vuota; ora attività, uffici, incarico, domande frequenti, titolo su "Tribunale di Pavia".
 - Dieci guide storiche: "Altre guide" fuori tema sostituite con guide della stessa materia (tools/rifiniture.py); nuovi collegamenti verso guide poco collegate.
@@ -276,7 +276,7 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - Titolo della guida autovelox senza anno; calcolo successione 2027 (aliquote e franchigie verificate, art. 93 D.Lgs. 123/2025).
 - Da seguire: possibile nuovo Codice della strada nel 2027 e importi delle multe (fonti di stampa, da verificare in Gazzetta Ufficiale).
 
-## 31/12/2026 · Controllo visivo di tutte le pagine (preparato, NON pubblicato)
+## 31/12/2026 · Controllo visivo di tutte le pagine (pubblicato il 31/12, deploy 6b36cb424b743aaea45056ac)
 
 - 94 pagine viste a 390 e 1280 px. Corretti: riquadri disallineati nelle griglie, colonna laterale delle dieci guide storiche, "Altre guide" doppie rispetto a "Guide correlate", punto delle migliaia nei calcolatori, forme con il "tu", anno nel piè di pagina.
 - Attenzione: `.panel + .panel` aggiunge 14 px; nelle griglie il margine va azzerato (regola in CSS_EXTRA).
