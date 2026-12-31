@@ -267,3 +267,11 @@ Da decidere: meno inviti al contatto nelle guide; tabelle ed esempi nelle guide 
 - Guida sci: casco obbligatorio per tutti, fuori pista, pratica seguita a distanza. Guida affitti brevi: aliquote 21/26%, impresa dal terzo appartamento, fonte aggiornata all'art. 207 D.Lgs. 117/2026 (dal 1/1/2027; l'art. 4 D.L. 50/2017 è in gran parte abrogato).
 - In queste guide la frase di contatto cita la videoconferenza, Vigevano e Courmayeur su appuntamento. Home invariata.
 - Da ricontrollare: L.R. 11/2023 e aliquote a ogni inizio anno.
+
+## 31/12/2026 · SEO generale (preparato, NON pubblicato)
+
+- Pagina Domiciliazioni: era quasi vuota; ora attività, uffici, incarico, domande frequenti, titolo su "Tribunale di Pavia".
+- Dieci guide storiche: "Altre guide" fuori tema sostituite con guide della stessa materia (tools/rifiniture.py); nuovi collegamenti verso guide poco collegate.
+- "In sintesi" aggiunta alle cinque guide che ne erano prive.
+- Titolo della guida autovelox senza anno; calcolo successione 2027 (aliquote e franchigie verificate, art. 93 D.Lgs. 123/2025).
+- Da seguire: possibile nuovo Codice della strada nel 2027 e importi delle multe (fonti di stampa, da verificare in Gazzetta Ufficiale).

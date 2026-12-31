@@ -444,3 +444,16 @@ for _da, _a in {
     "guida-erede-non-vuole-vendere": "guida-seconda-casa-montagna-condominio",
 }.items():
     APPROFONDIMENTI.setdefault(_da, []).insert(0, _a)
+
+# 31/12/2026: collegamenti pertinenti verso guide poco collegate
+for _da, _a in [
+    ("guida-diritti-inquilino", "guida-sfratto-per-morosita"),
+    ("guida-deposito-cauzionale-affitto", "guida-sfratto-per-morosita"),
+    ("guida-erede-non-vuole-vendere", "guida-usucapione-quando-si-diventa-proprietari"),
+    ("guida-testamento-olografo", "guida-amministrazione-di-sostegno"),
+    ("guida-pignoramento-stipendio-pensione", "guida-sovraindebitamento-come-uscirne"),
+    ("guida-prestito-tra-privati", "guida-scrittura-privata-prestito"),
+    ("guida-lavoro-stagionale-diritti", "guida-licenziamento-cosa-fare"),
+]:
+    if _a not in APPROFONDIMENTI.setdefault(_da, []):
+        APPROFONDIMENTI[_da].append(_a)

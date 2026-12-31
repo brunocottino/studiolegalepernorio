@@ -331,3 +331,8 @@ TITOLI.update({
     "guida-incidente-sci-chi-paga": "Incidente sugli sci: chi paga i danni e cosa fare subito",
 })
 DESCRIZIONI["guida-incidente-sci-chi-paga"] = "Scontro tra sciatori o caduta in pista: chi risponde, casco e assicurazione obbligatori, prove da raccogliere e tempi per il risarcimento."
+
+# 31/12/2026: titoli senza anno superato e pagina Domiciliazioni
+from rifiniture import DOM_DESC, DOM_TITLE, NUOVO_MULTA  # noqa: E402
+TITOLI.update({"domiciliazioni": DOM_TITLE, "guida-multa-autovelox-2026": NUOVO_MULTA})
+DESCRIZIONI["domiciliazioni"] = DOM_DESC

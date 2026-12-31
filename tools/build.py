@@ -24,7 +24,8 @@ import guide_nuove as G  # noqa: E402
 import colloquio as CO  # noqa: E402
 import agenti as AG  # noqa: E402
 import fonti as FO  # noqa: E402
-import ricerche as RI  # noqa: E402
+import ricerche as RI
+import rifiniture as RF  # noqa: E402
 import cerca as CE  # noqa: E402
 import territorio as TE  # noqa: E402
 import pignoramento as PI  # noqa: E402
@@ -51,6 +52,9 @@ for _g in GD.GUIDE:
     RI.CTA[_g["slug"]] = _g["cta"]
 GD_SLUG = {g["slug"] for g in GD.GUIDE + CM.GUIDE}
 _TIT = {g["slug"]: g["titolo"] for g in G.GUIDE}
+_TIT.update({"guida-sfratto-per-morosita": "Inquilino che non paga: tempi e passaggi dello sfratto",
+             "guida-usucapione-quando-si-diventa-proprietari": "Usucapione di casa o terreno: quando si diventa proprietari",
+             "guida-amministrazione-di-sostegno": "Amministrazione di sostegno: chi la può chiedere e come"})
 for _g in G.GUIDE:
     _nuove = GD.APPROFONDIMENTI.get(_g["slug"])
     if _nuove and "class='approfondisci'" not in _g["corpo"]:
@@ -1723,7 +1727,7 @@ def main():
     pagine = {}
     for fn in sorted(os.listdir(SRC)):
         if fn.endswith(".html"):
-            pagine[fn[:-5]] = open(os.path.join(SRC, fn), encoding="utf-8").read()
+            pagine[fn[:-5]] = open(os.path.join(SRC, fn), encoding="utf-8").read().replace(RF.VECCHIO_MULTA, RF.NUOVO_MULTA)
 
     nuove = {}
     nuove.update(pagine_comuni())
@@ -1738,6 +1742,8 @@ def main():
 
     calcola_materie({**pagine, **nuove})
     calcola_correlate({**pagine, **nuove})
+    _titoli = {k: re.sub(r"<[^>]+>", "", html.unescape(m.group(1))).strip()
+               for k, v in {**pagine, **nuove}.items() if (m := re.search(r"<h1[^>]*>(.*?)</h1>", v, re.S))}
     tutte = {}
     for slug, s in list(pagine.items()) + list(nuove.items()):
         if slug.startswith("attivita-"):
@@ -1764,6 +1770,7 @@ def main():
                 s = wa_pagina(s, CM.WA_MSG)
             elif slug == MI.SLUG:
                 s = wa_pagina(s, MI.WA_MSG)
+        s = RF.applica(s, slug, CORRELATE, _titoli, faq_html, lambda q: '<script type="application/ld+json">' + json.dumps(faq_ld(q), ensure_ascii=False) + "</script>")
         s = applica_ricerche(s, slug)
         s = approfondimenti(s, slug)
         s = cta_guida(s, slug)

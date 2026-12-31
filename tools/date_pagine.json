@@ -220,8 +220,8 @@
   "pub": "2026-10-28"
  },
  "domiciliazioni": {
-  "hash": "427e2487feaad65a",
-  "mod": "2026-11-02",
+  "hash": "920ad14840543e37",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "grazie": {
@@ -230,8 +230,8 @@
   "pub": "2026-10-28"
  },
  "guida-affidamento-figli-condiviso-esclusivo": {
-  "hash": "51f7c64e5c1e162a",
-  "mod": "2026-11-02",
+  "hash": "d9e48fd7ba479b2f",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "guida-affitti-brevi-regole": {
@@ -345,13 +345,13 @@
   "pub": "2026-12-24"
  },
  "guida-multa-autovelox-2026": {
-  "hash": "2ac6c2c310ebe94c",
-  "mod": "2026-12-30",
+  "hash": "2892d7fcc19290a7",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "guida-negoziazione-assistita-o-mediazione": {
-  "hash": "2a71f70088253995",
-  "mod": "2026-11-02",
+  "hash": "8f76aa066ee7a170",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "guida-neve-dal-tetto-danni": {
@@ -375,8 +375,8 @@
   "pub": "2026-10-28"
  },
  "guida-scioglimento-unione-civile": {
-  "hash": "5d4d708ed9080827",
-  "mod": "2026-11-02",
+  "hash": "009775d2d5d9d038",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "guida-scrittura-privata-prestito": {
@@ -390,8 +390,8 @@
   "pub": "2026-12-31"
  },
  "guida-separazione-divorzio-unica-domanda": {
-  "hash": "a9eb94c493fd1f29",
-  "mod": "2026-11-06",
+  "hash": "abd02cf9865e1996",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "guida-sfratto-per-morosita": {
@@ -405,8 +405,8 @@
   "pub": "2026-12-24"
  },
  "guida-successioni-autoliquidazione-imposta": {
-  "hash": "1126b89959e34f10",
-  "mod": "2026-11-02",
+  "hash": "fb645b16a0e5d2a3",
+  "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
  "guida-testamento-olografo": {
@@ -420,7 +420,7 @@
   "pub": "2026-10-28"
  },
  "guide": {
-  "hash": "e246d2c312800b7b",
+  "hash": "2d79039b59aa1b1f",
   "mod": "2026-12-31",
   "pub": "2026-10-28"
  },
